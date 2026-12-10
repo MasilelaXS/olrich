@@ -13,7 +13,7 @@
 - Keep runtime dependency-free and deployable to static/cPanel hosting. Do not modify qualification data without approval.
 
 ## Design
-- Dark neutral/maroon overlay, restrained rose accent and white typography derived from the supplied emblem.
+- Uniform translucent dark overlay, flat burgundy/navy panels and white typography derived from the supplied emblem. No CSS gradients or decorative glow.
 - Keep programme metadata subordinate but readable; preserve sufficient contrast over every video.
 - Prefer local assets, responsive layouts and motion respecting user preferences.
 
@@ -38,3 +38,7 @@
 ## Corporate colour revision
 - Derive website colours from the approved burgundy logo, not the rejected bright-red or tilted variants. Representative sampled burgundy `#6B0219` and navy `#233348`; complementary silver `#C2C3C6` and white. These are rendered-artwork-derived web colours, not independently confirmed flat brand specifications.
 - Define the palette centrally in CSS. Use burgundy for brand emphasis, navy for school panels, and silver/white for legible text and focus. Preserve WhatsApp green for its icon. Preserve the exact approved image assets, geometry, layout, catalogue, SEO data and video behaviour.
+
+## Branding and programme levels
+- Header lockup: existing approved emblem with two-line OLRICH ACADEMY name and exact slogan `Touch of Technology in education`. Hero lockup: same approved 3D emblem and institution name only. Use existing image assets without redrawing or recolouring; live text is used for crisp, responsive lockups.
+- Keep both native school accordions and group each school's catalogue by ascending NQF level, retaining every programme's qualification type, ID and credits. New Venture Creation (SP210401) is NQF Level 2 as supplied by the user. Keep JSON-LD order, positions and levels synchronized with visible HTML. Preserve videos and playback logic.
