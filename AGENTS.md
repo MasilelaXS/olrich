@@ -40,5 +40,5 @@
 - Define the palette centrally in CSS. Use burgundy for brand emphasis, navy for school panels, and silver/white for legible text and focus. Preserve WhatsApp green for its icon. Preserve the exact approved image assets, geometry, layout, catalogue, SEO data and video behaviour.
 
 ## Branding and programme levels
-- Header lockup: existing approved emblem with two-line OLRICH ACADEMY name and exact slogan `Touch of Technology in education`. Hero lockup: same approved 3D emblem and institution name only. Use existing image assets without redrawing or recolouring; live text is used for crisp, responsive lockups.
+- Header lockup: existing approved emblem with two-line OLRICH ACADEMY name only. Hero lockup: same approved floating 3D emblem and institution name, with the exact slogan `Touch of Technology in education` centred directly below the name. Use existing image assets without redrawing or recolouring; live text is used for crisp, responsive lockups.
 - Keep both native school accordions and group each school's catalogue by ascending NQF level, retaining every programme's qualification type, ID and credits. New Venture Creation (SP210401) is NQF Level 2 as supplied by the user. Keep JSON-LD order, positions and levels synchronized with visible HTML. Preserve videos and playback logic.
