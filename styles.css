@@ -100,7 +100,7 @@ button[hidden] {
 .overlay {
   position:absolute;
   inset:0;
-  background:linear-gradient(90deg,rgba(var(--background-rgb),.96) 0%,rgba(var(--burgundy-rgb),.76) 38%,rgba(var(--navy-rgb),.50) 100%),linear-gradient(180deg,rgba(var(--background-rgb),.25) 10%,rgba(var(--background-rgb),.72) 78%,rgba(var(--background-rgb),.98) 100%);
+  background:rgba(var(--background-rgb),.76);
 }
 
 .page {
@@ -123,25 +123,40 @@ button[hidden] {
 
 .wordmark {
   display:flex;
+  align-items:center;
+  min-width:0;
+  gap:10px;
+}
+.wordmark-emblem {
+  display:block;
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+.wordmark-text {
+  display:flex;
   flex-direction:column;
-  line-height:.95;
-  gap:7px;
-  font-size:25px;
+  gap:5px;
+  min-width:0;
+}
+.brand-name {
+  display:flex;
+  flex-direction:column;
   font-weight:800;
+  font-size:21px;
+  line-height:1;
   letter-spacing:.025em;
 }
-
-.wordmark>span:last-child {
+.brand-slogan {
+  color:var(--muted);
   font-size:11px;
-  font-weight:550;
-  letter-spacing:.42em;
-}
-
-.wordmark-dot {
-  color:var(--silver);
+  font-weight:500;
+  line-height:1.3;
 }
 
 .header-actions {
+  flex-shrink:0;
   display:flex;
   align-items:center;
   gap:14px;
@@ -287,12 +302,24 @@ h1 span {
   min-width:0;
 }
 
+.hero-brand {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  align-items:center;
+  gap:6px;
+  width:100%;
+  max-width:500px;
+  animation:float 6s ease-in-out infinite;
+}
+.hero-brand-name {
+  font-size:clamp(19px,2.45vw,34px);
+  letter-spacing:-.025em;
+}
 .hero-art picture {
   position:relative;
   display:block;
   width:100%;
   max-width:500px;
-  animation:float 6s ease-in-out infinite;
   filter:drop-shadow(0 12px 28px rgba(var(--background-rgb),.24));
 }
 
@@ -302,13 +329,6 @@ h1 span {
   height:auto;
 }
 
-.art-glow {
-  position:absolute;
-  z-index:-1;
-  inset:-10%;
-  background:radial-gradient(ellipse at center,rgba(var(--silver-rgb),.20) 0%,rgba(var(--burgundy-rgb),.14) 38%,transparent 70%);
-  filter:blur(9px);
-}
 
 @keyframes float {
   0%,100% {
@@ -419,6 +439,9 @@ h2 {
   grid-template-columns:1fr 1fr;
 }
 
+.programme-columns--three {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
 .programme-group {
   padding:22px 26px 14px;
   min-width:0;
@@ -468,6 +491,11 @@ h2 {
   line-height:1.5;
 }
 
+.programme-list .programme-type {
+  font-size:11px;
+  margin-bottom:3px;
+  color:var(--accent);
+}
 .programme-list p span+span::before {
   content:"·";
   margin:0 8px;
@@ -561,13 +589,30 @@ h2 {
     width:calc(100% - 36px);
   }
   .header {
-    height:74px;
+    height:auto;
+    min-height:74px;
+    gap:8px;
+    padding-block:10px;
   }
   .wordmark {
-    font-size:22px;
+    gap:6px;
   }
-  .wordmark>span:last-child {
-    font-size:9px;
+  .wordmark-emblem {
+    width:45px;
+    height:45px;
+  }
+  .wordmark-text {
+    gap:3px;
+  }
+  .wordmark .brand-name {
+    font-size:15px;
+  }
+  .brand-slogan {
+    font-size:10px;
+    max-width:155px;
+  }
+  .hero-brand-name {
+    font-size:clamp(19px,6vw,27px);
   }
   .header-actions {
     gap:8px;
@@ -580,9 +625,6 @@ h2 {
   .background {
     background-image:url('assets/videos/poster-mobile.jpg');
   }
-  .overlay {
-    background:linear-gradient(180deg,rgba(var(--navy-rgb),.76),rgba(var(--burgundy-rgb),.85) 46%,rgba(var(--background-rgb),.96));
-  }
   .hero {
     display:flex;
     flex-direction:column;
@@ -593,8 +635,8 @@ h2 {
   }
   .hero-art {
     order:-1;
-    max-width:255px;
-    width:80%;
+    max-width:360px;
+    width:100%;
     margin:0 auto 8px;
   }
   .hero-content {
@@ -651,7 +693,8 @@ h2 {
   .school-count {
     display:none;
   }
-  .programme-columns {
+  .programme-columns,
+  .programme-columns--three {
     grid-template-columns:1fr;
   }
   .programme-group {
@@ -689,12 +732,12 @@ h2 {
     animation-duration:.01ms!important;
     transition-duration:.01ms!important;
   }
-  .hero-art picture {
+  .hero-brand {
     animation:none;
   }
 }
 
-.motion-paused .hero-art picture {
+.motion-paused .hero-brand {
   animation-play-state:paused;
 }
 
