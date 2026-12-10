@@ -12,7 +12,7 @@ Use a normal static web server for local testing (e.g. `python -m http.server 80
 
 ## Content
 
-- 12 supplied programmes in two schools. The NQF level for New Venture Creation was not supplied, so it is omitted.
+- 12 supplied programmes in two schools. New Venture Creation (SP210401) is NQF Level 2. Programmes are grouped by ascending NQF level within each school, retaining certificate/skills-programme distinctions.
 - WhatsApp destination: `https://wa.me/27132690590` (displayed as 013 269 0590). Confirm that the number is registered on WhatsApp before going live.
 - The qualification details are reproduced from the supplied information, not independently verified against a qualification register.
 
@@ -47,3 +47,6 @@ The hero, favicon and social-sharing image now use the latest approved ten-dot 3
 The website now uses a palette derived from the approved emblem: burgundy `#6B0219`, navy `#233348`, silver `#C2C3C6` and white. The overlay, school cards, enquiry panel, text accents and browser theme colour have been updated. Logo, favicon, social sharing artwork, content and video assets are unchanged. Upload the new `index.html` and `styles.css` together (retain any deployment-specific canonical/SEO configuration). The stylesheet cache version is now 4.
 
 Colour-release validation: desktop (1440px) and mobile (390px) Chromium rendering passed with embedded local assets and reduced motion enabled; logo loading, theme styles, all 12 programmes, exclusive accordion expansion and horizontal overflow checked. Live HTTP navigation was blocked by the test environment. Autoplay was not retested in this colour-only release.
+
+## Branding and catalogue amendments
+The header uses the existing emblem with the institution name and exact slogan: Touch of Technology in education. The hero uses the approved floating emblem and institution name only. Both lockups use responsive text rather than a rasterized wordmark. The flat overlay replaces desktop/mobile gradients and the decorative glow. All 12 programmes remain in their respective accordions, grouped by NQF level from lowest to highest. New Venture Creation is Level 2; JSON-LD includes the same level and display order, and the organization slogan. Stylesheet cache version: 5. Existing video assets and JavaScript are unchanged.
