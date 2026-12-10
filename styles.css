@@ -311,6 +311,19 @@ h1 span {
   max-width:500px;
   animation:float 6s ease-in-out infinite;
 }
+.hero-brand-text {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  min-width:0;
+  gap:8px;
+}
+.hero-brand-text .brand-slogan {
+  max-width:100%;
+  font-size:clamp(11px,1.1vw,14px);
+  text-wrap:balance;
+}
 .hero-brand-name {
   font-size:clamp(19px,2.45vw,34px);
   letter-spacing:-.025em;
@@ -607,9 +620,8 @@ h2 {
   .wordmark .brand-name {
     font-size:15px;
   }
-  .brand-slogan {
-    font-size:10px;
-    max-width:155px;
+  .hero-brand-text .brand-slogan {
+    font-size:11px;
   }
   .hero-brand-name {
     font-size:clamp(19px,6vw,27px);
