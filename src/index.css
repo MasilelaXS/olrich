@@ -1,111 +1,485 @@
+@font-face {
+  font-family: Montserrat;
+  src: url(/assets/fonts/Montserrat_400Regular.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url(/assets/fonts/Montserrat_700Bold.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url(/assets/fonts/BebasNeue_400Regular.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --red: #70031c;
+  --ink: #646469;
+  --mist: #f4f4f5;
+  --white: #fff;
+  --gutter: clamp(24px, 7vw, 144px);
+  font:
+    400 16px/1.6 Montserrat,
+    sans-serif;
+  color: var(--ink);
+  background: white;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
 }
-
-body {
-  margin: 0;
-}
-
+body,
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+h2,
 p {
   margin: 0;
 }
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+button,
+input,
+select,
+a {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 700;
+}
+button {
+  padding: 0;
+  background: none;
+  border: none;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+button:hover,
+a:hover {
+  color: var(--red);
+}
+svg {
+  width: 1.28em;
+  height: 1.28em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--mist);
+}
+.bar,
+.tools,
+nav,
+nav a,
+.actions,
+.secondary,
+.cta,
+.icon,
+.schools,
+.schools a,
+.row {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  margin: 0 auto;
+  width: min(100% - 2 * var(--gutter), 1650px);
+  min-height: clamp(94px, 7.3vw, 124px);
+  justify-content: space-between;
+  gap: 20px;
+  font-size: clamp(14px, 1.02vw, 17px);
+}
+.brand {
+  display: block;
+  width: clamp(226px, 17.7vw, 315px);
+  margin-left: -0.34vw;
+  flex: none;
+}
+.brand img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+nav {
+  gap: clamp(18px, 2.65vw, 52px);
+}
+nav a {
+  min-height: 48px;
+  gap: 6px;
+  white-space: nowrap;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.tools {
+  gap: 1.3vw;
+}
+.icon {
+  width: 46px;
+  height: 46px;
+  justify-content: center;
+}
+.icon svg {
+  height: 23px;
+  width: 23px;
+}
+.menu {
+  display: none;
+}
+.cta {
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  gap: 0.8em;
+  line-height: 1.2;
+  padding: 0 2em;
+  min-height: 3.45em;
+  color: white;
+  white-space: nowrap;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--red);
+  clip-path: polygon(1.53em 0, 100% 0, calc(100% - 1.53em) 100%, 0 100%);
+}
+.cta:hover {
+  color: white;
+}
+.cta:hover::before {
+  background: var(--ink);
+}
+.cta svg,
+.secondary svg {
+  transition: transform 0.2s;
+}
+.cta:hover svg,
+.secondary:hover svg {
+  transform: translateX(3px);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(550px, 46vw, 900px);
+  container-type: inline-size;
+}
+.visual {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.frame {
+  position: absolute;
+  width: max(110cqw, 1230px);
+  aspect-ratio: 1;
+  left: calc(53.5% - max(5.48cqw, 61.3px));
+  top: 48%;
+  transform: translateY(-50%);
+}
+.window,
+.frame:after,
+.frame:before {
+  position: absolute;
+  inset: 0;
+}
+.portrait {
+  position: absolute;
+  left: calc(8.752% + max(22.08cqw, 264px) - max(32.454cqw, 331.752px));
+  top: calc(50% - max(22.08cqw, 264px));
+  width: max(54cqw, 552px);
+  height: auto;
+}
+.detail {
+  z-index: 1;
+  clip-path: url(#braids);
+  pointer-events: none;
+}
+.copy {
+  padding: 46px 0;
+  width: 39%;
+  margin-left: 13.4%;
+}
+h1 {
+  font:
+    400 clamp(80px, 7.8vw, 158px)/0.96 'Bebas Neue',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.003em;
+  margin-left: -0.023em;
+}
+h1 span {
+  color: var(--red);
+}
+h1:after {
+  content: '';
+  display: block;
+  width: 0.82em;
+  aspect-ratio: 15;
+  background: center/contain no-repeat url(/assets/brand/olrich-accent-crimson.svg);
+  margin: 0.21em 0 0.23em 0.024em;
+}
+.copy p {
+  text-wrap: balance;
+  max-width: 23em;
+  font-size: clamp(16px, 1.37vw, 25px);
+  line-height: 1.58;
+  letter-spacing: -0.008em;
+}
+.actions {
+  gap: clamp(16px, 1.65vw, 32px);
+  margin-top: clamp(24px, 2.3vw, 42px);
+  font-size: clamp(14px, 1.07vw, 19px);
+}
+.actions .cta {
+  margin-left: -0.72em;
+}
+.secondary {
+  gap: 0.5em;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: 0.94em;
+}
+.secondary svg,
+.schools svg {
+  color: var(--red);
+}
+.schools {
+  gap: 4vw;
+  padding: clamp(26px, 2.6vw, 52px) 13.4%;
+  background: var(--mist);
+}
+.schools h2 {
+  font:
+    400 clamp(32px, 2.6vw, 52px)/1 'Bebas Neue',
+    sans-serif;
+  white-space: nowrap;
+  color: var(--red);
+}
+.schools a {
+  padding-left: 3.3vw;
+  gap: 1.2em;
+  justify-content: space-between;
+  border-left: 1px solid #64646940;
+  text-align: left;
+  font-size: clamp(15px, 1.18vw, 22px);
+  line-height: 1.4;
+  flex: 1;
+}
+.schools a svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+@media (min-width: 1957px) {
+  .hero {
+    min-height: 46vw;
+  }
+}
+@media (max-width: 1179px) {
+  .copy {
+    margin-left: 9%;
+    width: 43%;
+  }
+  .schools {
+    padding-inline: 9%;
+  }
+  .bar {
+    width: 93%;
+  }
+  .tools {
+    gap: 6px;
+  }
+  nav {
+    gap: 18px;
+  }
+  .actions {
+    gap: 14px;
+  }
+}
+@media (max-width: 1000px) {
+  .menu {
+    display: flex;
+  }
+  nav {
+    display: none;
+  }
+  .copy {
+    margin-left: 6%;
+    width: 42%;
+  }
+  h1 {
+    font-size: 8.7vw;
+  }
+  .actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .copy p {
+    max-width: 95%;
+  }
+  .schools {
+    padding-inline: 6%;
+    gap: 3vw;
+  }
+  .schools a {
+    font-size: 14px;
+  }
+  .hero {
+    min-height: 500px;
+  }
+  .portrait {
+    width: max(56cqw, 502px);
+    top: calc(50% - 240px);
+    left: calc(8.752% + 240px - max(33.656cqw, 301.702px));
+  }
+  .frame {
+    width: 1110px;
+    left: calc(51% - 55.3px);
+  }
+}
+@media (max-width: 760px) {
+  .bar {
+    width: calc(100% - 40px);
+    min-height: 82px;
+  }
+  .brand {
+    width: 200px;
+    margin-left: -4px;
+  }
+
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+  .detail {
+    display: none;
+  }
+  .visual {
+    position: relative;
+    height: clamp(69vw, 405px, 79vw);
+    width: 100%;
+    z-index: 0;
+  }
+  .frame {
+    width: max(152cqw, 600px);
+    left: 50%;
+    top: auto;
+    bottom: calc(8px - max(7.57cqw, 29.9px));
+    transform: translateX(-50%);
+  }
+  .window .portrait {
+    width: 100cqw;
+    left: 50%;
+    right: auto;
+    top: auto;
+    transform: translateX(-50%);
+    bottom: calc(4.985% + clamp(69cqw, 405px, 79cqw) - 100cqw - 8px);
+  }
+
+  .copy {
+    position: relative;
+    width: auto;
+    padding: 0 8% 38px;
+    margin: 10px 0 0;
+  }
+  h1 {
+    font-size: clamp(58px, 14vw, 80px);
+  }
+  h1:after {
+    margin: 0.24em 0 0.29em 0.02em;
+    width: 1em;
+  }
+  .copy p {
+    font-size: 16px;
+    max-width: 28em;
+  }
+  .actions {
+    margin-top: 20px;
+    gap: 6px;
+  }
+  .actions .cta {
+    font-size: 15px;
+  }
+  .schools {
+    display: block;
+    padding: 32px 8%;
+  }
+  .schools h2 {
+    margin-bottom: 16px;
+  }
+  .schools a {
+    padding: 16px 0;
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid #64646940;
+    font-size: 16px;
+  }
+  .schools a span {
+    text-wrap: balance;
+  }
+}
+@media (min-width: 550px) and (max-width: 760px) {
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+  .copy {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .brand {
+    width: 174px;
+  }
+  .bar {
+    gap: 4px;
+  }
+  .copy {
+    margin-top: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.frame:before,
+.frame:after {
+  content: '';
+  background: center/contain no-repeat url(/assets/brand/olrich-geometric-frame-crimson.svg);
+}
+.frame:before {
+  background-image: url(/assets/brand/olrich-geometric-outline-mist.svg);
+  transform: scale(1.045);
+}
+.window {
+  mask: url(/assets/brand/olrich-geometric-aperture.svg) center/contain no-repeat;
+}
+@media (max-width: 760px) {
+  .frame:before {
+    transform: scale(1.02);
+  }
 }

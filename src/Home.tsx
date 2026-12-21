@@ -1,0 +1,40 @@
+import { Hero } from './components/Hero'
+import { ProgrammeFinder } from './components/ProgrammeFinder'
+import { Icon } from './components/Icon'
+
+export function Home() {
+  return (
+    <>
+      <Hero />
+      <ProgrammeFinder />
+      <section className="intro" aria-labelledby="intro-title">
+        <img
+          loading="lazy"
+          width="1200"
+          height="800"
+          src="/assets/images/classroom-1200.webp"
+          srcSet="/assets/images/classroom-720.webp 720w, /assets/images/classroom-1200.webp 1200w"
+          sizes="(max-width:760px) 100vw, 50vw"
+          alt="A facilitator working with a learner at a computer"
+        />
+        <div>
+          <h2 id="intro-title" className="display">
+            Building skills.
+            <br />
+            <span>Creating opportunities.</span>
+            <br />
+            Empowering futures.
+          </h2>
+          <p>
+            At Olrich Academy in Groblersdal, you can learn to use a computer, develop software or
+            plan a business. Our training starts with what you already know and helps you apply new
+            skills at work or in your own venture.
+          </p>
+          <a className="secondary" href="/about/">
+            About Olrich Academy <Icon name="arrow" />
+          </a>
+        </div>
+      </section>
+    </>
+  )
+}

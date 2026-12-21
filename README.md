@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# Olrich Academy
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Public homepage and About page built with React, TypeScript and Vite. The homepage includes the programme finder, school filters, entry requirements and WhatsApp enquiries. About includes the Academy’s history, mission, creed, values and institutional recognition.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+From the repository root with Node.js 24 and npm installed, run `npm ci` followed by `npm run dev`. Visit `/` and `/about/` at the address printed by Vite.
 
-## React Compiler
+## Check and build
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Run `npm run lint`, `npm test` and `npm run build`. Preview the generated site with `npm run preview`. The build renders both entry points to HTML before React adds interactivity. Serve the contents of `dist` from the domain root with directory index support. Both pages have their own HTML files.
 
-## Expanding the Oxlint configuration
+## Content
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- Edit programme information in `src/content/programmes.ts` and enquiry destinations in `src/content/contact.ts`.
+- Institutional lists and commitments live in `src/content/academy.ts`. Page introductions and layouts live in `src/Home.tsx` and `src/About.tsx`.
+- Artwork and licensed local fonts live in `public/assets`. Learner imagery illustrates the training experience. It does not identify enrolled learners or document campus facilities.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+See `AGENTS.md` for design rules, sources and manual checks. The site sends no enquiries itself. Visitors decide whether to send their message in WhatsApp or email.
