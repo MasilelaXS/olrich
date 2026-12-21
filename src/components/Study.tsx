@@ -39,9 +39,11 @@ export function Masthead({
 
 export function QuickSearch() {
   return (
-    <section id="programmes" className="finder bg-crimson text-white">
+    <section id="programmes" className="finder bg-mist">
       <Form role="search" action="/programmes/" className="wrap">
-        <h2>Find a programme</h2>
+        <h2>
+          Find a <span className="text-crimson">programme</span>
+        </h2>
         <div className="search-field relative text-graphite">
           <Icon name="search" />
           <input

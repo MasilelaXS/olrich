@@ -1,6 +1,6 @@
-import { Reveal } from './Reveal'
+import useEmblaCarousel from 'embla-carousel-react'
 import { Link } from 'react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { photo, schoolPath } from '../content/site'
 import { Icon } from './Icon'
 
@@ -9,6 +9,7 @@ function Portrait({ overlay = false }: { overlay?: boolean }) {
     <img
       className={overlay ? 'portrait detail' : 'portrait'}
       alt={overlay ? '' : 'A smiling learner in a sunlit study area'}
+      draggable={false}
       width="1254"
       height="1254"
       fetchPriority="high"
@@ -33,7 +34,7 @@ const slides = [
     description: 'Learn to develop software, work with data or keep computer networks running.',
     image: 'cloud',
     link: schoolPath('it'),
-    label: 'Explore IT programmes',
+    label: 'Explore IT courses',
   },
   {
     first: 'Start your',
@@ -41,30 +42,39 @@ const slides = [
     description: 'Learn how to test your business idea, find customers and manage your finances.',
     image: 'venture',
     link: schoolPath('business'),
-    label: 'Explore business studies',
+    label: 'Explore business',
   },
 ]
-export function Hero() {
-  const [index, setIndex] = useState(0)
-  const slide = slides[index]
+
+function HeroSlide({
+  slide,
+  active,
+  position,
+}: {
+  slide: (typeof slides)[number]
+  active: boolean
+  position: number
+}) {
+  const Heading = active ? 'h1' : 'h2'
   return (
-    <section className="hero" aria-labelledby="heading">
+    <div
+      className="hero-slide"
+      role="group"
+      aria-roledescription="slide"
+      aria-label={`${position} of ${slides.length}`}
+      inert={!active}
+    >
       <div className="visual">
-        {/* The foreground mask belongs to this portrait and shares its precise crop. */}
-        <svg className="sprite" aria-hidden="true">
-          <defs>
-            <clipPath clipPathUnits="objectBoundingBox" id="braids">
-              <path
-                transform="scale(0.00079744816587)"
-                d="M538 247 Q533 223 550 199 Q536 190 541 177 Q546 168 559 163 L555 146 L555 112 L556 99 L568 86 L582 74 L593 69 Q605 45 629 39 Q637 30 658 43 Q664 37 675 42 Q696 31 717 38 L733 48 L749 68 L720 189 L633 300 L527 328 L516 307 L530 271 Z"
-              />
-            </clipPath>
-          </defs>
-        </svg>
         <div className="frame">
           <div className="window">
             {slide.image ? (
-              <img className="portrait alternative" src={photo(slide.image)} alt="" />
+              <img
+                className="portrait alternative"
+                src={photo(slide.image)}
+                alt=""
+                draggable={false}
+                fetchPriority="low"
+              />
             ) : (
               <Portrait />
             )}
@@ -73,18 +83,16 @@ export function Hero() {
         </div>
       </div>
       <div className="copy">
-        <div className="eyebrow mb-3">
+        <div className="eyebrow">
           <Icon name="pin" />
           Groblersdal, Limpopo
         </div>
-        <Reveal value={index}>
-          <h1 id="heading">
-            {slide.first}
-            <br />
-            <span>{slide.last}</span>
-          </h1>
-          <p>{slide.description}</p>
-        </Reveal>
+        <Heading className="hero-title">
+          {slide.first}
+          <br />
+          <span>{slide.last}</span>
+        </Heading>
+        <p>{slide.description}</p>
         <div className="actions">
           <Link to={slide.link} className="cta">
             {slide.label}
@@ -94,33 +102,81 @@ export function Hero() {
             How to apply <Icon name="up" />
           </Link>
         </div>
-        <div
-          className="slider font-bold text-[13px]"
-          role="group"
-          aria-label="Featured study options"
-        >
-          <button
-            className="icon size-[46px] justify-center"
-            aria-label="Previous slide"
-            onClick={() => setIndex((index + slides.length - 1) % slides.length)}
-          >
-            <Icon name="prev" />
-          </button>
-          <span aria-hidden="true">0{index + 1}</span>
-          <div aria-hidden="true">
-            {slides.map((s, i) => (
-              <i className={i === index ? 'selected' : ''} key={s.last} />
-            ))}
-          </div>
-          <span aria-hidden="true">0{slides.length}</span>
-          <button
-            className="icon size-[46px] justify-center"
-            aria-label="Next slide"
-            onClick={() => setIndex((index + 1) % slides.length)}
-          >
-            <Icon name="next" />
-          </button>
+      </div>
+    </div>
+  )
+}
+
+export function Hero() {
+  const [viewport, carousel] = useEmblaCarousel({
+    loop: true,
+    duration: 23,
+    breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
+  })
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    if (!carousel) return
+    const sync = () => setIndex(carousel.selectedScrollSnap())
+    sync()
+    carousel.on('select', sync).on('reInit', sync)
+    return () => {
+      carousel.off('select', sync).off('reInit', sync)
+    }
+  }, [carousel])
+
+  return (
+    <section className="hero" aria-label="Featured study options" aria-roledescription="carousel">
+      {/* The foreground mask belongs to this portrait and shares its precise crop. */}
+      <svg className="sprite" aria-hidden="true">
+        <defs>
+          <clipPath clipPathUnits="objectBoundingBox" id="braids">
+            <path
+              transform="scale(0.00079744816587)"
+              d="M538 247 Q533 223 550 199 Q536 190 541 177 Q546 168 559 163 L555 146 L555 112 L556 99 L568 86 L582 74 L593 69 Q605 45 629 39 Q637 30 658 43 Q664 37 675 42 Q696 31 717 38 L733 48 L749 68 L720 189 L633 300 L527 328 L516 307 L530 271 Z"
+            />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div ref={viewport} className="overflow-hidden">
+        <div className="hero-track">
+          {slides.map((slide, i) => (
+            <HeroSlide slide={slide} key={slide.link} active={index === i} position={i + 1} />
+          ))}
         </div>
+      </div>
+      <div
+        className="slider"
+        role="group"
+        aria-label="Slide controls"
+        onKeyDown={(event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return
+          if (event.key === 'ArrowLeft') carousel?.scrollPrev()
+          else if (event.key === 'ArrowRight') carousel?.scrollNext()
+          else return
+          event.preventDefault()
+        }}
+      >
+        <button aria-label="Previous slide" onClick={() => carousel?.scrollPrev()}>
+          <Icon name="prev" />
+        </button>
+        <button aria-label="Next slide" onClick={() => carousel?.scrollNext()}>
+          <Icon name="next" />
+        </button>
+        <div className="slide-links">
+          {slides.map((slide, i) => (
+            <button
+              key={slide.link}
+              aria-label={`Show slide ${i + 1}, ${slide.first} ${slide.last}`}
+              aria-current={index === i ? 'true' : undefined}
+              onClick={() => carousel?.scrollTo(i)}
+            />
+          ))}
+        </div>
+        <span aria-live="polite" aria-atomic="true" className="sr-only">
+          {index + 1} of {slides.length}. {slides[index].first} {slides[index].last}
+        </span>
       </div>
     </section>
   )

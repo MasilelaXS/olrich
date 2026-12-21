@@ -1,6 +1,6 @@
 :root {
-  --edge: 6%;
-  --separator: 1px solid #64646940;
+  --edge: max(7%, (100% - 1420px) / 2);
+  --separator: 1px solid #64646930;
   --space: clamp(64px, 6vw, 112px);
 }
 .skip {
@@ -27,7 +27,7 @@ nav svg {
   width: 1em;
 }
 .wrap {
-  width: min(calc(100% - 2 * var(--edge)), 1410px);
+  width: calc(100% - 2 * var(--edge));
   margin: auto;
 }
 .pad {
@@ -111,6 +111,7 @@ summary:hover {
   color: var(--color-crimson);
 }
 summary svg {
+  transition: transform 0.2s;
   color: var(--color-crimson);
   margin-left: auto;
 }
@@ -158,19 +159,13 @@ details[open] > summary svg {
 .admissions p {
   max-width: 55ch;
 }
-.admissions .cta,
-.admissions .cta:hover {
-  color: var(--color-crimson);
+.admissions .cta {
   flex: none;
 }
-.admissions .cta:before {
-  background: white;
-}
-.admissions .cta:hover:before {
-  background: var(--color-mist);
-}
-.admissions .cta:focus-visible {
-  outline-color: white;
+:is(.admissions, .comparison) .cta {
+  --action-ink: var(--color-crimson);
+  --action-fill: white;
+  --action-hover: var(--color-mist);
 }
 footer {
   display: flex;
@@ -289,7 +284,7 @@ footer div a {
 }
 @media (max-width: 1179px) {
   :root {
-    --edge: 7%;
+    --edge: 5%;
   }
   .wrap.row {
     font-size: 14px;
@@ -302,9 +297,7 @@ footer div a {
   :root {
     --edge: 6%;
   }
-  .bar {
-    width: 88%;
-  }
+
   .mobile-tools {
     display: flex;
     align-items: center;
@@ -340,12 +333,9 @@ footer div a {
 }
 @media (max-width: 760px) {
   :root {
-    --edge: 6%;
     --space: 48px;
   }
-  .bar {
-    width: calc(100% - 40px);
-  }
+
   .mobile-tools {
     gap: 0;
     margin-right: 0;
@@ -368,7 +358,7 @@ footer div a {
   }
   .admissions .cta {
     width: fit-content;
-    margin: 24px 0 0 -0.7em;
+    margin: 24px 0 0;
     font-size: 14px;
   }
   footer {
@@ -404,20 +394,13 @@ footer div a {
   }
 }
 /* Navigation */
-header {
-  box-shadow: 0 2px 12px #64646912;
-}
-:root {
-  --edge: max(7%, (100% - 1420px)/2);
-  --line: #64646945;
-}
 html {
   scroll-padding-top: clamp(100px, 8vw, 132px);
 }
 .utility .bar {
   justify-content: flex-start;
   gap: 26px;
-  min-height: 38px;
+  min-height: 36px;
   font-size: 12px;
 }
 .utility a,
@@ -428,7 +411,6 @@ html {
 .meta span,
 .visit-card h3,
 .checklist li,
-.slider,
 .comparison,
 .baseline,
 .compare-choice,
@@ -447,13 +429,12 @@ html {
   text-decoration: underline;
 }
 .utility a:focus-visible,
-.finder :focus-visible,
 .admissions a:focus-visible {
   outline-color: white;
 }
 nav > a[aria-current],
 .study .active {
-  box-shadow: inset 0 -3px var(--color-crimson);
+  box-shadow: inset 0 -2px var(--color-crimson);
   color: var(--color-crimson);
 }
 .study > button {
@@ -515,57 +496,13 @@ footer div svg {
   vertical-align: middle;
   width: 1em;
 }
-.secondary {
-  width: fit-content;
-  white-space: normal;
-  line-height: 1.4;
-  color: var(--color-crimson);
-}
 h3 {
   margin: 0 0 14px;
   line-height: 1.3;
 }
-/* Featured study options */
-.copy .eyebrow {
-  margin-bottom: 1.5em;
-}
-.slider {
-  gap: 14px;
-  margin-top: clamp(22px, 2.8vw, 52px);
-}
-.slider button {
-  border: var(--separator);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-.slider button:hover {
-  background: var(--color-crimson);
-  color: white;
-}
-.slider div {
-  display: flex;
-  width: 92px;
-  gap: 2px;
-}
-.slider i {
-  height: 3px;
-  background: var(--line);
-  flex: 1;
-}
-.slider .selected {
-  background: var(--color-crimson);
-}
-.slider svg {
-  width: 16px;
-}
-.window .alternative {
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: 40% center;
-}
+/* Programme search */
 .finder {
-  padding-block: clamp(30px, 3.2vw, 58px);
+  padding-block: clamp(28px, 2.7vw, 50px);
 }
 .finder form {
   display: grid;
@@ -577,35 +514,21 @@ h3 {
   font: 400 clamp(32px, 3vw, 60px)/1 var(--font-display);
   margin-right: 2vw;
 }
-.finder .cta,
-.comparison .cta {
-  color: var(--color-crimson);
+.finder .cta {
+  min-height: 52px;
   font-size: 15px;
 }
-.finder .cta:before,
-.comparison .cta:before {
-  background: white;
-}
-.finder .cta:hover:before,
-.comparison .cta:hover:before {
-  background: var(--color-mist);
-}
-
 .finder input,
 .finder select,
 .enquiry select,
 .controls select,
 .controls input {
   font: 400 16px/1.4 var(--font-sans);
-  @apply w-full min-w-0 min-h-[52px] rounded-none bg-white text-graphite p-3 text-ellipsis;
-  border: 1px solid var(--color-graphite);
+  @apply w-full min-w-0 min-h-[52px] rounded-sm bg-white text-graphite p-3 text-ellipsis;
+  border: 1px solid #646469ac;
 }
 .search-field input {
   padding-left: 44px;
-}
-.finder input,
-.finder select {
-  border: 0;
 }
 .finder input::placeholder {
   color: var(--color-graphite);
@@ -646,7 +569,7 @@ h3 {
 .school h3 {
   font: 400 clamp(32px, 2.8vw, 54px)/1.03 var(--font-display);
   text-wrap: balance;
-  max-width: 16ch;
+  max-width: 21ch;
   margin: 8px 0 0;
 }
 .school span {
@@ -656,6 +579,8 @@ h3 {
   width: 52px;
   height: 52px;
   flex-shrink: 0;
+  clip-path: var(--action-shape);
+  border-radius: 4px;
 }
 .wrap a.school:hover,
 .wrap .card a:hover {
@@ -679,17 +604,20 @@ h3 {
 }
 .options [aria-pressed='true'] {
   color: var(--color-crimson);
-  box-shadow: inset 0 -4px var(--color-crimson);
+  box-shadow: inset 0 -2px var(--color-crimson);
 }
 .wrap > div:has(.cards) + .secondary {
   margin-top: 26px;
 }
 .card {
   border: 1px solid #64646924;
-  transition: box-shadow 0.24s;
+  transition:
+    box-shadow 0.24s,
+    border-color 0.24s;
 }
-.card:hover {
-  box-shadow: 0 12px 30px #64646922;
+.card:is(:hover, :focus-within) {
+  box-shadow: 0 6px 20px #64646914;
+  border-color: #64646944;
 }
 .card-body {
   padding: clamp(18px, 2vw, 32px);
@@ -713,9 +641,7 @@ h3 {
   color: var(--color-crimson);
 }
 .more {
-  margin-top: 22px;
-  border-top: var(--separator);
-  padding-top: 18px;
+  margin-top: 28px;
   width: 100%;
   justify-content: space-between;
   color: var(--color-crimson);
@@ -997,29 +923,17 @@ thead a:focus-visible {
   nav {
     gap: 15px;
   }
-  .copy {
-    margin-left: 7%;
-    width: 46%;
-  }
   .finder h2 {
     font-size: 30px;
     margin-right: 6px;
   }
-  .finder .wrap {
-    width: 92%;
-  }
-  .hero .actions {
-    font-size: 13px;
-  }
+
   .school span {
     width: 42px;
     height: 42px;
   }
 }
 @media (max-width: 1000px) {
-  :root {
-    --edge: 6%;
-  }
   .bar {
     font-size: 15px;
   }
@@ -1058,24 +972,7 @@ thead a:focus-visible {
     border-top: none;
     min-height: 40px;
   }
-  .copy {
-    width: 42%;
-    margin-left: 6%;
-  }
-  .copy p {
-    font-size: 15px;
-  }
-  .copy .eyebrow {
-    margin-bottom: 12px;
-  }
-  .slider {
-    margin-top: 14px;
-  }
-  .hero .actions {
-    margin-top: 18px;
-  }
   .finder .wrap {
-    width: 88%;
     grid-template-columns: 1.25fr 1fr auto;
   }
   .finder h2 {
@@ -1107,9 +1004,6 @@ thead a:focus-visible {
   }
 }
 @media (max-width: 760px) {
-  :root {
-    --edge: 6%;
-  }
   html {
     scroll-padding-top: 90px;
   }
@@ -1125,30 +1019,6 @@ thead a:focus-visible {
   .utility a {
     gap: 5px;
   }
-  .copy {
-    width: auto;
-    margin: 10px 0 0;
-    padding: 0 var(--edge) 26px;
-  }
-  .copy .eyebrow {
-    font-size: 11px;
-    margin-bottom: 14px;
-  }
-  .hero .actions {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
-  .hero .cta {
-    font-size: 13px;
-  }
-  .copy p {
-    font-size: 16px;
-  }
-  .slider {
-    margin-top: 12px;
-  }
   .finder .wrap {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 12px;
@@ -1157,6 +1027,7 @@ thead a:focus-visible {
     grid-column: 1/-1;
   }
   .finder .cta {
+    min-height: 48px;
     padding: 0 1.45em;
     gap: 6px;
     font-size: 14px;
@@ -1285,12 +1156,6 @@ thead a:focus-visible {
   }
   .comparison {
     gap: 6px;
-  }
-  .hero .actions {
-    gap: 4px 10px;
-  }
-  .hero .cta {
-    padding: 0 1.8em;
   }
   .controls {
     grid-template-columns: minmax(0, 1fr);

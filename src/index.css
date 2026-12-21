@@ -17,7 +17,8 @@
   font-display: swap;
 }
 :root {
-  --gutter: clamp(24px, 7vw, 144px);
+  --nav-height: clamp(84px, 6.5vw, 108px);
+  --action-shape: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%);
   font: 400 16px/1.6 var(--font-sans);
   color: var(--color-graphite);
   background: white;
@@ -81,14 +82,14 @@ nav a,
 }
 .bar {
   margin: 0 auto;
-  width: min(100% - 2 * var(--gutter), 1650px);
-  min-height: clamp(88px, 6.9vw, 120px);
+  width: calc(100% - 2 * var(--edge));
+  min-height: var(--nav-height);
   justify-content: space-between;
   gap: 20px;
   font-size: clamp(14px, 1.02vw, 17px);
 }
 .brand {
-  width: clamp(200px, 16.5vw, 300px);
+  width: clamp(190px, 15.5vw, 264px);
   margin-left: -0.34vw;
 }
 nav {
@@ -112,11 +113,11 @@ nav a {
 }
 .cta {
   @apply relative isolate justify-center;
-  gap: 0.8em;
-  line-height: 1.2;
-  padding: 0 2em;
-  min-height: 3.45em;
-  color: white;
+  gap: 0.9em;
+  line-height: 1.25;
+  padding: 0.8em 1.45em;
+  min-height: max(46px, 3.35em);
+  color: var(--action-ink, white);
   white-space: nowrap;
 }
 .cta::before {
@@ -124,78 +125,42 @@ nav a {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--color-crimson);
-  clip-path: polygon(1.53em 0, 100% 0, calc(100% - 1.53em) 100%, 0 100%);
+  background: var(--action-fill, var(--color-crimson));
+  clip-path: var(--action-shape);
+  border-radius: 4px;
+  transition: background-color 0.2s;
 }
 .cta:hover {
-  color: white;
+  color: var(--action-ink, white);
 }
-.cta:hover::before {
-  background: var(--color-graphite);
+.cta:not(:disabled):hover::before {
+  background: var(--action-hover, color-mix(in srgb, var(--color-crimson), black 18%));
 }
 .cta svg,
-.secondary svg {
-  transition: transform 0.2s;
+.secondary svg,
+.more svg,
+.school span svg {
+  transition: transform 0.2s ease-out;
 }
-.cta:hover svg,
-.secondary:hover svg {
+.cta:not(:disabled):hover svg:last-child,
+.secondary:hover svg:last-child,
+.card a:hover .more svg,
+.school:hover span svg {
   transform: translateX(3px);
 }
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  @apply flex items-center;
-  min-height: clamp(550px, 46vw, 900px);
-  container-type: inline-size;
-}
-.visual {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-}
-.frame {
-  position: absolute;
-  width: max(110cqw, 1230px);
-  aspect-ratio: 1;
-  left: calc(53.5% - max(5.48cqw, 61.3px));
-  top: 48%;
-  transform: translateY(-50%);
-}
-.window,
-.frame:after,
-.frame:before {
-  position: absolute;
-  inset: 0;
-}
-.portrait {
-  position: absolute;
-  left: calc(8.752% + max(22.08cqw, 264px) - max(32.454cqw, 331.752px));
-  top: calc(50% - max(22.08cqw, 264px));
-  width: max(54cqw, 552px);
-  height: auto;
-}
-.detail {
-  z-index: 1;
-  clip-path: url(#braids);
-  pointer-events: none;
-}
-.copy {
-  padding: 36px 0;
-  width: 44%;
-  margin-left: var(--gutter);
-}
-h1 {
+h1,
+.hero-title {
   font: 400 clamp(80px, 7.8vw, 158px)/0.96 var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.003em;
   margin-left: -0.023em;
 }
-h1 span {
+h1 span,
+.hero-title span {
   color: var(--color-crimson);
 }
-h1:after {
+h1:after,
+.hero-title:after {
   content: '';
   display: block;
   width: 0.82em;
@@ -203,43 +168,23 @@ h1:after {
   background: center/contain no-repeat url(/assets/brand/olrich-accent-crimson.svg);
   margin: 0.21em 0 0.23em 0.024em;
 }
-.copy p {
-  text-wrap: balance;
-  max-width: 26em;
-  font-size: clamp(16px, 1.37vw, 25px);
-  line-height: 1.58;
-  letter-spacing: -0.008em;
-}
 .actions {
-  gap: clamp(16px, 1.65vw, 32px);
-  margin-top: clamp(24px, 2.3vw, 42px);
+  gap: clamp(20px, 2vw, 36px);
+  margin-top: clamp(24px, 2vw, 38px);
   font-size: clamp(14px, 1.07vw, 19px);
-}
-.actions .cta {
-  margin-left: -0.72em;
 }
 .secondary {
   gap: 0.5em;
   min-height: 44px;
-  white-space: nowrap;
+  width: fit-content;
+  line-height: 1.4;
+  color: var(--color-crimson);
   font-size: 0.94em;
 }
 .secondary svg {
   color: var(--color-crimson);
 }
-@media (min-width: 1957px) {
-  .hero {
-    min-height: 46vw;
-  }
-}
 @media (max-width: 1179px) {
-  .copy {
-    margin-left: 9%;
-    width: 43%;
-  }
-  .bar {
-    width: 93%;
-  }
   .tools {
     gap: 6px;
   }
@@ -257,10 +202,6 @@ h1:after {
   nav {
     display: none;
   }
-  .copy {
-    margin-left: 6%;
-    width: 42%;
-  }
   h1 {
     font-size: 8.7vw;
   }
@@ -269,25 +210,9 @@ h1:after {
     flex-direction: column;
     gap: 8px;
   }
-  .copy p {
-    max-width: 95%;
-  }
-  .hero {
-    min-height: 500px;
-  }
-  .portrait {
-    width: max(56cqw, 502px);
-    top: calc(50% - 240px);
-    left: calc(8.752% + 240px - max(33.656cqw, 301.702px));
-  }
-  .frame {
-    width: 1110px;
-    left: calc(51% - 55.3px);
-  }
 }
 @media (max-width: 760px) {
   .bar {
-    width: calc(100% - 40px);
     min-height: 82px;
   }
   .brand {
@@ -295,51 +220,12 @@ h1:after {
     margin-left: -4px;
   }
 
-  .hero {
-    display: block;
-    min-height: 0;
-  }
-  .detail {
-    display: none;
-  }
-  .visual {
-    position: relative;
-    height: clamp(69vw, 405px, 79vw);
-    width: 100%;
-    z-index: 0;
-  }
-  .frame {
-    width: max(152cqw, 600px);
-    left: 50%;
-    top: auto;
-    bottom: calc(8px - max(7.57cqw, 29.9px));
-    transform: translateX(-50%);
-  }
-  .window .portrait {
-    width: 100cqw;
-    left: 50%;
-    right: auto;
-    top: auto;
-    transform: translateX(-50%);
-    bottom: calc(4.985% + clamp(69cqw, 405px, 79cqw) - 100cqw - 8px);
-  }
-
-  .copy {
-    position: relative;
-    width: auto;
-    padding: 0 8% 38px;
-    margin: 10px 0 0;
-  }
   h1 {
     font-size: clamp(58px, 16vw, 82px);
   }
   h1:after {
     margin: 0.24em 0 0.29em 0.02em;
     width: 1em;
-  }
-  .copy p {
-    font-size: 16px;
-    max-width: 28em;
   }
   .actions {
     margin-top: 20px;
@@ -355,9 +241,6 @@ h1:after {
     align-items: center;
     gap: 15px;
   }
-  .copy {
-    margin-top: 8px;
-  }
 }
 @media (max-width: 360px) {
   .brand {
@@ -366,29 +249,11 @@ h1:after {
   .bar {
     gap: 4px;
   }
-  .copy {
-    margin-top: 5px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
-  }
-}
-.frame:before,
-.frame:after {
-  content: '';
-  background: center/contain no-repeat url(/assets/brand/olrich-geometric-frame-crimson.svg);
-}
-.frame:before {
-  background-image: url(/assets/brand/olrich-geometric-outline-mist.svg);
-  transform: scale(1.045);
-}
-.window {
-  mask: url(/assets/brand/olrich-geometric-aperture.svg) center/contain no-repeat;
-}
-@media (max-width: 760px) {
-  .frame:before {
-    transform: scale(1.02);
   }
 }

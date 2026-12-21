@@ -122,6 +122,22 @@ test('Every route renders content, metadata and accessible Lucide icons without 
       html,
       /<svg[^>]+aria-hidden="true"[^>]+class="lucide|<svg[^>]+class="lucide[^>]+aria-hidden="true"/,
     )
+    if (path === '/') {
+      const hero = html.match(/<section[^>]*aria-roledescription="carousel".*?<\/section>/s)?.[0]
+      assert.ok(hero)
+      const panels = hero.split('aria-roledescription="slide"').slice(1)
+      assert.equal(panels.length, 3)
+      assert.doesNotMatch(panels[0], /^[^>]*\binert\b/)
+      assert.match(panels[0], /<h1[^>]*>Your future/)
+      assert.ok(panels[0].includes('href="/programmes/"'))
+      for (const [index, school] of ['it', 'business'].entries()) {
+        assert.match(panels[index + 1], /^[^>]*\binert\b/)
+        assert.ok(panels[index + 1].includes(`href="${schoolPath(school)}"`))
+      }
+      assert.equal(hero.match(/aria-current="true"/g)?.length, 1)
+      assert.match(hero, /aria-label="Previous slide"/)
+      assert.match(hero, /aria-label="Next slide"/)
+    }
     if (path === '/404.html') assert.ok(html.includes('content="noindex"'))
     else
       assert.ok(

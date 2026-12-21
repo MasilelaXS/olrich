@@ -10,7 +10,7 @@ Use Node.js 24 and npm. From the repository root, stop any running dev server an
 git fetch origin
 git switch feature/home-and-about
 git pull --ff-only origin feature/home-and-about
-npm ci
+npm ci --include=dev
 npm run dev
 ```
 
@@ -23,7 +23,7 @@ The build renders every route from `src/content/site.ts` as HTML before React ad
 - React Router uses the same routes for static rendering and browser navigation. Links between pages, search and filters update the URL without a document reload. Direct visits and refreshes work on static hosting with directory indexes.
 - Tailwind CSS runs through the Vite plugin. The colour, font and breakpoint tokens live in `src/styles.css`. Existing CSS retains the geometric artwork, portrait mask and tailored responsive details.
 - Lucide React supplies the interface icons through `src/components/Icon.tsx`. The logo, brand frame and artwork remain separate.
-- Motion animates changes to the hero and study options. The initial content is visible immediately and reduced motion skips these effects.
+- Embla Carousel moves the entire homepage slide on swipe, drag or control activation. The left and right arrow keys work while a slide control has focus. Motion animates changes to study options. Initial content appears immediately, and reduced motion skips the control transitions.
 
 ## Editing content
 
