@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { creed, mission, missionGoals, recognition, values } from './content/academy'
 import { Icon } from './components/Icon'
 
@@ -21,10 +22,10 @@ export function About() {
     <>
       <section className="wrap about-hero" aria-labelledby="about-heading">
         <div>
-          <a href="/" className="home-link">
+          <Link to="/" className="home-link">
             <Icon name="arrow" />
             Home
-          </a>
+          </Link>
           <h1 id="about-heading">
             About
             <br />
@@ -43,7 +44,7 @@ export function About() {
           fetchPriority="high"
         />
       </section>
-      <section className="story" aria-labelledby="history">
+      <section className="story bg-mist" aria-labelledby="history">
         <div className="wrap pad">
           <h2 id="history" className="display">
             Our <span>story</span>
@@ -97,7 +98,7 @@ export function About() {
           <Commitments title="Our commitments to learners and partners" items={creed} />
         </div>
       </section>
-      <section className="culture" aria-labelledby="values">
+      <section className="culture bg-mist" aria-labelledby="values">
         <div className="wrap pad split">
           <div>
             <h2 className="display" id="values">
@@ -116,7 +117,7 @@ export function About() {
                   {name}
                   <Icon name="down" />
                 </summary>
-                <div className="description">
+                <div className="description pb-6">
                   <p>{description}</p>
                   <p>
                     <strong>Our commitment</strong>

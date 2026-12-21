@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+import { useQuery } from '../useQuery'
 import { useRef, useState } from 'react'
 import { contact, enquiry } from '../content/contact'
 import { schools, schoolKeys, routes } from '../content/programmes'
@@ -6,17 +8,19 @@ import { Icon } from './Icon'
 
 export function Brand() {
   return (
-    <a className="brand" href="/" aria-label="Olrich Academy home">
+    <Link className="brand block shrink-0" to="/" aria-label="Olrich Academy home">
       <img
+        className="block h-auto w-full"
         src="/assets/brand/olrich-logo.png"
         width="960"
         height="293"
         alt="Olrich Academy — Touch of Technology in Education"
       />
-    </a>
+    </Link>
   )
 }
 export function Header({ page }: { page: Page }) {
+  const [query] = useQuery()
   const [open, setOpen] = useState(false)
   const [study, setStudy] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -26,32 +30,40 @@ export function Header({ page }: { page: Page }) {
     setOpen(false)
   }
   const link = (url: string, label: string) => (
-    <a href={url} aria-current={url === page.path ? 'page' : undefined}>
+    <Link to={url} aria-current={url === page.path ? 'page' : undefined}>
       {label}
-    </a>
+    </Link>
   )
   const search = (
-    <a className="icon" href="/programmes/#search-programmes" aria-label="Search programmes">
+    <Link
+      className="icon size-[46px] justify-center"
+      to="/programmes/#search-programmes"
+      aria-label="Search programmes"
+    >
       <Icon name="search" />
-    </a>
+    </Link>
   )
   const action = (
-    <a
+    <Link
       className="cta"
-      href={
+      to={
         page.kind === 'course'
           ? contactPath(page.course)
           : page.kind === 'contact'
-            ? '#enquire'
+            ? { search: query.toString(), hash: '#enquire' }
             : '/contact/#enquire'
       }
     >
       Enquire now <Icon name="up" />
-    </a>
+    </Link>
   )
   return (
     <>
-      <div className="utility" role="navigation" aria-label="Contact shortcuts">
+      <div
+        className="utility bg-crimson text-white"
+        role="navigation"
+        aria-label="Contact shortcuts"
+      >
         <div className="bar">
           <a href={enquiry()}>
             <Icon name="chat" />
@@ -61,17 +73,18 @@ export function Header({ page }: { page: Page }) {
             <Icon name="mail" />
             {contact.email}
           </a>
-          <a className="visit" href="/contact/#visit">
+          <Link className="visit" to="/contact/#visit">
             <Icon name="pin" />
             Visit us
-          </a>
-          <a href="/contact/?topic=prospectus#enquire">
+          </Link>
+          <Link to="/contact/?topic=prospectus#enquire">
             <Icon name="book" />
             Request prospectus
-          </a>
+          </Link>
         </div>
       </div>
       <header
+        className="sticky top-0 z-4 bg-white"
         onKeyDown={(e) => {
           if (e.key !== 'Escape') return
           if (study) {
@@ -96,7 +109,7 @@ export function Header({ page }: { page: Page }) {
             <button
               type="button"
               ref={toggle}
-              className="icon menu"
+              className="icon menu size-[46px] justify-center"
               onClick={() => {
                 setOpen(!open)
                 setStudy(false)
@@ -130,22 +143,22 @@ export function Header({ page }: { page: Page }) {
                 <div>
                   <strong>Our schools</strong>
                   {schoolKeys.map((s) => (
-                    <a href={schoolPath(s)} key={s}>
+                    <Link to={schoolPath(s)} key={s}>
                       {schools[s]}
-                    </a>
+                    </Link>
                   ))}
                 </div>
                 <div>
                   <strong>Study options</strong>
                   {Object.entries(routes).map(([type, label]) => (
-                    <a key={type} href={'/programmes/?type=' + type}>
+                    <Link key={type} to={'/programmes/?type=' + type}>
                       {label}
-                    </a>
+                    </Link>
                   ))}
                 </div>
-                <a href="/programmes/">
+                <Link to="/programmes/">
                   Explore all programmes <Icon name="arrow" />
-                </a>
+                </Link>
               </div>
             </div>
             {link('/admissions/', 'Admissions')}

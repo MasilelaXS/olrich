@@ -14,11 +14,6 @@
 .skip:focus {
   top: 12px;
 }
-header {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-}
 .mobile-tools {
   display: none;
 }
@@ -26,7 +21,7 @@ header {
 nav a[aria-current],
 .back,
 .home-link {
-  color: var(--red);
+  color: var(--color-crimson);
 }
 nav svg {
   width: 1em;
@@ -50,15 +45,13 @@ nav svg {
 }
 .display,
 .admissions h2 {
-  font:
-    400 clamp(44px, 4.1vw, 82px)/1.03 'Bebas Neue',
-    sans-serif;
+  font: 400 clamp(44px, 4.1vw, 82px)/1.03 var(--font-display);
   text-wrap: balance;
   margin: 0 0 24px;
 }
 .display span,
 .description strong {
-  color: var(--red);
+  color: var(--color-crimson);
 }
 .wrap p,
 .intro p {
@@ -74,10 +67,6 @@ nav svg {
 :where(section[id], input[type='search']) {
   scroll-margin-top: 24px;
 }
-.search-field {
-  position: relative;
-  color: var(--ink);
-}
 .search-field svg {
   position: absolute;
   left: 15px;
@@ -86,7 +75,7 @@ nav svg {
 }
 .controls input::placeholder {
   opacity: 1;
-  color: var(--ink);
+  color: var(--color-graphite);
 }
 .filter-summary {
   display: flex;
@@ -98,7 +87,7 @@ nav svg {
 }
 .filter-summary button {
   min-height: 44px;
-  color: var(--red);
+  color: var(--color-crimson);
   text-decoration: underline;
 }
 summary {
@@ -115,14 +104,14 @@ summary::-webkit-details-marker {
   display: none;
 }
 summary:focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--color-crimson);
   outline-offset: 3px;
 }
 summary:hover {
-  color: var(--red);
+  color: var(--color-crimson);
 }
 summary svg {
-  color: var(--red);
+  color: var(--color-crimson);
   margin-left: auto;
 }
 details[open] > summary svg {
@@ -138,25 +127,15 @@ details[open] > summary svg {
 .recognition li:last-child {
   border-bottom: var(--separator);
 }
-.description {
-  padding: 0 0 24px;
-}
 .description p,
 .description a,
 .intro a {
   width: fit-content;
   margin-top: 16px;
-  color: var(--red);
+  color: var(--color-crimson);
 }
 .empty {
-  padding-block: 24px;
   border-block: var(--separator);
-}
-.intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--mist);
-  align-items: center;
 }
 .intro img {
   height: 100%;
@@ -171,8 +150,6 @@ details[open] > summary svg {
   font-size: clamp(38px, 3.7vw, 74px);
 }
 .admissions {
-  background: var(--red);
-  color: white;
   padding: clamp(56px, 5vw, 90px) 0;
 }
 .admissions h2 {
@@ -183,14 +160,14 @@ details[open] > summary svg {
 }
 .admissions .cta,
 .admissions .cta:hover {
-  color: var(--red);
+  color: var(--color-crimson);
   flex: none;
 }
 .admissions .cta:before {
   background: white;
 }
 .admissions .cta:hover:before {
-  background: var(--mist);
+  background: var(--color-mist);
 }
 .admissions .cta:focus-visible {
   outline-color: white;
@@ -205,11 +182,9 @@ footer {
   flex-wrap: wrap;
 }
 footer h2 {
-  font:
-    700 1.07em Montserrat,
-    sans-serif;
+  font: 700 1.07em var(--font-sans);
   margin: 0 0 12px;
-  color: var(--red);
+  color: var(--color-crimson);
 }
 footer address {
   font-style: normal;
@@ -249,20 +224,14 @@ footer div a {
   width: 100%;
   height: auto;
 }
-.story,
-.culture {
-  background: var(--mist);
-}
 .dates {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6vw;
 }
 .dates h3 {
-  font:
-    400 clamp(50px, 5.3vw, 94px)/1 'Bebas Neue',
-    sans-serif;
-  color: var(--red);
+  font: 400 clamp(50px, 5.3vw, 94px)/1 var(--font-display);
+  color: var(--color-crimson);
   margin: 12px 0 18px;
 }
 .dates > div {
@@ -288,7 +257,7 @@ footer div a {
   margin-top: 24px;
 }
 .commitments summary {
-  color: var(--red);
+  color: var(--color-crimson);
 }
 .commitments ul {
   margin: 0 0 24px;
@@ -302,7 +271,7 @@ footer div a {
 }
 .value summary small {
   font-size: 14px;
-  color: var(--red);
+  color: var(--color-crimson);
   min-width: 2em;
 }
 .value p + p {
@@ -350,7 +319,7 @@ footer div a {
     inset: 100% 0 auto;
     background: white;
     padding: 0 var(--edge) 24px;
-    border-bottom: 2px solid var(--red);
+    border-bottom: 2px solid var(--color-crimson);
   }
   nav a {
     min-height: 50px;
@@ -384,8 +353,7 @@ footer div a {
   .split,
   .dates,
   .principles > div,
-  .row,
-  .intro {
+  .row {
     display: block;
   }
   .intro > div {
@@ -436,19 +404,15 @@ footer div a {
   }
 }
 /* Navigation */
+header {
+  box-shadow: 0 2px 12px #64646912;
+}
 :root {
   --edge: max(7%, (100% - 1420px)/2);
   --line: #64646945;
 }
 html {
   scroll-padding-top: clamp(100px, 8vw, 132px);
-}
-header {
-  box-shadow: 0 2px 12px #64646912;
-}
-.utility {
-  background: var(--red);
-  color: white;
 }
 .utility .bar {
   justify-content: flex-start;
@@ -469,9 +433,7 @@ header {
 .baseline,
 .compare-choice,
 .section-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  @apply flex items-center gap-2;
 }
 .utility a {
   font-weight: 400;
@@ -491,8 +453,8 @@ header {
 }
 nav > a[aria-current],
 .study .active {
-  box-shadow: inset 0 -3px var(--red);
-  color: var(--red);
+  box-shadow: inset 0 -3px var(--color-crimson);
+  color: var(--color-crimson);
 }
 .study > button {
   min-height: 48px;
@@ -508,7 +470,7 @@ nav > a[aria-current],
   transform: translateX(-50%);
   width: min(740px, 96vw);
   background: white;
-  border-top: 3px solid var(--red);
+  border-top: 3px solid var(--color-crimson);
   box-shadow: 0 18px 32px #0002;
 }
 #study-menu:not([hidden]) {
@@ -523,7 +485,7 @@ nav > a[aria-current],
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.13em;
-  color: var(--red);
+  color: var(--color-crimson);
 }
 #study-menu div {
   padding: 26px;
@@ -536,16 +498,12 @@ nav > a[aria-current],
 }
 #study-menu > a {
   padding: 8px 26px;
-  background: var(--mist);
+  background: var(--color-mist);
   grid-column: 1/-1;
-  color: var(--red);
+  color: var(--color-crimson);
 }
 .baseline {
-  width: 100%;
   border-top: var(--separator);
-  padding-top: 24px;
-  justify-content: space-between;
-  margin-top: 16px;
 }
 .baseline a {
   font-weight: 700;
@@ -561,14 +519,11 @@ footer div svg {
   width: fit-content;
   white-space: normal;
   line-height: 1.4;
-  color: var(--red);
+  color: var(--color-crimson);
 }
 h3 {
   margin: 0 0 14px;
   line-height: 1.3;
-}
-.mist {
-  background: var(--mist);
 }
 /* Featured study options */
 .copy .eyebrow {
@@ -577,8 +532,6 @@ h3 {
 .slider {
   gap: 14px;
   margin-top: clamp(22px, 2.8vw, 52px);
-  font-size: 13px;
-  font-weight: bold;
 }
 .slider button {
   border: var(--separator);
@@ -587,7 +540,7 @@ h3 {
   border-radius: 50%;
 }
 .slider button:hover {
-  background: var(--red);
+  background: var(--color-crimson);
   color: white;
 }
 .slider div {
@@ -601,7 +554,7 @@ h3 {
   flex: 1;
 }
 .slider .selected {
-  background: var(--red);
+  background: var(--color-crimson);
 }
 .slider svg {
   width: 16px;
@@ -612,8 +565,6 @@ h3 {
   object-position: 40% center;
 }
 .finder {
-  background: var(--red);
-  color: white;
   padding-block: clamp(30px, 3.2vw, 58px);
 }
 .finder form {
@@ -623,14 +574,12 @@ h3 {
   align-items: center;
 }
 .finder h2 {
-  font:
-    400 clamp(32px, 3vw, 60px)/1 'Bebas Neue',
-    sans-serif;
+  font: 400 clamp(32px, 3vw, 60px)/1 var(--font-display);
   margin-right: 2vw;
 }
 .finder .cta,
 .comparison .cta {
-  color: var(--red);
+  color: var(--color-crimson);
   font-size: 15px;
 }
 .finder .cta:before,
@@ -639,7 +588,7 @@ h3 {
 }
 .finder .cta:hover:before,
 .comparison .cta:hover:before {
-  background: var(--mist);
+  background: var(--color-mist);
 }
 
 .finder input,
@@ -647,18 +596,9 @@ h3 {
 .enquiry select,
 .controls select,
 .controls input {
-  font:
-    400 16px/1.4 Montserrat,
-    sans-serif;
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  background: white;
-  color: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  min-height: 52px;
-  text-overflow: ellipsis;
+  font: 400 16px/1.4 var(--font-sans);
+  @apply w-full min-w-0 min-h-[52px] rounded-none bg-white text-graphite p-3 text-ellipsis;
+  border: 1px solid var(--color-graphite);
 }
 .search-field input {
   padding-left: 44px;
@@ -668,16 +608,7 @@ h3 {
   border: 0;
 }
 .finder input::placeholder {
-  color: var(--ink);
-}
-.school-grid,
-.cards,
-.steps,
-.overview,
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2vw, 40px);
+  color: var(--color-graphite);
 }
 .section-head {
   justify-content: space-between;
@@ -686,17 +617,7 @@ h3 {
 .section-head h2 {
   margin: 0;
 }
-.eyebrow {
-  margin-bottom: 12px;
-}
 .school {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: white;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
   gap: 24px;
   min-height: clamp(310px, 26vw, 470px);
   padding: clamp(26px, 2.5vw, 50px);
@@ -723,15 +644,13 @@ h3 {
   color: white;
 }
 .school h3 {
-  font:
-    400 clamp(32px, 2.8vw, 54px)/1.03 'Bebas Neue',
-    sans-serif;
+  font: 400 clamp(32px, 2.8vw, 54px)/1.03 var(--font-display);
   text-wrap: balance;
   max-width: 16ch;
   margin: 8px 0 0;
 }
 .school span {
-  background: var(--red);
+  background: var(--color-crimson);
   display: grid;
   place-items: center;
   width: 52px;
@@ -759,50 +678,21 @@ h3 {
   font-size: clamp(14px, 1.2vw, 20px);
 }
 .options [aria-pressed='true'] {
-  color: var(--red);
-  box-shadow: inset 0 -4px var(--red);
-}
-.cards,
-.steps {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 30px 0 0;
+  color: var(--color-crimson);
+  box-shadow: inset 0 -4px var(--color-crimson);
 }
 .wrap > div:has(.cards) + .secondary {
   margin-top: 26px;
 }
 .card {
-  background: white;
-  display: flex;
-  flex-direction: column;
   border: 1px solid #64646924;
   transition: box-shadow 0.24s;
 }
 .card:hover {
   box-shadow: 0 12px 30px #64646922;
 }
-.card a {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.thumb {
-  overflow: hidden;
-  aspect-ratio: 1.76;
-}
-.thumb img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: 50% 35%;
-}
 .card-body {
   padding: clamp(18px, 2vw, 32px);
-  display: flex;
-  align-items: start;
-  flex-direction: column;
-  flex: 1;
-  color: var(--ink);
 }
 .card small {
   letter-spacing: 0.08em;
@@ -820,7 +710,7 @@ h3 {
   font-size: 14px;
 }
 .meta svg {
-  color: var(--red);
+  color: var(--color-crimson);
 }
 .more {
   margin-top: 22px;
@@ -828,7 +718,7 @@ h3 {
   padding-top: 18px;
   width: 100%;
   justify-content: space-between;
-  color: var(--red);
+  color: var(--color-crimson);
   font-size: 14px;
 }
 .card a:hover .more {
@@ -836,46 +726,30 @@ h3 {
 }
 .compare-choice {
   font-size: 14px;
-  font-weight: 700;
   padding: 12px clamp(18px, 2vw, 32px);
   cursor: pointer;
   border-top: var(--separator);
 }
-.compare-choice input {
-  height: 18px;
-  width: 18px;
-  accent-color: var(--red);
-  margin: 0;
-}
 .compare-choice:has(:checked) {
-  background: var(--red);
+  background: var(--color-crimson);
   color: white;
 }
 .compare-choice:has(:checked) input {
   outline-color: white;
 }
 .card:has(:checked) {
-  border-color: var(--red);
+  border-color: var(--color-crimson);
 }
 .card:has(:disabled) label {
   cursor: default;
 }
-.steps {
-  list-style: none;
-  padding: 0;
-}
 .steps li {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
   border-top: var(--separator);
   padding: 24px 0 0;
 }
 .steps li > span {
-  font:
-    400 56px/1 'Bebas Neue',
-    sans-serif;
-  color: var(--red);
+  font: 400 56px/1 var(--font-display);
+  color: var(--color-crimson);
   margin-bottom: 16px;
 }
 .steps li h3,
@@ -903,11 +777,11 @@ h3 {
   gap: 16px;
 }
 .checklist li svg {
-  color: var(--red);
+  color: var(--color-crimson);
 }
 /* Inner pages */
 .mast {
-  background: var(--mist);
+  background: var(--color-mist);
 }
 .mast .wrap > div {
   padding-block: clamp(30px, 3vw, 58px);
@@ -915,7 +789,7 @@ h3 {
 .mast h1 {
   font-size: clamp(58px, 5.4vw, 106px);
   margin-top: 18px;
-  color: var(--ink);
+  color: var(--color-graphite);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -944,13 +818,13 @@ h3 {
 }
 .illustrated:before {
   content: '';
-  background: var(--red);
+  background: var(--color-crimson);
   position: absolute;
   inset: 0 0 0 53.5%;
   clip-path: polygon(15.5% 0, 17% 0, 1.5% 100%, 0 100%);
 }
 .illustrated .secondary {
-  color: var(--ink);
+  color: var(--color-graphite);
   font-size: 14px;
 }
 .catalogue {
@@ -963,11 +837,7 @@ h3 {
 }
 .controls label,
 .enquiry label {
-  display: block;
-  font-size: 14px;
-  font-weight: bold;
-  flex: 1;
-  min-width: 0;
+  @apply block min-w-0 flex-1 text-[14px] font-bold;
 }
 .controls label:first-child {
   flex: 1.5;
@@ -986,13 +856,8 @@ h3 {
   margin-top: 6px;
 }
 .comparison {
-  position: sticky;
-  bottom: 12px;
   width: fit-content;
-  max-width: 100%;
   margin: 24px auto 0;
-  background: var(--red);
-  color: white;
   padding: 12px 24px;
   gap: 24px;
   font-size: 14px;
@@ -1014,7 +879,7 @@ dialog {
   max-width: 96vw;
   border: none;
   padding: clamp(14px, 3vw, 44px);
-  color: var(--ink);
+  color: var(--color-graphite);
 }
 dialog::backdrop {
   background: #0008;
@@ -1032,7 +897,7 @@ dialog .icon {
   flex: none;
 }
 .comparison dialog button:focus-visible {
-  outline-color: var(--red);
+  outline-color: var(--color-crimson);
 }
 .table-scroll {
   overflow: auto;
@@ -1051,7 +916,7 @@ td {
   min-width: 200px;
 }
 th {
-  background: var(--mist);
+  background: var(--color-mist);
 }
 th:first-child {
   min-width: 132px;
@@ -1060,7 +925,7 @@ thead th {
   position: sticky;
   top: 0;
   color: white;
-  background: var(--red);
+  background: var(--color-crimson);
 }
 thead a:hover {
   color: white;
@@ -1069,16 +934,10 @@ thead a:hover {
 thead a:focus-visible {
   outline-color: white;
 }
-.overview,
-.contact-grid {
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 6vw;
-  align-items: start;
-}
 .overview h3,
 .visit-card h3 {
   margin: 28px 0 10px;
-  color: var(--red);
+  color: var(--color-crimson);
 }
 .overview > div .secondary,
 .visit-card .secondary {
@@ -1087,8 +946,7 @@ thead a:focus-visible {
 .facts,
 .visit-card {
   padding: clamp(24px, 3vw, 56px);
-  border-top: 5px solid var(--red);
-  background: var(--mist);
+  border-top: 5px solid var(--color-crimson);
 }
 .facts h2 {
   font-size: clamp(20px, 1.7vw, 28px);
@@ -1110,11 +968,6 @@ thead a:focus-visible {
 }
 .enquiry label + label {
   margin-top: 20px;
-}
-.message {
-  padding: 24px;
-  margin-top: 26px;
-  background: var(--mist);
 }
 .message p {
   margin-top: 8px;
@@ -1229,12 +1082,6 @@ thead a:focus-visible {
     grid-column: 1/-1;
     font-size: 36px;
   }
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .steps {
-    grid-template-columns: 1fr;
-  }
   .steps li {
     padding-left: 75px;
     position: relative;
@@ -1246,11 +1093,6 @@ thead a:focus-visible {
   .controls {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .overview,
-  .contact-grid {
-    gap: 4vw;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
   .illustrated h1 {
     font-size: 5.8vw;
@@ -1324,12 +1166,6 @@ thead a:focus-visible {
     font-size: 16px;
     min-height: 48px;
   }
-  .school-grid,
-  .overview,
-  .contact-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
   .school {
     min-height: clamp(244px, 58vw, 382px);
     gap: 8px;
@@ -1349,7 +1185,7 @@ thead a:focus-visible {
     padding: 12px 0;
   }
   .options [aria-pressed='true'] {
-    box-shadow: inset 4px 0 var(--red);
+    box-shadow: inset 4px 0 var(--color-crimson);
     padding-left: 14px;
   }
   .section-head .secondary {
@@ -1379,7 +1215,7 @@ thead a:focus-visible {
     width: 100vw;
     height: 52vw;
     max-height: 340px;
-    border-bottom: 5px solid var(--red);
+    border-bottom: 5px solid var(--color-crimson);
   }
   .illustrated:before {
     display: none;
@@ -1417,17 +1253,11 @@ thead a:focus-visible {
     align-items: center;
     flex-wrap: wrap;
   }
-  .contact-grid {
-    gap: 38px;
-  }
   .visit-card {
     padding: 22px;
   }
 }
 @media (max-width: 610px) {
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .meta {
     font-size: 13px;
   }
@@ -1483,7 +1313,7 @@ thead a:focus-visible {
     display: none;
   }
   header {
-    position: static;
+    position: static !important;
   }
   .bar,
   nav {
@@ -1517,7 +1347,7 @@ html:has(dialog[open]) {
     top: 0;
     padding: 12px;
     margin: 0;
-    background: var(--red);
+    background: var(--color-crimson);
     color: white;
   }
   .compact-comparison section > div {
@@ -1525,7 +1355,7 @@ html:has(dialog[open]) {
     border-bottom: var(--separator);
   }
   .compact-comparison a {
-    color: var(--red);
+    color: var(--color-crimson);
   }
   .compact-comparison svg {
     vertical-align: middle;

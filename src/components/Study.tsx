@@ -1,3 +1,5 @@
+import { Reveal } from './Reveal'
+import { Link, Form } from 'react-router'
 import { useState, type ReactNode } from 'react'
 import { programmes, routes, schools, schoolKeys, type Programme } from '../content/programmes'
 import { duration, pathFor, photo, schoolPath, schoolInfo, routeText } from '../content/site'
@@ -20,10 +22,10 @@ export function Masthead({
     <div className={'mast' + (image ? ' illustrated' : '')}>
       <div className="wrap">
         <div>
-          <a className="home-link" href={back || '/'}>
+          <Link className="home-link" to={back || '/'}>
             <Icon name="arrow" />
             {back ? 'All programmes' : 'Home'}
-          </a>
+          </Link>
           <h1>
             {title} <span>{accent}</span>
           </h1>
@@ -37,10 +39,10 @@ export function Masthead({
 
 export function QuickSearch() {
   return (
-    <section id="programmes" className="finder">
-      <form role="search" action="/programmes/" className="wrap">
+    <section id="programmes" className="finder bg-crimson text-white">
+      <Form role="search" action="/programmes/" className="wrap">
         <h2>Find a programme</h2>
-        <div className="search-field">
+        <div className="search-field relative text-graphite">
           <Icon name="search" />
           <input
             type="search"
@@ -61,7 +63,7 @@ export function QuickSearch() {
         <button className="cta">
           Search <Icon name="arrow" />
         </button>
-      </form>
+      </Form>
     </section>
   )
 }
@@ -71,18 +73,22 @@ export function Schools() {
     <section className="wrap pad">
       <div className="section-head">
         <div>
-          <div className="eyebrow">Study at Olrich</div>
+          <div className="eyebrow mb-3">Study at Olrich</div>
           <h2 className="display">
             Our <span>schools</span>
           </h2>
         </div>
-        <a className="secondary" href="/programmes/">
+        <Link className="secondary" to="/programmes/">
           View all programmes <Icon name="arrow" />
-        </a>
+        </Link>
       </div>
-      <div className="school-grid">
+      <div className="school-grid grid grid-cols-1 gap-6 tablet:grid-cols-2 tablet:gap-panel">
         {schoolKeys.map((s) => (
-          <a key={s} href={schoolPath(s)} className="school">
+          <Link
+            key={s}
+            to={schoolPath(s)}
+            className="school relative isolate flex items-end justify-between overflow-hidden text-white"
+          >
             <img alt="" src={photo(schoolInfo[s].image)} loading="lazy" />
             <div>
               <small>School of</small>
@@ -91,7 +97,7 @@ export function Schools() {
             <span>
               <Icon name="arrow" />
             </span>
-          </a>
+          </Link>
         ))}
       </div>
     </section>
@@ -100,12 +106,17 @@ export function Schools() {
 
 export function ProgrammeCard({ p, children }: { p: Programme; children?: ReactNode }) {
   return (
-    <article className="card">
-      <a href={pathFor(p)}>
-        <div className="thumb">
-          <img loading="lazy" src={photo(p.image)} alt="" />
+    <article className="card flex flex-col bg-white">
+      <Link className="flex flex-1 flex-col" to={pathFor(p)}>
+        <div className="thumb aspect-[1.76] overflow-hidden">
+          <img
+            className="block size-full object-cover object-[50%_35%]"
+            loading="lazy"
+            src={photo(p.image)}
+            alt=""
+          />
         </div>
-        <div className="card-body">
+        <div className="card-body flex flex-1 flex-col items-start text-graphite">
           <small>{routes[p.type]}</small>
           <h3>{p.name}</h3>
           {p.type !== 'certifications' && (
@@ -124,7 +135,7 @@ export function ProgrammeCard({ p, children }: { p: Programme; children?: ReactN
             View programme <Icon name="arrow" />
           </span>
         </div>
-      </a>
+      </Link>
       {children}
     </article>
   )
@@ -147,7 +158,7 @@ export function Highlights() {
       ].includes(p.slug),
   )
   return (
-    <section className="mist">
+    <section className="bg-mist">
       <div className="wrap pad">
         <h2 className="display">
           Explore <span>study options</span>
@@ -159,17 +170,17 @@ export function Highlights() {
             </button>
           ))}
         </div>
-        <div aria-live="polite">
+        <Reveal value={type}>
           <p>{routeText[type]}</p>
           <div className="cards">
             {selection.map((p) => (
               <ProgrammeCard key={p.slug} p={p} />
             ))}
           </div>
-        </div>
-        <a className="secondary" href={'/programmes/?type=' + type}>
+        </Reveal>
+        <Link className="secondary" to={'/programmes/?type=' + type}>
           View all {routes[type].toLowerCase()} <Icon name="arrow" />
-        </a>
+        </Link>
       </div>
     </section>
   )

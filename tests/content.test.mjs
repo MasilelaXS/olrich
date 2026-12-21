@@ -2,6 +2,14 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { resolve } from 'node:path'
 import { runnerImport } from 'vite'
+import {
+  matchRoutes,
+  createStaticHandler,
+  createStaticRouter,
+  StaticRouterProvider,
+} from 'react-router'
+import { createElement } from 'react'
+import { renderToString } from 'react-dom/server'
 const content = async (file) => (await runnerImport(resolve('src/content/' + file + '.ts'))).module
 const { programmes, findProgrammes } = await content('programmes')
 const { values, recognition, creed, missionGoals } = await content('academy')
@@ -47,9 +55,11 @@ test('Institutional content preserves ten values and five recognition names', ()
   ])
 })
 
-const { pages, pageFor, pathFor, contactPath, schoolPath, photo } = await content('site')
+const { pages, pathFor, contactPath, schoolPath, photo } = await content('site')
 const { email, message } = await content('contact')
 const { topics } = await content('faq')
+const { siteRoutes } = (await runnerImport(resolve('src/routes.tsx'))).module
+const pageFor = (path) => matchRoutes(siteRoutes, path || '/').at(-1).route.element.props.page
 
 test('Every published route resolves directly and has a distinct path and title', async () => {
   const { access } = await import('node:fs/promises')
@@ -93,5 +103,31 @@ test('The catalogue is ordered by level within each study type', () => {
       values,
       values.toSorted((a, b) => a - b),
     )
+  }
+})
+
+test('Every route renders content, metadata and accessible Lucide icons without JavaScript', async () => {
+  const { query, dataRoutes } = createStaticHandler(siteRoutes)
+  for (const { path, title } of [...pages, { path: '/404.html', title: 'Page not found' }]) {
+    const context = await query(new Request('https://www.olrichacademy.co.za' + path))
+    assert.ok(!(context instanceof Response))
+    assert.equal(context.errors, null)
+    const router = createStaticRouter(dataRoutes, context)
+    const html = renderToString(
+      createElement(StaticRouterProvider, { router, context, hydrate: false }),
+    )
+    assert.equal(html.match(/<h1\b/g)?.length, 1, path)
+    assert.ok(html.includes('<title>' + title + ' | Olrich Academy</title>'), path)
+    assert.match(
+      html,
+      /<svg[^>]+aria-hidden="true"[^>]+class="lucide|<svg[^>]+class="lucide[^>]+aria-hidden="true"/,
+    )
+    if (path === '/404.html') assert.ok(html.includes('content="noindex"'))
+    else
+      assert.ok(
+        html.includes('rel="canonical" href="https://www.olrichacademy.co.za' + path + '"'),
+        path,
+      )
+    assert.ok(!html.includes('Get started'))
   }
 })

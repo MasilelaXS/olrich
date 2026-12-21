@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { programmes, schools, routes, type Programme, type School } from './content/programmes'
 import { duration, schoolInfo, schoolPath, contactPath } from './content/site'
 import { enquiry, email } from './content/contact'
@@ -39,14 +40,14 @@ export function Course({ course: p }: { course: Programme }) {
   return (
     <>
       <Masthead title={p.name} image={p.image} back="/programmes/">
-        <div className="eyebrow">{routes[p.type]}</div>
-        <a href={schoolPath(p.school)} className="secondary">
+        <div className="eyebrow mb-3">{routes[p.type]}</div>
+        <Link to={schoolPath(p.school)} className="secondary">
           School of {schools[p.school]} <Icon name="arrow" />
-        </a>
+        </Link>
         <div className="actions">
-          <a className="cta" href={contactPath(p)}>
+          <Link className="cta" to={contactPath(p)}>
             Enquire now <Icon name="arrow" />
-          </a>
+          </Link>
         </div>
       </Masthead>
       <section className="wrap pad overview">
@@ -67,11 +68,11 @@ export function Course({ course: p }: { course: Programme }) {
               <p>{p.entry}</p>
             </>
           )}
-          <a href="/admissions/" className="secondary">
+          <Link to="/admissions/" className="secondary">
             How to apply <Icon name="arrow" />
-          </a>
+          </Link>
         </div>
-        <aside className="facts">
+        <aside className="facts bg-mist">
           <h2>{p.type === 'certifications' ? 'Certification enquiries' : 'Programme details'}</h2>
           {p.type === 'certifications' ? (
             <p>
@@ -103,15 +104,15 @@ export function Course({ course: p }: { course: Programme }) {
           </a>
         </aside>
       </section>
-      <section className="mist">
+      <section className="bg-mist">
         <div className="wrap pad">
           <div className="section-head">
             <h2 className="display">
               More from <span>this school</span>
             </h2>
-            <a href="/programmes/" className="secondary">
+            <Link to="/programmes/" className="secondary">
               All programmes <Icon name="arrow" />
-            </a>
+            </Link>
           </div>
           <div className="cards">
             {related.map((x) => (

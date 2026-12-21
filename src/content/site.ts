@@ -101,7 +101,3 @@ export const missing: Page = {
   title: 'Page not found',
   description: 'Find programmes or return to the Olrich Academy homepage.',
 }
-export function pageFor(path: string) {
-  const normalised = path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/')
-  return pages.find((p) => p.path === normalised) ?? missing
-}

@@ -1,3 +1,6 @@
+import { contact } from './content/contact'
+import { useLayoutEffect } from 'react'
+import { Link, ScrollRestoration, useLocation, useNavigationType } from 'react-router'
 import { About } from './About'
 import { Home } from './Home'
 import { Admissions, Contact, Faq } from './Admissions'
@@ -5,7 +8,7 @@ import { Catalogue, Course } from './StudyPages'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Masthead } from './components/Study'
-import type { Page } from './content/site'
+import { photo, type Page } from './content/site'
 
 function Content({ page }: { page: Page }) {
   switch (page.kind) {
@@ -28,25 +31,62 @@ function Content({ page }: { page: Page }) {
     case 'missing':
       return (
         <Masthead title="Page not found">
-          <a href="/programmes/">Find a programme</a>
+          <Link to="/programmes/">Find a programme</Link>
         </Masthead>
       )
   }
 }
-export default function App({ page }: { page: Page }) {
+
+function PageMetadata({ page }: { page: Page }) {
+  const title = page.title + ' | Olrich Academy'
+  const url = contact.website + page.path
   return (
     <>
+      <title>{title}</title>
+      <meta name="description" content={page.description} />
+      {page.kind === 'missing' ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={url} />
+          <meta property="og:url" content={url} />
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={page.description} />
+          <meta
+            property="og:image"
+            content={contact.website + photo(page.image || 'classroom-1200')}
+          />
+        </>
+      )}
+    </>
+  )
+}
+export default function App({ page }: { page: Page }) {
+  const location = useLocation()
+  const action = useNavigationType()
+  useLayoutEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.focus({ preventScroll: true })
+    } else if (action === 'PUSH') {
+      document.getElementById('main')?.focus({ preventScroll: true })
+    }
+  }, [location, action])
+  return (
+    <>
+      <PageMetadata page={page} />
       <a className="skip" href="#main">
         Skip to content
       </a>
       <Header page={page} />
-      <main id="main">
-        <Content page={page} />
+      <main id="main" tabIndex={-1}>
+        <Content key={page.kind === 'contact' ? location.search : page.path} page={page} />
       </main>
       <Footer
         showEnquiry={page.kind !== 'contact'}
         course={page.kind === 'course' ? page.course : undefined}
       />
+      <ScrollRestoration />
     </>
   )
 }

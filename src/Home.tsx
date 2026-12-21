@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Hero } from './components/Hero'
 import { QuickSearch, Schools, Highlights } from './components/Study'
 import { Steps, FaqPreview } from './Admissions'
@@ -10,7 +11,10 @@ export function Home() {
       <QuickSearch />
       <Schools />
       <Highlights />
-      <section className="intro" aria-labelledby="intro-title">
+      <section
+        className="intro bg-mist tablet:grid tablet:grid-cols-2 tablet:items-center"
+        aria-labelledby="intro-title"
+      >
         <img
           loading="lazy"
           width="1200"
@@ -33,13 +37,13 @@ export function Home() {
             plan a business. Our training starts with what you already know and helps you apply new
             skills at work or in your own venture.
           </p>
-          <a className="secondary" href="/about/">
+          <Link className="secondary" to="/about/">
             About Olrich Academy <Icon name="arrow" />
-          </a>
+          </Link>
         </div>
       </section>
       <Steps />
-      <div className="mist">
+      <div className="bg-mist">
         <FaqPreview />
       </div>
     </>

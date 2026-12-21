@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { contact, directions, enquiry } from '../content/contact'
 import { Brand } from './Header'
 import { Icon } from './Icon'
@@ -8,7 +9,11 @@ export function Footer({ showEnquiry, course }: { showEnquiry: boolean; course?:
   return (
     <>
       {showEnquiry && (
-        <section className="admissions" id="admissions" aria-labelledby="speak">
+        <section
+          className="admissions bg-crimson text-white"
+          id="admissions"
+          aria-labelledby="speak"
+        >
           <div className="wrap row">
             <div>
               <h2 id="speak">Speak to admissions</h2>
@@ -17,9 +22,9 @@ export function Footer({ showEnquiry, course }: { showEnquiry: boolean; course?:
                 WhatsApp or by email.
               </p>
             </div>
-            <a className="cta" href={course ? contactPath(course) : '/contact/#enquire'}>
+            <Link className="cta" to={course ? contactPath(course) : '/contact/#enquire'}>
               Start an enquiry <Icon name="arrow" />
-            </a>
+            </Link>
           </div>
         </section>
       )}
@@ -27,15 +32,15 @@ export function Footer({ showEnquiry, course }: { showEnquiry: boolean; course?:
         <Brand />
         <div>
           <h2>Study with us</h2>
-          <a href="/programmes/">All programmes</a>
-          <a href="/admissions/">Admissions</a>
-          <a href="/contact/?topic=prospectus#enquire">Request prospectus</a>
+          <Link to="/programmes/">All programmes</Link>
+          <Link to="/admissions/">Admissions</Link>
+          <Link to="/contact/?topic=prospectus#enquire">Request prospectus</Link>
         </div>
         <div>
           <h2>Olrich Academy</h2>
-          <a href="/about/">About us</a>
-          <a href="/about/#recognition">Recognition</a>
-          <a href="/faq/">FAQs</a>
+          <Link to="/about/">About us</Link>
+          <Link to="/about/#recognition">Recognition</Link>
+          <Link to="/faq/">FAQs</Link>
         </div>
         <div>
           <h2>Contact us</h2>
@@ -47,7 +52,7 @@ export function Footer({ showEnquiry, course }: { showEnquiry: boolean; course?:
             {contact.town} <Icon name="up" />
           </a>
         </div>
-        <div className="baseline">
+        <div className="baseline w-full mt-4 pt-6 justify-between">
           © Olrich Academy
           <a className="back" href="#top">
             Back to top ↑

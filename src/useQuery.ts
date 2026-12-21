@@ -1,19 +1,14 @@
 import { useSyncExternalStore } from 'react'
+import { useSearchParams } from 'react-router'
 
-// Static HTML has no query string. Read the browser URL after hydration and on history changes.
-function subscribe(listener: () => void) {
-  window.addEventListener('popstate', listener)
-  window.addEventListener('filterschange', listener)
-  return () => {
-    window.removeEventListener('popstate', listener)
-    window.removeEventListener('filterschange', listener)
-  }
-}
+const subscribe = () => () => {}
+const hydrated = () => true
+const prerendering = () => false
+const empty = new URLSearchParams()
+
+// The static HTML has no search string. Hydrate that snapshot before reading a shared URL.
 export function useQuery() {
-  const query = useSyncExternalStore(
-    subscribe,
-    () => location.search,
-    () => '',
-  )
-  return new URLSearchParams(query)
+  const [params, setParams] = useSearchParams()
+  const ready = useSyncExternalStore(subscribe, hydrated, prerendering)
+  return [ready ? params : empty, setParams] as const
 }

@@ -1,0 +1,32 @@
+/* Keep the academy’s typography and form defaults in place of Preflight. */
+@layer theme, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './index.css' layer(components);
+@import './App.css' layer(components);
+@import 'tailwindcss/utilities.css' layer(utilities) source('./');
+
+@theme static {
+  --color-crimson: #70031c;
+  --color-graphite: #646469;
+  --color-mist: #f4f4f5;
+  --font-sans: Montserrat, sans-serif;
+  --font-display: 'Bebas Neue', sans-serif;
+  --breakpoint-*: initial;
+  --breakpoint-wide-phone: 611px;
+  --breakpoint-tablet: 761px;
+  --breakpoint-desktop: 1001px;
+  --spacing-panel: clamp(20px, 2vw, 40px);
+}
+
+@layer components {
+  .cards {
+    @apply grid grid-cols-1 wide-phone:grid-cols-2 desktop:grid-cols-3 gap-panel mt-[30px];
+  }
+  .overview,
+  .contact-grid {
+    @apply grid grid-cols-1 items-start gap-6 tablet:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] tablet:gap-[4vw] desktop:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] desktop:gap-[6vw];
+  }
+  .contact-grid {
+    @apply gap-[38px] tablet:gap-[4vw] desktop:gap-[6vw];
+  }
+}

@@ -1,3 +1,5 @@
+import { Reveal } from './Reveal'
+import { Link } from 'react-router'
 import { useState } from 'react'
 import { photo, schoolPath } from '../content/site'
 import { Icon } from './Icon'
@@ -71,30 +73,34 @@ export function Hero() {
         </div>
       </div>
       <div className="copy">
-        <div className="eyebrow">
+        <div className="eyebrow mb-3">
           <Icon name="pin" />
           Groblersdal, Limpopo
         </div>
-        <div aria-live="polite" aria-atomic="true">
+        <Reveal value={index}>
           <h1 id="heading">
             {slide.first}
             <br />
             <span>{slide.last}</span>
           </h1>
           <p>{slide.description}</p>
-        </div>
+        </Reveal>
         <div className="actions">
-          <a href={slide.link} className="cta">
+          <Link to={slide.link} className="cta">
             {slide.label}
             <Icon name="arrow" />
-          </a>
-          <a href="/admissions/" className="secondary">
+          </Link>
+          <Link to="/admissions/" className="secondary">
             How to apply <Icon name="up" />
-          </a>
+          </Link>
         </div>
-        <div className="slider" role="group" aria-label="Featured study options">
+        <div
+          className="slider font-bold text-[13px]"
+          role="group"
+          aria-label="Featured study options"
+        >
           <button
-            className="icon"
+            className="icon size-[46px] justify-center"
             aria-label="Previous slide"
             onClick={() => setIndex((index + slides.length - 1) % slides.length)}
           >
@@ -108,7 +114,7 @@ export function Hero() {
           </div>
           <span aria-hidden="true">0{slides.length}</span>
           <button
-            className="icon"
+            className="icon size-[46px] justify-center"
             aria-label="Next slide"
             onClick={() => setIndex((index + 1) % slides.length)}
           >

@@ -1,16 +1,16 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import './index.css'
-import './App.css'
-import App from './App'
-import { pageFor } from './content/site'
-const page = pageFor(location.pathname)
-document.title = page.title + ' | Olrich Academy'
+import { createBrowserRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import './styles.css'
+import { siteRoutes } from './routes'
 
+const router = createBrowserRouter(siteRoutes)
 const root = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <App page={page} />
+    {/* Filter text fields must reflect the URL synchronously while typing. */}
+    <RouterProvider router={router} useTransitions={false} />
   </StrictMode>
 )
 if (root.hasChildNodes()) hydrateRoot(root, app)

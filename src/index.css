@@ -17,15 +17,9 @@
   font-display: swap;
 }
 :root {
-  --red: #70031c;
-  --ink: #646469;
-  --mist: #f4f4f5;
-  --white: #fff;
   --gutter: clamp(24px, 7vw, 144px);
-  font:
-    400 16px/1.6 Montserrat,
-    sans-serif;
-  color: var(--ink);
+  font: 400 16px/1.6 var(--font-sans);
+  color: var(--color-graphite);
   background: white;
 }
 * {
@@ -59,22 +53,12 @@ button:focus-visible,
 a:focus-visible,
 select:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--color-crimson);
   outline-offset: 4px;
 }
 button:hover,
 a:hover {
-  color: var(--red);
-}
-svg {
-  width: 1.28em;
-  height: 1.28em;
-  flex: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
+  color: var(--color-crimson);
 }
 .sprite {
   position: absolute;
@@ -82,8 +66,7 @@ svg {
   height: 0;
 }
 header {
-  background: white;
-  border-bottom: 1px solid var(--mist);
+  border-bottom: 1px solid var(--color-mist);
 }
 .bar,
 .tools,
@@ -94,8 +77,7 @@ nav a,
 .cta,
 .icon,
 .row {
-  display: flex;
-  align-items: center;
+  @apply flex items-center;
 }
 .bar {
   margin: 0 auto;
@@ -106,15 +88,8 @@ nav a,
   font-size: clamp(14px, 1.02vw, 17px);
 }
 .brand {
-  display: block;
   width: clamp(200px, 16.5vw, 300px);
   margin-left: -0.34vw;
-  flex: none;
-}
-.brand img {
-  width: 100%;
-  height: auto;
-  display: block;
 }
 nav {
   gap: clamp(16px, 2vw, 40px);
@@ -128,11 +103,6 @@ nav a {
 .tools {
   gap: 1.3vw;
 }
-.icon {
-  width: 46px;
-  height: 46px;
-  justify-content: center;
-}
 .icon svg {
   height: 23px;
   width: 23px;
@@ -141,9 +111,7 @@ nav a {
   display: none;
 }
 .cta {
-  position: relative;
-  isolation: isolate;
-  justify-content: center;
+  @apply relative isolate justify-center;
   gap: 0.8em;
   line-height: 1.2;
   padding: 0 2em;
@@ -156,14 +124,14 @@ nav a {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--red);
+  background: var(--color-crimson);
   clip-path: polygon(1.53em 0, 100% 0, calc(100% - 1.53em) 100%, 0 100%);
 }
 .cta:hover {
   color: white;
 }
 .cta:hover::before {
-  background: var(--ink);
+  background: var(--color-graphite);
 }
 .cta svg,
 .secondary svg {
@@ -177,8 +145,7 @@ nav a {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  align-items: center;
+  @apply flex items-center;
   min-height: clamp(550px, 46vw, 900px);
   container-type: inline-size;
 }
@@ -220,15 +187,13 @@ nav a {
   margin-left: var(--gutter);
 }
 h1 {
-  font:
-    400 clamp(80px, 7.8vw, 158px)/0.96 'Bebas Neue',
-    sans-serif;
+  font: 400 clamp(80px, 7.8vw, 158px)/0.96 var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.003em;
   margin-left: -0.023em;
 }
 h1 span {
-  color: var(--red);
+  color: var(--color-crimson);
 }
 h1:after {
   content: '';
@@ -260,7 +225,7 @@ h1:after {
   font-size: 0.94em;
 }
 .secondary svg {
-  color: var(--red);
+  color: var(--color-crimson);
 }
 @media (min-width: 1957px) {
   .hero {

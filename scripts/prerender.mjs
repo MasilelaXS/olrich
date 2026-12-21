@@ -1,3 +1,4 @@
+import { createStaticHandler, createStaticRouter, StaticRouterProvider } from 'react-router'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { createElement } from 'react'
@@ -5,38 +6,37 @@ import { renderToString } from 'react-dom/server'
 import { runnerImport } from 'vite'
 
 const load = async (file) => (await runnerImport(resolve('src/' + file))).module
-const { default: App } = await load('App.tsx')
-const { pages, missing, photo } = await load('content/site.ts')
+const { siteRoutes } = await load('routes.tsx')
+const { query, dataRoutes } = createStaticHandler(siteRoutes)
+const { pages, missing } = await load('content/site.ts')
 const { contact } = await load('content/contact.ts')
 const template = await readFile('dist/index.html', 'utf8')
 const target = '<div id="root"></div>'
 if (!template.includes(target)) throw new Error('Missing root')
-const escape = (value) =>
-  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 for (const page of [...pages, missing]) {
   const file = 'dist' + page.path + (page === missing ? '' : 'index.html')
-  const title = escape(page.title + ' | Olrich Academy')
-  const description = escape(page.description)
-  const url = contact.website + page.path
-  const meta =
-    page === missing
-      ? '<meta name="robots" content="noindex">'
-      : `<link rel="canonical" href="${url}">
- <meta property="og:url" content="${url}">
- <meta property="og:type" content="website">
- <meta property="og:title" content="${title}">
- <meta property="og:description" content="${description}">
- <meta property="og:image" content="${contact.website + photo(page.image || 'classroom-1200')}">`
-  const body = renderToString(createElement(App, { page }))
+  const context = await query(new Request(contact.website + page.path))
+  if (context instanceof Response) throw new Error('Unexpected response for ' + page.path)
+  const router = createStaticRouter(dataRoutes, context)
+  const markup = renderToString(
+    createElement(StaticRouterProvider, { router, context, hydrate: false }),
+  )
+  // React hoists metadata in the browser. Put the same tags in the static document head.
+  const head = []
+  const body = markup.replace(
+    /<title>.*?<\/title>|<meta [^>]+>|<link rel="canonical" [^>]+>/g,
+    (tag) => {
+      head.push(tag)
+      return ''
+    },
+  )
+  if (!head.some((tag) => tag.startsWith('<title>')))
+    throw new Error('Missing title for ' + page.path)
   await mkdir(dirname(file), { recursive: true })
   await writeFile(
     file,
     template
-      .replace(/<title>.*?<\/title>/, () => '<title>' + title + '</title>' + meta)
-      .replace(
-        /<meta\s+name="description"[^>]*>/,
-        () => '<meta name="description" content="' + description + '">',
-      )
+      .replace('</head>', () => head.join('\n') + '</head>')
       .replace(target, () => '<div id="root">' + body + '</div>'),
   )
 }

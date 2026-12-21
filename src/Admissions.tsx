@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useQuery } from './useQuery'
 import { useState } from 'react'
 import { Icon } from './components/Icon'
@@ -15,7 +16,7 @@ function Questions({ entries }: { entries: string[][] }) {
             {question}
             <Icon name="down" />
           </summary>
-          <div className="description">
+          <div className="description pb-6">
             <p>{answer}</p>
           </div>
         </details>
@@ -27,13 +28,13 @@ export function FaqPreview() {
   return (
     <section className="wrap pad split faq-preview">
       <div>
-        <div className="eyebrow">Quick answers</div>
+        <div className="eyebrow mb-3">Quick answers</div>
         <h2 className="display">
           Frequently asked <span>questions</span>
         </h2>
-        <a href="/faq/" className="secondary">
+        <Link to="/faq/" className="secondary">
           View all FAQs <Icon name="arrow" />
-        </a>
+        </Link>
       </div>
       <Questions entries={[faq[0].entries[1], faq[1].entries[0], ...faq[2].entries.slice(0, 2)]} />
     </section>
@@ -86,19 +87,19 @@ const steps = [
 export function Steps() {
   return (
     <section className="wrap pad">
-      <div className="eyebrow">Admissions</div>
+      <div className="eyebrow mb-3">Admissions</div>
       <h2 className="display">
         How to <span>apply</span>
       </h2>
-      <ol className="steps">
+      <ol className="steps grid grid-cols-1 gap-panel desktop:grid-cols-3 list-none p-0 mt-[30px] mx-0 mb-0">
         {steps.map(([heading, text, link, url], i) => (
-          <li key={heading}>
+          <li className="flex flex-col items-start" key={heading}>
             <span aria-hidden="true">0{i + 1}</span>
             <h3>{heading}</h3>
             <p>{text}</p>
-            <a className="secondary" href={url}>
+            <Link className="secondary" to={url}>
               {link} <Icon name="arrow" />
-            </a>
+            </Link>
           </li>
         ))}
       </ol>
@@ -114,13 +115,13 @@ export function Admissions() {
           starting point.
         </p>
         <div className="actions">
-          <a className="cta" href="/contact/#enquire">
+          <Link className="cta" to="/contact/#enquire">
             Ask admissions <Icon name="arrow" />
-          </a>
+          </Link>
         </div>
       </Masthead>
       <Steps />
-      <section className="mist">
+      <section className="bg-mist">
         <div className="wrap pad split checklist">
           <h2 className="display">
             Before you <span>enquire</span>
@@ -155,7 +156,7 @@ export function Admissions() {
   )
 }
 export function Contact() {
-  const params = useQuery()
+  const [params] = useQuery()
   const [picked, setSlug] = useState<string>()
   const [topic, setQuestion] = useState<string>()
   const question =
@@ -197,7 +198,7 @@ export function Contact() {
               ))}
             </select>
           </label>
-          <div className="message" aria-live="polite">
+          <div className="message mt-[26px] bg-mist p-6" aria-live="polite">
             <strong>Your message</strong>
             <p>{message(course?.name, question)}</p>
           </div>
@@ -216,7 +217,7 @@ export function Contact() {
             programme.
           </small>
         </section>
-        <section id="visit" className="visit-card">
+        <section id="visit" className="visit-card bg-mist">
           <h2 className="display">
             Get in <span>touch</span>
           </h2>

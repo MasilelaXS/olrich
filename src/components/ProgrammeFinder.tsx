@@ -1,5 +1,6 @@
+import { Link } from 'react-router'
 import { useQuery } from '../useQuery'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   programmes,
   schools,
@@ -51,7 +52,7 @@ function Comparison({ selected, clear }: { selected: Programme[]; clear: () => v
     ['Possible careers', (p) => p.careers || 'Ask admissions'],
   ]
   return (
-    <div className="comparison">
+    <div className="comparison sticky bottom-3 max-w-full bg-crimson text-white">
       <span role="status">{selected.length} of 3 selected</span>
       <button onClick={clear}>Clear</button>
       <button
@@ -68,7 +69,7 @@ function Comparison({ selected, clear }: { selected: Programme[]; clear: () => v
           </h2>
           <button
             aria-label="Close comparison"
-            className="icon"
+            className="icon size-[46px] justify-center"
             onClick={() => ref.current?.close()}
           >
             <Icon name="close" />
@@ -86,9 +87,9 @@ function Comparison({ selected, clear }: { selected: Programme[]; clear: () => v
                 <th scope="col">Programme</th>
                 {selected.map((p) => (
                   <th scope="col" key={p.slug}>
-                    <a href={pathFor(p)}>
+                    <Link to={pathFor(p)}>
                       {p.name} <Icon name="up" />
-                    </a>
+                    </Link>
                   </th>
                 ))}
               </tr>
@@ -110,9 +111,9 @@ function Comparison({ selected, clear }: { selected: Programme[]; clear: () => v
                 <h3>{label}</h3>
                 {selected.map((p) => (
                   <div key={p.slug}>
-                    <a href={pathFor(p)}>
+                    <Link to={pathFor(p)}>
                       {p.name} <Icon name="up" />
-                    </a>
+                    </Link>
                     <p>{get(p)}</p>
                   </div>
                 ))}
@@ -125,25 +126,20 @@ function Comparison({ selected, clear }: { selected: Programme[]; clear: () => v
   )
 }
 export function ProgrammeFinder({ school }: { school?: School }) {
-  const params = useQuery()
+  const [params, setParams] = useQuery()
   const filters = readFilters(params)
   const activeSchool = school || filters.school
   const options = availableLevels(activeSchool, filters.type)
   const [selected, setSelected] = useState<Programme[]>([])
-  useEffect(() => {
-    if (location.hash === '#search-programmes')
-      document.getElementById('search-programmes')?.focus()
-  }, [])
   function change(next: typeof filters) {
     if (!availableLevels(school || next.school, next.type).includes(Number(next.level)))
       next = { ...next, level: '' }
-    const url = new URL(location.href)
+    const updated = new URLSearchParams(params)
     for (const [key, value] of Object.entries(next)) {
-      if (value) url.searchParams.set(key, value)
-      else url.searchParams.delete(key)
+      if (value) updated.set(key, value)
+      else updated.delete(key)
     }
-    history.replaceState(null, '', url)
-    window.dispatchEvent(new Event('filterschange'))
+    setParams(updated, { replace: true, preventScrollReset: true })
   }
   const matches = findProgrammes(filters.q, activeSchool).filter(
     (p) =>
@@ -158,7 +154,7 @@ export function ProgrammeFinder({ school }: { school?: School }) {
       <div className="controls" role="search">
         <label>
           Search programmes
-          <div className="search-field">
+          <div className="search-field relative text-graphite">
             <Icon name="search" />
             <input
               type="search"
@@ -228,22 +224,23 @@ export function ProgrammeFinder({ school }: { school?: School }) {
         <button onClick={() => change(defaults)}>Reset filters</button>
       </div>
       {matches.length === 0 ? (
-        <div className="empty">
+        <div className="empty py-6">
           <h2>No programmes match these filters</h2>
           <p>
             Try another keyword or clear the filters to see all programmes
             {school ? ' in this school' : ''}.
           </p>
-          <a className="secondary" href="/contact/#enquire">
+          <Link className="secondary" to="/contact/#enquire">
             Ask for guidance <Icon name="arrow" />
-          </a>
+          </Link>
         </div>
       ) : (
         <div className="cards">
           {matches.map((p) => (
             <ProgrammeCard p={p} key={p.slug}>
-              <label className="compare-choice">
+              <label className="compare-choice font-bold">
                 <input
+                  className="m-0 size-[18px] accent-crimson"
                   type="checkbox"
                   checked={selected.includes(p)}
                   disabled={selected.length === 3 && !selected.includes(p)}

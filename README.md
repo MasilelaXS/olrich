@@ -4,9 +4,26 @@ The public site is built with React, TypeScript and Vite. It includes Home, Abou
 
 ## Development
 
-Use Node.js 24 and npm. Run `npm ci` and `npm run dev` from the repository root. Check changes with `npm run lint`, `npm test` and `npm run build`. Preview the production output using `npm run preview`.
+Use Node.js 24 and npm. From the repository root, stop any running dev server and check your branch with `git status -sb`. The website is on `feature/home-and-about`. A plain pull only updates the current branch.
+
+```sh
+git fetch origin
+git switch feature/home-and-about
+git pull --ff-only origin feature/home-and-about
+npm ci
+npm run dev
+```
+
+Open the local address Vite prints. The homepage should say “Your future starts here”. If you see “Get started”, check your branch and the folder running Vite. Check changes with `npm run lint`, `npm test` and `npm run build`. Preview the production output using `npm run preview`.
 
 The build renders every route from `src/content/site.ts` as HTML before React adds interactivity. Serve the contents of `dist` at the domain root with directory indexes enabled. Configure missing routes to return `404.html` with HTTP status 404. The sitemap, canonical links, social metadata and robots file use the website address from the contact configuration.
+
+## Frontend
+
+- React Router uses the same routes for static rendering and browser navigation. Links between pages, search and filters update the URL without a document reload. Direct visits and refreshes work on static hosting with directory indexes.
+- Tailwind CSS runs through the Vite plugin. The colour, font and breakpoint tokens live in `src/styles.css`. Existing CSS retains the geometric artwork, portrait mask and tailored responsive details.
+- Lucide React supplies the interface icons through `src/components/Icon.tsx`. The logo, brand frame and artwork remain separate.
+- Motion animates changes to the hero and study options. The initial content is visible immediately and reduced motion skips these effects.
 
 ## Editing content
 
