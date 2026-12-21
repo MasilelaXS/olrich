@@ -1,12 +1,15 @@
 import { Hero } from './components/Hero'
-import { ProgrammeFinder } from './components/ProgrammeFinder'
+import { QuickSearch, Schools, Highlights } from './components/Study'
+import { Steps, FaqPreview } from './Admissions'
 import { Icon } from './components/Icon'
 
 export function Home() {
   return (
     <>
       <Hero />
-      <ProgrammeFinder />
+      <QuickSearch />
+      <Schools />
+      <Highlights />
       <section className="intro" aria-labelledby="intro-title">
         <img
           loading="lazy"
@@ -35,6 +38,10 @@ export function Home() {
           </a>
         </div>
       </section>
+      <Steps />
+      <div className="mist">
+        <FaqPreview />
+      </div>
     </>
   )
 }

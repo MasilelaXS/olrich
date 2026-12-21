@@ -93,8 +93,6 @@ nav a,
 .secondary,
 .cta,
 .icon,
-.schools,
-.schools a,
 .row {
   display: flex;
   align-items: center;
@@ -102,14 +100,14 @@ nav a,
 .bar {
   margin: 0 auto;
   width: min(100% - 2 * var(--gutter), 1650px);
-  min-height: clamp(94px, 7.3vw, 124px);
+  min-height: clamp(88px, 6.9vw, 120px);
   justify-content: space-between;
   gap: 20px;
   font-size: clamp(14px, 1.02vw, 17px);
 }
 .brand {
   display: block;
-  width: clamp(226px, 17.7vw, 315px);
+  width: clamp(200px, 16.5vw, 300px);
   margin-left: -0.34vw;
   flex: none;
 }
@@ -119,7 +117,7 @@ nav a,
   display: block;
 }
 nav {
-  gap: clamp(18px, 2.65vw, 52px);
+  gap: clamp(16px, 2vw, 40px);
 }
 nav a {
   min-height: 48px;
@@ -217,9 +215,9 @@ nav a {
   pointer-events: none;
 }
 .copy {
-  padding: 46px 0;
-  width: 39%;
-  margin-left: 13.4%;
+  padding: 36px 0;
+  width: 44%;
+  margin-left: var(--gutter);
 }
 h1 {
   font:
@@ -242,7 +240,7 @@ h1:after {
 }
 .copy p {
   text-wrap: balance;
-  max-width: 23em;
+  max-width: 26em;
   font-size: clamp(16px, 1.37vw, 25px);
   line-height: 1.58;
   letter-spacing: -0.008em;
@@ -261,35 +259,8 @@ h1:after {
   white-space: nowrap;
   font-size: 0.94em;
 }
-.secondary svg,
-.schools svg {
+.secondary svg {
   color: var(--red);
-}
-.schools {
-  gap: 4vw;
-  padding: clamp(26px, 2.6vw, 52px) 13.4%;
-  background: var(--mist);
-}
-.schools h2 {
-  font:
-    400 clamp(32px, 2.6vw, 52px)/1 'Bebas Neue',
-    sans-serif;
-  white-space: nowrap;
-  color: var(--red);
-}
-.schools a {
-  padding-left: 3.3vw;
-  gap: 1.2em;
-  justify-content: space-between;
-  border-left: 1px solid #64646940;
-  text-align: left;
-  font-size: clamp(15px, 1.18vw, 22px);
-  line-height: 1.4;
-  flex: 1;
-}
-.schools a svg {
-  width: 1.5em;
-  height: 1.5em;
 }
 @media (min-width: 1957px) {
   .hero {
@@ -300,9 +271,6 @@ h1:after {
   .copy {
     margin-left: 9%;
     width: 43%;
-  }
-  .schools {
-    padding-inline: 9%;
   }
   .bar {
     width: 93%;
@@ -338,13 +306,6 @@ h1:after {
   }
   .copy p {
     max-width: 95%;
-  }
-  .schools {
-    padding-inline: 6%;
-    gap: 3vw;
-  }
-  .schools a {
-    font-size: 14px;
   }
   .hero {
     min-height: 500px;
@@ -405,7 +366,7 @@ h1:after {
     margin: 10px 0 0;
   }
   h1 {
-    font-size: clamp(58px, 14vw, 80px);
+    font-size: clamp(58px, 16vw, 82px);
   }
   h1:after {
     margin: 0.24em 0 0.29em 0.02em;
@@ -421,23 +382,6 @@ h1:after {
   }
   .actions .cta {
     font-size: 15px;
-  }
-  .schools {
-    display: block;
-    padding: 32px 8%;
-  }
-  .schools h2 {
-    margin-bottom: 16px;
-  }
-  .schools a {
-    padding: 16px 0;
-    width: 100%;
-    border-left: 0;
-    border-top: 1px solid #64646940;
-    font-size: 16px;
-  }
-  .schools a span {
-    text-wrap: balance;
   }
 }
 @media (min-width: 550px) and (max-width: 760px) {

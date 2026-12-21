@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { photo, schoolPath } from '../content/site'
 import { Icon } from './Icon'
 
 function Portrait({ overlay = false }: { overlay?: boolean }) {
@@ -14,7 +16,35 @@ function Portrait({ overlay = false }: { overlay?: boolean }) {
     />
   )
 }
+const slides = [
+  {
+    first: 'Your future',
+    last: 'starts here',
+    description:
+      'Explore occupational qualifications, skills programmes and professional certifications in technology and business.',
+    link: '/programmes/',
+    label: 'Explore programmes',
+  },
+  {
+    first: 'Build your',
+    last: 'IT skills',
+    description: 'Learn to develop software, work with data or keep computer networks running.',
+    image: 'cloud',
+    link: schoolPath('it'),
+    label: 'Explore IT programmes',
+  },
+  {
+    first: 'Start your',
+    last: 'business',
+    description: 'Learn how to test your business idea, find customers and manage your finances.',
+    image: 'venture',
+    link: schoolPath('business'),
+    label: 'Explore business studies',
+  },
+]
 export function Hero() {
+  const [index, setIndex] = useState(0)
+  const slide = slides[index]
   return (
     <section className="hero" aria-labelledby="heading">
       <div className="visual">
@@ -31,28 +61,59 @@ export function Hero() {
         </svg>
         <div className="frame">
           <div className="window">
-            <Portrait />
+            {slide.image ? (
+              <img className="portrait alternative" src={photo(slide.image)} alt="" />
+            ) : (
+              <Portrait />
+            )}
           </div>
-          <Portrait overlay />
+          {!slide.image && <Portrait overlay />}
         </div>
       </div>
       <div className="copy">
-        <h1 id="heading">
-          Your future
-          <br />
-          <span>starts here</span>
-        </h1>
-        <p>
-          Explore occupational qualifications and skills programmes in technology, data science and
-          business.
-        </p>
+        <div className="eyebrow">
+          <Icon name="pin" />
+          Groblersdal, Limpopo
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h1 id="heading">
+            {slide.first}
+            <br />
+            <span>{slide.last}</span>
+          </h1>
+          <p>{slide.description}</p>
+        </div>
         <div className="actions">
-          <a href="#programmes" className="cta">
-            Explore programmes <Icon name="arrow" />
+          <a href={slide.link} className="cta">
+            {slide.label}
+            <Icon name="arrow" />
           </a>
-          <a href="#admissions" className="secondary">
-            Speak to admissions <Icon name="up" />
+          <a href="/admissions/" className="secondary">
+            How to apply <Icon name="up" />
           </a>
+        </div>
+        <div className="slider" role="group" aria-label="Featured study options">
+          <button
+            className="icon"
+            aria-label="Previous slide"
+            onClick={() => setIndex((index + slides.length - 1) % slides.length)}
+          >
+            <Icon name="prev" />
+          </button>
+          <span aria-hidden="true">0{index + 1}</span>
+          <div aria-hidden="true">
+            {slides.map((s, i) => (
+              <i className={i === index ? 'selected' : ''} key={s.last} />
+            ))}
+          </div>
+          <span aria-hidden="true">0{slides.length}</span>
+          <button
+            className="icon"
+            aria-label="Next slide"
+            onClick={() => setIndex((index + 1) % slides.length)}
+          >
+            <Icon name="next" />
+          </button>
         </div>
       </div>
     </section>

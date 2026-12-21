@@ -7,6 +7,5 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
-  build: { rolldownOptions: { input: ['index.html', 'about/index.html'] } },
   plugins: [react()],
 })

@@ -3,11 +3,28 @@ export const contact = {
   email: 'info@olrichacademy.co.za',
   street: '10 Konstabel Street',
   town: 'Groblersdal, 0470',
+  website: 'https://www.olrichacademy.co.za',
 }
-export function enquiry(course?: string) {
+export const directions =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(contact.street + ', ' + contact.town + ', South Africa')
+export function message(course?: string, question?: string) {
+  const subject = course
+    ? 'I would like to enquire about ' + course + '.'
+    : 'I would like to speak to admissions.'
+  return ['Hello Olrich Academy,', subject, question].filter(Boolean).join(' ')
+}
+export function enquiry(course?: string, question?: string) {
   const number = contact.whatsapp.replaceAll(' ', '').replace(/^0/, '27')
-  const message = course
-    ? 'Hello Olrich Academy, I would like to enquire about ' + course + '.'
-    : 'Hello Olrich Academy, I would like to speak to admissions.'
-  return 'https://wa.me/' + number + '?text=' + encodeURIComponent(message)
+  return 'https://wa.me/' + number + '?text=' + encodeURIComponent(message(course, question))
+}
+export function email(course?: string, question?: string) {
+  return (
+    'mailto:' +
+    contact.email +
+    '?subject=' +
+    encodeURIComponent(course ? 'Programme enquiry – ' + course : 'Admissions enquiry') +
+    '&body=' +
+    encodeURIComponent(message(course, question))
+  )
 }

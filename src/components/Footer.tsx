@@ -1,48 +1,58 @@
-import { contact, enquiry } from '../content/contact'
+import { contact, directions, enquiry } from '../content/contact'
+import { Brand } from './Header'
 import { Icon } from './Icon'
+import { contactPath } from '../content/site'
+import type { Programme } from '../content/programmes'
 
-export function Footer() {
+export function Footer({ showEnquiry, course }: { showEnquiry: boolean; course?: Programme }) {
   return (
     <>
-      <section className="admissions" id="admissions" aria-labelledby="speak">
-        <div className="wrap row">
-          <div>
-            <h2 id="speak">Speak to admissions</h2>
-            <p>
-              Tell us what you’d like to study and your highest qualification. Ask about entry
-              requirements, fees and the next intake.
-            </p>
+      {showEnquiry && (
+        <section className="admissions" id="admissions" aria-labelledby="speak">
+          <div className="wrap row">
+            <div>
+              <h2 id="speak">Speak to admissions</h2>
+              <p>
+                Have a question about entry requirements, fees or the next intake? Ask us on
+                WhatsApp or by email.
+              </p>
+            </div>
+            <a className="cta" href={course ? contactPath(course) : '/contact/#enquire'}>
+              Start an enquiry <Icon name="arrow" />
+            </a>
           </div>
-          <a className="cta" href={enquiry()}>
-            Enquire on WhatsApp <Icon name="up" />
-          </a>
-        </div>
-      </section>
+        </section>
+      )}
       <footer className="wrap" id="contact">
-        <a className="brand" href="/">
-          <img
-            src="/assets/brand/olrich-logo.png"
-            width="960"
-            height="293"
-            alt="Olrich Academy home"
-          />
-        </a>
+        <Brand />
+        <div>
+          <h2>Study with us</h2>
+          <a href="/programmes/">All programmes</a>
+          <a href="/admissions/">Admissions</a>
+          <a href="/contact/?topic=prospectus#enquire">Request prospectus</a>
+        </div>
+        <div>
+          <h2>Olrich Academy</h2>
+          <a href="/about/">About us</a>
+          <a href="/about/#recognition">Recognition</a>
+          <a href="/faq/">FAQs</a>
+        </div>
         <div>
           <h2>Contact us</h2>
           <a href={enquiry()}>WhatsApp {contact.whatsapp}</a>
           <a href={'mailto:' + contact.email}>{contact.email}</a>
-        </div>
-        <div>
-          <h2>Visit us</h2>
-          <address>
+          <a href={directions}>
             {contact.street}
             <br />
-            {contact.town}
-          </address>
+            {contact.town} <Icon name="up" />
+          </a>
         </div>
-        <a className="back" href="#top">
-          Back to top <span aria-hidden="true">↑</span>
-        </a>
+        <div className="baseline">
+          © Olrich Academy
+          <a className="back" href="#top">
+            Back to top ↑
+          </a>
+        </div>
       </footer>
     </>
   )

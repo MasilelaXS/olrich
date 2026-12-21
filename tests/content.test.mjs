@@ -46,3 +46,52 @@ test('Institutional content preserves ten values and five recognition names', ()
     'CompTIA – Computing Technology Industry Association',
   ])
 })
+
+const { pages, pageFor, pathFor, contactPath, schoolPath, photo } = await content('site')
+const { email, message } = await content('contact')
+const { topics } = await content('faq')
+
+test('Every published route resolves directly and has a distinct path and title', async () => {
+  const { access } = await import('node:fs/promises')
+  assert.equal(new Set(pages.map((p) => p.path)).size, 22)
+  assert.equal(new Set(pages.map((p) => p.title)).size, pages.length)
+  for (const page of pages) {
+    assert.equal(pageFor(page.path).path, page.path)
+    assert.equal(pageFor(page.path + 'index.html').path, page.path)
+    assert.equal(pageFor(page.path.slice(0, -1)).path, page.path)
+    assert.ok(page.description)
+    if (page.image) await access('public' + photo(page.image))
+  }
+  for (const p of programmes) {
+    assert.equal(pageFor(pathFor(p)).course.slug, p.slug)
+    assert.equal(pageFor(schoolPath(p.school)).school, p.school)
+  }
+  assert.equal(pageFor('/unknown/').kind, 'missing')
+  assert.equal(pageFor('/about/fakeindex.html').kind, 'missing')
+})
+test('The selected programme and question survive both draft hand-offs', () => {
+  for (const p of programmes) {
+    const url = new URL(contactPath(p), 'https://example.org')
+    assert.equal(url.searchParams.get('programme'), p.slug)
+    assert.equal(url.hash, '#enquire')
+    for (const topic of topics) {
+      const mail = new URL(email(p.name, topic))
+      assert.equal(mail.protocol, 'mailto:')
+      assert.equal(mail.pathname, 'info@olrichacademy.co.za')
+      assert.ok(mail.searchParams.get('subject').includes(p.name))
+      const draft = message(p.name, topic)
+      assert.ok(draft.includes(p.name) && draft.includes(topic))
+      assert.equal(mail.searchParams.get('body'), draft)
+      assert.equal(new URL(enquiry(p.name, topic)).searchParams.get('text'), draft)
+    }
+  }
+})
+test('The catalogue is ordered by level within each study type', () => {
+  for (const type of ['qualifications', 'skills']) {
+    const values = programmes.filter((p) => p.type === type).map((p) => p.level)
+    assert.deepEqual(
+      values,
+      values.toSorted((a, b) => a - b),
+    )
+  }
+})
