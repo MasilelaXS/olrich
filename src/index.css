@@ -1,32 +1,26 @@
 @font-face {
-  font-family: Lato;
-  src: url(/assets/fonts/Lato_400Regular.woff2) format('woff2');
+  font-family: Montserrat;
+  src: url(/assets/fonts/Montserrat_400Regular.woff2) format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: Lato;
-  src: url(/assets/fonts/Lato_700Bold.woff2) format('woff2');
+  font-family: Montserrat;
+  src: url(/assets/fonts/Montserrat_700Bold.woff2) format('woff2');
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: Lora;
-  src: url(/assets/fonts/Lora_400Regular.woff2) format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Lora;
-  src: url(/assets/fonts/Lora_400Regular_Italic.woff2) format('woff2');
-  font-style: italic;
+  font-family: 'Bebas Neue';
+  src: url(/assets/fonts/BebasNeue_400Regular.woff2) format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 :root {
   --nav-height: clamp(78px, 5.95vw, 96px);
+  --action-shape: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%);
   font: 400 16px/1.6 var(--font-sans);
-  color: #504e51;
+  color: var(--color-graphite);
   background: white;
 }
 * {
@@ -66,6 +60,11 @@ button:hover,
 a:hover {
   color: var(--color-crimson);
 }
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
 header {
   border-bottom: 1px solid var(--color-mist);
 }
@@ -86,8 +85,7 @@ nav a,
   min-height: var(--nav-height);
   justify-content: space-between;
   gap: 20px;
-  color: var(--color-ink);
-  font-size: clamp(15px, 1.1vw, 17px);
+  font-size: clamp(14px, 1.02vw, 17px);
 }
 .brand {
   width: clamp(182px, 14.6vw, 240px);
@@ -117,7 +115,7 @@ nav a {
   gap: 0.9em;
   line-height: 1.25;
   padding: 0.8em 1.45em;
-  min-height: max(46px, 3.15em);
+  min-height: max(46px, 3.35em);
   color: var(--action-ink, white);
   white-space: nowrap;
 }
@@ -127,8 +125,8 @@ nav a {
   inset: 0;
   z-index: -1;
   background: var(--action-fill, var(--color-crimson));
-
-  border-radius: 3px;
+  clip-path: var(--action-shape);
+  border-radius: 4px;
   transition: background-color 0.2s;
 }
 .cta:hover {
@@ -151,9 +149,23 @@ nav a {
 }
 h1,
 .hero-title {
-  font: 400 1em/1.04 var(--font-display);
-  letter-spacing: -0.047em;
-  margin-left: -0.04em;
+  font: 400 clamp(80px, 7.8vw, 158px)/0.96 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.003em;
+  margin-left: -0.023em;
+}
+h1 span,
+.hero-title span {
+  color: var(--color-crimson);
+}
+h1:after,
+.hero-title:after {
+  content: '';
+  display: block;
+  width: 0.82em;
+  aspect-ratio: 15;
+  background: center/contain no-repeat url(/assets/brand/olrich-accent-crimson.svg);
+  margin: 0.21em 0 0.23em 0.024em;
 }
 .actions {
   gap: clamp(20px, 2vw, 36px);
@@ -189,6 +201,9 @@ h1,
   nav {
     display: none;
   }
+  h1 {
+    font-size: 8.7vw;
+  }
   .actions {
     align-items: flex-start;
     flex-direction: column;
@@ -204,6 +219,13 @@ h1,
     margin-left: -4px;
   }
 
+  h1 {
+    font-size: clamp(58px, 16vw, 82px);
+  }
+  h1:after {
+    margin: 0.24em 0 0.29em 0.02em;
+    width: 1em;
+  }
   .actions {
     margin-top: 20px;
     gap: 6px;

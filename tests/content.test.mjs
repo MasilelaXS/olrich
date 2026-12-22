@@ -179,3 +179,16 @@ test('Every route renders content, metadata and accessible Lucide icons without 
     assert.ok(!html.includes('Get started'))
   }
 })
+
+test('The site keeps the approved Olrich typefaces and serves their local files', async () => {
+  const { readFile, access } = await import('node:fs/promises')
+  const theme = await readFile('src/styles.css', 'utf8')
+  const fonts = await readFile('src/index.css', 'utf8')
+  assert.match(theme, /--font-display:\s*'Bebas Neue',\s*sans-serif;/)
+  assert.match(theme, /--font-sans:\s*Montserrat,\s*sans-serif;/)
+  for (const face of ['BebasNeue_400Regular', 'Montserrat_400Regular', 'Montserrat_700Bold']) {
+    const url = '/assets/fonts/' + face + '.woff2'
+    assert.ok(fonts.includes(url))
+    await access('public' + url)
+  }
+})

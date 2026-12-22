@@ -36,7 +36,7 @@ export function ValueExplorer() {
   return (
     <section className="wrap pad culture" aria-labelledby="values">
       <div className="values-heading">
-        <h2 className="display" id="values">Our organisational values</h2>
+        <h2 className="display" id="values">Our organisational <span>values</span></h2>
         <p>
           Each of the ten dots on our emblem represents a value that guides how we teach and work
           together.

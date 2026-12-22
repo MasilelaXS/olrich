@@ -12,10 +12,9 @@
 @theme static {
   --color-crimson: #70031c;
   --color-graphite: #646469;
-  --color-ink: #252326;
-  --color-mist: #f7f5f1;
-  --font-sans: Lato, Arial, sans-serif;
-  --font-display: Lora, Georgia, serif;
+  --color-mist: #f4f4f5;
+  --font-sans: Montserrat, sans-serif;
+  --font-display: 'Bebas Neue', sans-serif;
   --breakpoint-*: initial;
   --breakpoint-wide-phone: 611px;
   --breakpoint-tablet: 761px;
