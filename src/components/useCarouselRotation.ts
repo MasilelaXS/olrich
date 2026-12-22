@@ -4,7 +4,22 @@ import { useVisible } from './useVisible'
 
 export const slideDelay = 9000
 
-export function useCarouselRotation(carousel: UseEmblaCarouselType[1], index: number) {
+type Carousel = UseEmblaCarouselType[1]
+
+// Embla may disable looping when the measured slides cannot fill the viewport.
+export function stepSlide(carousel: Carousel, direction: 'next' | 'previous') {
+  if (!carousel) return
+  if (direction === 'next') {
+    if (carousel.canScrollNext()) carousel.scrollNext()
+    else carousel.scrollTo(0)
+  } else if (carousel.canScrollPrev()) {
+    carousel.scrollPrev()
+  } else {
+    carousel.scrollTo(carousel.scrollSnapList().length - 1)
+  }
+}
+
+export function useCarouselRotation(carousel: Carousel, index: number) {
   const root = useRef<HTMLElement>(null)
   const visible = useVisible(root, 0.35)
   const [paused, setPaused] = useState(false)
@@ -35,8 +50,8 @@ export function useCarouselRotation(carousel: UseEmblaCarouselType[1], index: nu
   useEffect(() => {
     if (!carousel || !running) return
     // Each selection, including a swipe or arrow click, gets a fresh reading interval.
-    const timer = window.setTimeout(() => carousel.scrollNext(), slideDelay)
-    return () => window.clearTimeout(timer)
+    const timer = window.setInterval(() => stepSlide(carousel, 'next'), slideDelay)
+    return () => window.clearInterval(timer)
   }, [carousel, running, index])
 
   return { root, running, paused, reduced, setPaused, setReading, setHovering }

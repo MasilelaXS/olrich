@@ -3,7 +3,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
 import { photo, schoolPath } from '../content/site'
-import { useCarouselRotation, slideDelay } from './useCarouselRotation'
+import { useCarouselRotation, slideDelay, stepSlide } from './useCarouselRotation'
 import { Icon } from './Icon'
 
 function Portrait({ overlay = false }: { overlay?: boolean }) {
@@ -179,8 +179,8 @@ export function Hero() {
         aria-label="Slide controls"
         onKeyDown={(event) => {
           if (event.altKey || event.ctrlKey || event.metaKey) return
-          if (event.key === 'ArrowLeft') carousel?.scrollPrev()
-          else if (event.key === 'ArrowRight') carousel?.scrollNext()
+          if (event.key === 'ArrowLeft') stepSlide(carousel, 'previous')
+          else if (event.key === 'ArrowRight') stepSlide(carousel, 'next')
           else return
           event.preventDefault()
         }}
@@ -194,10 +194,10 @@ export function Hero() {
             <Icon name={paused ? 'play' : 'pause'} />
           </button>
         )}
-        <button aria-label="Previous slide" onClick={() => carousel?.scrollPrev()}>
+        <button aria-label="Previous slide" onClick={() => stepSlide(carousel, 'previous')}>
           <Icon name="prev" />
         </button>
-        <button aria-label="Next slide" onClick={() => carousel?.scrollNext()}>
+        <button aria-label="Next slide" onClick={() => stepSlide(carousel, 'next')}>
           <Icon name="next" />
         </button>
         <div className="slide-links" data-running={running}>
