@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { programmes, schools, type Programme, type School } from './content/programmes'
-import { programmeLabels, duration, schoolInfo, schoolPath, contactPath } from './content/site'
+import { banners, programmeLabels, duration, schoolInfo, schoolPath, contactPath } from './content/site'
 import { enquiry, email } from './content/contact'
 import { Masthead, ProgrammeCard } from './components/Study'
 import { ProgrammeFinder } from './components/ProgrammeFinder'
@@ -14,12 +14,12 @@ export function Catalogue({ school }: { school?: School }) {
           title="School of"
           accent={schools[school]}
           back="/programmes/"
-          image={schoolInfo[school].image}
+          image={schoolInfo[school].banner}
         >
           <p>{schoolInfo[school].intro}</p>
         </Masthead>
       ) : (
-        <Masthead title="Explore" accent="programmes" image="advanced">
+        <Masthead title="Explore" accent="programmes" image={banners.programmes}>
           <p>
             Select two or three programmes to compare entry requirements, study time and career options.
           </p>

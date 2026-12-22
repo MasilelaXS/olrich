@@ -70,8 +70,12 @@ test('Every published route resolves directly and has a distinct path and title'
     assert.equal(pageFor(page.path + 'index.html').path, page.path)
     assert.equal(pageFor(page.path.slice(0, -1)).path, page.path)
     assert.ok(page.description)
+    if (page.kind === 'school') {
+      assert.ok(!programmes.some(p => p.image === page.image))
+    }
     if (page.image) await access('public' + photo(page.image))
   }
+  for (const name of ['valley', 'valley-small', 'tutoring']) await access('public' + photo(name))
   for (const p of programmes) {
     assert.equal(pageFor(pathFor(p)).course.slug, p.slug)
     assert.equal(pageFor(schoolPath(p.school)).school, p.school)

@@ -5,6 +5,7 @@ import { Icon } from './components/Icon'
 import { Masthead } from './components/Study'
 import { programmes, routes } from './content/programmes'
 import { contact, directions, email, enquiry, message } from './content/contact'
+import { banners } from './content/site'
 import { faq, topics } from './content/faq'
 
 function Questions({ entries }: { entries: string[][] }) {
@@ -40,7 +41,7 @@ export function FaqPreview() {
 export function Faq() {
   return (
     <>
-      <Masthead title="Frequently asked" accent="questions" image="basic" />
+      <Masthead title="Frequently asked" accent="questions" image={banners.faq} />
       <div className="wrap pad">
         {faq.map((group) => (
           <section
@@ -99,7 +100,7 @@ export function Steps() {
 export function Admissions() {
   return (
     <>
-      <Masthead title="Admissions" image="classroom-1200">
+      <Masthead title="Admissions" image={banners.admissions}>
         <p>Have your latest results handy so you can check which programmes you qualify for.</p>
       </Masthead>
       <Steps />
@@ -132,7 +133,7 @@ export function Contact() {
   const slug = course?.slug ?? ''
   return (
     <>
-      <Masthead title="Contact" accent="Olrich Academy" image="projects" />
+      <Masthead title="Contact" accent="Olrich Academy" image={banners.contact} />
       <div className="wrap pad contact-grid">
         <section id="enquire" className="enquiry">
           <h2 className="display">Start an enquiry</h2>

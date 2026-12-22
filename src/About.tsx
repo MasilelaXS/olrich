@@ -1,6 +1,7 @@
 import { Masthead } from './components/Study'
 import { ValueExplorer } from './components/ValueExplorer'
 import { creed, mission, missionGoals, recognition } from './content/academy'
+import { banners } from './content/site'
 import { Icon } from './components/Icon'
 
 function Commitments({ title, items }: { title: string; items: string[] }) {
@@ -21,13 +22,13 @@ function Commitments({ title, items }: { title: string; items: string[] }) {
 export function About() {
   return (
     <>
-      <Masthead title="About Olrich Academy" image="classroom-1200">
+      <Masthead title="About Olrich Academy" image={banners.about}>
         <p>
           Olrich Academy offers training in technology and business in Groblersdal, Limpopo.
         </p>
       </Masthead>
-      <section className="story" aria-labelledby="history">
-        <div className="wrap pad">
+      <section className="story wrap pad" aria-labelledby="history">
+        <div>
           <h2 id="history" className="display">Our story</h2>
           <div className="dates">
             <div>
@@ -45,16 +46,20 @@ export function About() {
             </div>
           </div>
         </div>
+        <img src="/assets/images/tutoring.webp" loading="lazy" width="764" height="508"
+          alt="A tutor guiding a learner through a task on a laptop" />
+      </section>
+      <section className="vision" aria-labelledby="vision">
+        <div className="wrap pad">
+          <h2 className="display" id="vision">Our vision</h2>
+          <p>
+            We want people in our community to have access to training that meets international
+            standards and teaches the skills employers need.
+          </p>
+        </div>
       </section>
       <section className="principles bg-mist" aria-label="Our approach">
         <div className="wrap pad">
-          <div>
-            <h2 className="display">Our vision</h2>
-            <p>
-              We want people in our community to have access to training that meets international
-              standards and teaches the skills employers need.
-            </p>
-          </div>
           <div>
             <h2 className="display">Our mission</h2>
             <p>{mission}</p>

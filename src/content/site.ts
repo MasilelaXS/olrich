@@ -1,16 +1,26 @@
 import { policies, type Policy } from './policies'
 import { programmes, schools, schoolKeys, type School, type Programme } from './programmes'
 
+export const banners = {
+  about: 'seminar',
+  admissions: 'consultation',
+  faq: 'tutoring',
+  contact: 'projects',
+  programmes: 'advanced',
+} as const
+
 export const schoolInfo = {
   it: {
     slug: 'information-technology-and-data-science',
     image: 'software',
+    banner: 'lab',
     intro:
       'Study computer basics, programming, hardware, cloud administration or data science.',
   },
   business: {
     slug: 'economics-and-management-science',
     image: 'venture',
+    banner: 'workshop',
     intro:
       'Compare New Venture Creation and Project Manager by entry level, duration and career options.',
   },
@@ -39,6 +49,7 @@ export const pages: Page[] = [
   },
   {
     kind: 'about',
+    image: banners.about,
     path: '/about/',
     title: 'About Olrich Academy',
     description:
@@ -46,6 +57,7 @@ export const pages: Page[] = [
   },
   {
     kind: 'programmes',
+    image: banners.programmes,
     path: '/programmes/',
     title: 'Explore programmes',
     description:
@@ -53,6 +65,7 @@ export const pages: Page[] = [
   },
   {
     kind: 'admissions',
+    image: banners.admissions,
     path: '/admissions/',
     title: 'Admissions',
     description:
@@ -60,6 +73,7 @@ export const pages: Page[] = [
   },
   {
     kind: 'contact',
+    image: banners.contact,
     path: '/contact/',
     title: 'Contact us',
     description:
@@ -67,6 +81,7 @@ export const pages: Page[] = [
   },
   {
     kind: 'faq',
+    image: banners.faq,
     path: '/faq/',
     title: 'Frequently asked questions',
     description:
@@ -81,7 +96,7 @@ export const pages: Page[] = [
     path: schoolPath(s),
     title: 'School of ' + schools[s],
     description: schoolInfo[s].intro,
-    image: schoolInfo[s].image,
+    image: schoolInfo[s].banner,
   })),
   ...programmes.map((p) => ({
     kind: 'course' as const,

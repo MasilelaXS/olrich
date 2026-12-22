@@ -141,6 +141,11 @@ details.value:last-child,
   font-size: clamp(38px, 3.7vw, 74px);
 }
 .admissions {
+  background-image: linear-gradient(90deg, #70031c 34%, #70031ca6 76%, #52001499),
+    url('/assets/images/consultation.webp');
+  background-size: cover, 65% auto;
+  background-position: right center;
+  background-repeat: no-repeat;
   padding: clamp(56px, 5vw, 90px) 0;
 }
 .admissions h2 {
@@ -191,17 +196,56 @@ footer div a {
 .home-link svg {
   transform: rotate(180deg);
 }
-.dates {
-  margin-top: 36px;
-}
-.dates h3 {
-  font: 400 clamp(50px, 5.3vw, 94px)/1 var(--font-display);
-  color: var(--color-crimson);
-  margin: 12px 0 18px;
+.story img {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
+  border-radius: var(--surface-radius);
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 90% 100%, 0 100%);
 }
 .dates > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 36px);
+  padding-block: 24px;
   border-top: var(--separator);
-  padding-top: 12px;
+}
+.dates > div:last-child {padding-bottom: 0;}
+.dates h3 {
+  font: 400 clamp(38px, 4vw, 78px)/1 var(--font-display);
+  color: var(--color-crimson);
+  margin: 0;
+}
+.vision {
+  background: #33252b url('/assets/images/valley-small.webp') 68% center / cover no-repeat;
+  color: white;
+  position: relative;
+  isolation: isolate;
+}
+.vision::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #190c13ed, #28141bc7 58%, #26051414);
+}
+.vision p {
+  max-width: min(38ch, 65%);
+  font-size: clamp(19px, 1.8vw, 31px);
+  line-height: 1.55;
+}
+@media (min-width: 801px) {
+  .vision {background-image: url('/assets/images/valley.webp');}
+}
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .vision {background-attachment: fixed;}
+}
+@media (max-width: 760px) {
+  .vision::before {background:linear-gradient(0deg, #190c13f5, #190c13be 62%, transparent);}
+  .vision .wrap {padding-top: 140px;}
+  .vision p {max-width: 38ch;}
 }
 .principles .wrap > div + div {
   margin-top: clamp(36px, 4vw, 70px);
@@ -306,6 +350,10 @@ footer div a {
   }
   .intro h2 {
     font-size: clamp(30px, 8.4vw, 50px);
+  }
+  .admissions {
+    background-size: cover;
+    background-image: linear-gradient(95deg, #70031cf5, #70031ca8), url('/assets/images/consultation.webp');
   }
   .admissions .cta {
     width: fit-content;

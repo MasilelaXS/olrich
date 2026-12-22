@@ -32,7 +32,7 @@
   .intro,
   .split,
   .principles .wrap > div,
-  .dates,
+  .story,
   .value-explorer {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -45,7 +45,7 @@
     .intro,
     .split,
     .principles .wrap > div,
-    .dates,
+    .story,
     .value-explorer {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: var(--column-gap);
