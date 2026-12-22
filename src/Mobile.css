@@ -255,17 +255,8 @@
   .card:not(:has(.compare-choice)) small {
     display: none;
   }
-  .slider {
-    gap: 6px;
-  }
-  .slide-links {
-    margin-left: 4px;
-  }
   .slide-links button {
     width: clamp(32px, 10vw, 44px);
-  }
-  .slider .rotation-toggle {
-    margin-left: 0;
   }
 }
 @media (scripting: none) {

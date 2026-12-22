@@ -206,118 +206,6 @@
     left: calc(51% - 55.3px);
   }
 }
-@media (max-width: 760px) {
-  .hero {
-    --control-gap: 16px;
-    --photo-height: clamp(220px, 66vw, 510px);
-  }
-  .hero-slide {
-    display: block;
-    min-height: 0;
-  }
-  .detail {
-    display: none;
-  }
-  .visual {
-    position: relative;
-    height: var(--photo-height);
-    width: 100%;
-    z-index: 0;
-  }
-  .frame {
-    width: max(152cqw, 600px);
-    left: 50%;
-    top: auto;
-    bottom: calc(8px - max(7.57cqw, 29.9px));
-    transform: translateX(-50%);
-  }
-  .window .portrait {
-    width: 100cqw;
-    left: 50%;
-    right: auto;
-    top: auto;
-    transform: translateX(-50%);
-    bottom: calc(4.985% + var(--photo-height) - 100cqw - 8px);
-  }
-
-  .copy {
-    margin: 14px var(--edge) 0;
-    padding-block: 0 80px;
-    width: auto;
-  }
-  .copy .eyebrow {
-    font-size: 11px;
-    margin-bottom: 12px;
-  }
-  .hero-title {
-    font-size: clamp(50px, 14vw, 76px);
-  }
-  .hero-title::after {
-    width: 0.92em;
-    margin-block: 0.26em;
-  }
-  .copy p {
-    max-width: 32em;
-    font-size: 15px;
-  }
-  .hero .actions {
-    flex-flow: row wrap;
-    align-items: center;
-    gap: 4px 16px;
-  }
-  .hero .cta {
-    font-size: 13px;
-    padding-inline: 16px;
-    gap: 8px;
-  }
-}
-@media (max-width: 374px) {
-  .hero .actions {
-    column-gap: 10px;
-  }
-  .hero .cta {
-    padding-inline: 12px;
-  }
-  .hero .secondary svg {
-    display: none;
-  }
-}
-@media (max-width: 340px) {
-  .hero .cta svg {
-    display: none;
-  }
-}
-.short-description {
-  display: none;
-}
-@media (max-width: 480px) and (max-height: 740px) {
-  .copy {
-    padding-bottom: 72px;
-  }
-  .short-description {
-    display: inline;
-  }
-  .full-description {
-    display: none;
-  }
-  .hero {
-    --control-gap: 12px;
-    --photo-height: 62vw;
-  }
-  .copy .eyebrow {
-    display: none;
-  }
-  .hero-title {
-    font-size: 46px;
-  }
-  .copy p {
-    font-size: 14px;
-    line-height: 1.55;
-  }
-  .hero .actions {
-    margin-top: 16px;
-  }
-}
 .frame:before,
 .frame:after {
   content: '';
@@ -330,12 +218,168 @@
 .window {
   mask: url(/assets/brand/olrich-geometric-aperture.svg) center/contain no-repeat;
 }
+.short-description {
+  display: none;
+}
 @media (max-width: 760px) {
-  .frame:before {
-    transform: scale(1.02);
+  .hero {
+    --control-gap: 16px;
+    --photo-height: min(100vw, 55svh, 550px);
+    background: var(--color-crimson);
+    color: white;
+  }
+  .hero-slide {
+    min-height: min(850px, calc(100svh - var(--nav-height) - var(--tab-height) - 1px));
+    align-items: end;
+  }
+  .visual {
+    height: var(--photo-height);
+  }
+  .frame {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+  .hero .window {
+    mask: none;
+  }
+  .detail,
+  .frame::before,
+  .frame::after,
+  .copy .eyebrow,
+  .full-description {
+    display: none;
+  }
+  .window .portrait {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% top;
+  }
+  .visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 38%,
+      #70031c44 52%,
+      #70031cce 73%,
+      var(--color-crimson)
+    );
+  }
+  .short-description {
+    display: inline;
+  }
+  .copy {
+    width: auto;
+    margin: 0 var(--edge);
+    padding-block: calc(var(--photo-height) * 0.69) 92px;
+  }
+  .hero-title {
+    font-size: clamp(48px, min(16vw, 8.3svh), 82px);
+    line-height: 0.96;
+  }
+  .hero-title span,
+  .hero .secondary,
+  .hero .secondary svg {
+    color: white;
+  }
+  .hero-title::after {
+    width: 0.8em;
+    margin-block: 0.24em;
+    background: white;
+  }
+  .copy p {
+    max-width: 36ch;
+    font-size: 16px;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .hero .actions {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 6px clamp(12px, 5vw, 28px);
+    margin-top: 24px;
+  }
+  .hero .cta {
+    --action-ink: var(--color-crimson);
+    --action-fill: white;
+    --action-hover: var(--color-mist);
+    font-size: 14px;
+    padding-inline: 16px;
+    gap: 8px;
+    min-height: 48px;
+  }
+  .hero .secondary {
+    font-size: 13px;
+  }
+  .hero :focus-visible {
+    outline-color: white;
+  }
+  .slider {
+    right: var(--edge);
+    gap: 0;
+  }
+  .slider > button {
+    border: 0;
+    color: white;
+  }
+  .slider > button:hover {
+    background-color: #ffffff19;
+  }
+  .slider .rotation-toggle {
+    order: 0;
+    margin-left: 0;
+    margin-right: auto;
+  }
+  .slider .slide-links {
+    order: -1;
+    margin-left: -2px;
+  }
+  .slide-links button span,
+  .slide-links button::after,
+  .slide-links[data-running='false'] button[aria-current]::after {
+    background: white;
   }
 }
-
+@media (max-width: 380px) {
+  .hero .cta,
+  .hero .secondary {
+    font-size: 13px;
+  }
+  .hero .cta {
+    padding-inline: 12px;
+  }
+  .hero .actions {
+    column-gap: 12px;
+  }
+  .hero .secondary svg {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .hero .cta svg {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (max-height: 780px) {
+  .hero {
+    --control-gap: 8px;
+    --photo-height: min(100vw, 46svh);
+  }
+  .copy {
+    padding-bottom: 68px;
+  }
+  .hero .actions {
+    margin-top: 16px;
+  }
+  .copy p {
+    font-size: 14px;
+  }
+}
 /* Inner pages share a single photo surface, independent of title length. */
 .mast {
   background: var(--color-crimson);
