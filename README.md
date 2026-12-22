@@ -23,7 +23,9 @@ The build renders every route from `src/content/site.ts` as HTML before React ad
 - React Router uses the same routes for static rendering and browser navigation. Links between pages, search and filters update the URL without a document reload. Direct visits and refreshes work on static hosting with directory indexes.
 - Tailwind CSS runs through the Vite plugin. The colour, font and breakpoint tokens live in `src/styles.css`. Existing CSS retains the geometric artwork, portrait mask and tailored responsive details.
 - Lucide React supplies the interface icons through `src/components/Icon.tsx`. The logo, brand frame and artwork remain separate.
-- Embla Carousel moves the entire homepage slide on swipe, drag or control activation. The left and right arrow keys work while a slide control has focus. Motion animates changes to study options. Initial content appears immediately, and reduced motion skips the control transitions.
+- Embla Carousel moves the whole homepage slide on a 6.5-second timer, swipe, drag or control activation. Manual navigation pauses rotation. Use the play control to resume. The left and right arrow keys work while a slide control has focus. Motion animates study options and sections entering view. Reduced motion disables rotation and animations.
+- Inner pages share a full-width photographic header. On small screens the bottom bar links to the four main destinations and the menu holds the complete navigation. Programme filters expand on demand.
+- Each of the ten dots in the About page emblem is a button for one value and its commitment. The positions in `src/components/ValueExplorer.tsx` match the supplied 668 × 718 image. Keep the values in their original order.
 
 ## Editing content
 

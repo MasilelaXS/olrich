@@ -2,6 +2,7 @@ import useEmblaCarousel from 'embla-carousel-react'
 import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
 import { photo, schoolPath } from '../content/site'
+import { useCarouselRotation, slideDelay } from './useCarouselRotation'
 import { Icon } from './Icon'
 
 function Portrait({ overlay = false }: { overlay?: boolean }) {
@@ -25,6 +26,7 @@ const slides = [
     last: 'starts here',
     description:
       'Explore occupational qualifications, skills programmes and professional certifications in technology and business.',
+    shortDescription: 'Explore technology and business programmes at Olrich Academy.',
     link: '/programmes/',
     label: 'Explore programmes',
   },
@@ -32,6 +34,7 @@ const slides = [
     first: 'Build your',
     last: 'IT skills',
     description: 'Learn to develop software, work with data or keep computer networks running.',
+    shortDescription: 'Learn software development, data analysis and networking.',
     image: 'cloud',
     link: schoolPath('it'),
     label: 'Explore IT courses',
@@ -40,6 +43,7 @@ const slides = [
     first: 'Start your',
     last: 'business',
     description: 'Learn how to test your business idea, find customers and manage your finances.',
+    shortDescription: 'Test a business idea, find customers and manage your finances.',
     image: 'venture',
     link: schoolPath('business'),
     label: 'Explore business',
@@ -92,7 +96,10 @@ function HeroSlide({
           <br />
           <span>{slide.last}</span>
         </Heading>
-        <p>{slide.description}</p>
+        <p>
+          <span className="full-description">{slide.description}</span>
+          <span className="short-description">{slide.shortDescription}</span>
+        </p>
         <div className="actions">
           <Link to={slide.link} className="cta">
             {slide.label}
@@ -114,6 +121,7 @@ export function Hero() {
     breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
   })
   const [index, setIndex] = useState(0)
+  const { running, paused, reduced, setPaused, setHovering } = useCarouselRotation(carousel)
 
   useEffect(() => {
     if (!carousel) return
@@ -126,7 +134,19 @@ export function Hero() {
   }, [carousel])
 
   return (
-    <section className="hero" aria-label="Featured study options" aria-roledescription="carousel">
+    <section
+      className="hero"
+      aria-label="Featured study options"
+      aria-roledescription="carousel"
+      onFocusCapture={(event) => {
+        if (!event.target.closest('.rotation-toggle')) setPaused(true)
+      }}
+      onPointerOver={(event) => {
+        if (event.pointerType === 'mouse')
+          setHovering(!!(event.target as Element).closest('a, button:not(.rotation-toggle)'))
+      }}
+      onPointerLeave={() => setHovering(false)}
+    >
       {/* The foreground mask belongs to this portrait and shares its precise crop. */}
       <svg className="sprite" aria-hidden="true">
         <defs>
@@ -150,31 +170,46 @@ export function Hero() {
         className="slider"
         role="group"
         aria-label="Slide controls"
+        onClick={(event) => {
+          if (!(event.target as Element).closest('.rotation-toggle')) setPaused(true)
+        }}
         onKeyDown={(event) => {
           if (event.altKey || event.ctrlKey || event.metaKey) return
           if (event.key === 'ArrowLeft') carousel?.scrollPrev()
           else if (event.key === 'ArrowRight') carousel?.scrollNext()
           else return
+          setPaused(true)
           event.preventDefault()
         }}
       >
+        {!reduced && (
+          <button
+            className="rotation-toggle"
+            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+            onClick={() => setPaused(!paused)}
+          >
+            <Icon name={paused ? 'play' : 'pause'} />
+          </button>
+        )}
         <button aria-label="Previous slide" onClick={() => carousel?.scrollPrev()}>
           <Icon name="prev" />
         </button>
         <button aria-label="Next slide" onClick={() => carousel?.scrollNext()}>
           <Icon name="next" />
         </button>
-        <div className="slide-links">
+        <div className="slide-links" data-running={running}>
           {slides.map((slide, i) => (
             <button
               key={slide.link}
               aria-label={`Show slide ${i + 1}, ${slide.first} ${slide.last}`}
               aria-current={index === i ? 'true' : undefined}
               onClick={() => carousel?.scrollTo(i)}
-            />
+            >
+              <span style={{ animationDuration: slideDelay + 'ms' }} />
+            </button>
           ))}
         </div>
-        <span aria-live="polite" aria-atomic="true" className="sr-only">
+        <span aria-live={running ? 'off' : 'polite'} aria-atomic="true" className="sr-only">
           {index + 1} of {slides.length}. {slides[index].first} {slides[index].last}
         </span>
       </div>

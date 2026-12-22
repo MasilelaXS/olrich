@@ -5,6 +5,11 @@ import { RouterProvider } from 'react-router/dom'
 import './styles.css'
 import { siteRoutes } from './routes'
 
+// Give direct visits their own scroll position. Keep the same key on reload and Back.
+if (!window.history.state?.key) {
+  window.history.replaceState({ ...window.history.state, key: String(performance.timeOrigin) }, '')
+}
+
 const router = createBrowserRouter(siteRoutes)
 const root = document.getElementById('root')!
 const app = (

@@ -52,7 +52,7 @@ function Comparison({ selected, clear }: { selected: Programme[]; clear: () => v
     ['Possible careers', (p) => p.careers || 'Ask admissions'],
   ]
   return (
-    <div className="comparison sticky bottom-3 max-w-full bg-crimson text-white">
+    <div className="comparison sticky desktop:bottom-3 max-w-full bg-crimson text-white">
       <span role="status">{selected.length} of 3 selected</span>
       <button onClick={clear}>Clear</button>
       <button
@@ -130,6 +130,10 @@ export function ProgrammeFinder({ school }: { school?: School }) {
   const filters = readFilters(params)
   const activeSchool = school || filters.school
   const options = availableLevels(activeSchool, filters.type)
+  const [expanded, setExpanded] = useState(false)
+  const filterCount = [school ? '' : filters.school, filters.type, filters.level].filter(
+    Boolean,
+  ).length
   const [selected, setSelected] = useState<Programme[]>([])
   function change(next: typeof filters) {
     if (!availableLevels(school || next.school, next.type).includes(Number(next.level)))
@@ -165,57 +169,69 @@ export function ProgrammeFinder({ school }: { school?: School }) {
             />
           </div>
         </label>
-        {!school && (
+        <button
+          type="button"
+          className="filter-toggle"
+          aria-expanded={expanded}
+          aria-controls="programme-filters"
+          onClick={() => setExpanded(!expanded)}
+        >
+          <Icon name="filters" />
+          Filters{filterCount > 0 && ` (${filterCount})`}
+        </button>
+        <div id="programme-filters" className={expanded ? 'expanded' : undefined}>
+          {!school && (
+            <label>
+              School
+              <select
+                value={filters.school}
+                onChange={(e) => change({ ...filters, school: e.target.value })}
+              >
+                <option value="">All schools</option>
+                {schoolKeys.map((s) => (
+                  <option value={s} key={s}>
+                    {schools[s]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label>
-            School
+            Programme type
             <select
-              value={filters.school}
-              onChange={(e) => change({ ...filters, school: e.target.value })}
+              value={filters.type}
+              onChange={(e) => change({ ...filters, type: e.target.value })}
             >
-              <option value="">All schools</option>
-              {schoolKeys.map((s) => (
-                <option value={s} key={s}>
-                  {schools[s]}
+              <option value="">All types</option>
+              {Object.entries(routes).map(([key, label]) => (
+                <option
+                  key={key}
+                  value={key}
+                  disabled={
+                    !!school && !programmes.some((p) => p.school === school && p.type === key)
+                  }
+                >
+                  {label}
                 </option>
               ))}
             </select>
           </label>
-        )}
-        <label>
-          Programme type
-          <select
-            value={filters.type}
-            onChange={(e) => change({ ...filters, type: e.target.value })}
-          >
-            <option value="">All types</option>
-            {Object.entries(routes).map(([key, label]) => (
-              <option
-                key={key}
-                value={key}
-                disabled={
-                  !!school && !programmes.some((p) => p.school === school && p.type === key)
-                }
-              >
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          NQF level
-          <select
-            value={filters.level}
-            disabled={!options.length}
-            onChange={(e) => change({ ...filters, level: e.target.value })}
-          >
-            <option value="">All levels</option>
-            {options.map((n) => (
-              <option value={n} key={n}>
-                Level {n}
-              </option>
-            ))}
-          </select>
-        </label>
+          <label>
+            NQF level
+            <select
+              value={filters.level}
+              disabled={!options.length}
+              onChange={(e) => change({ ...filters, level: e.target.value })}
+            >
+              <option value="">All levels</option>
+              {options.map((n) => (
+                <option value={n} key={n}>
+                  Level {n}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
       <div className="filter-summary">
         <h2 aria-live="polite">

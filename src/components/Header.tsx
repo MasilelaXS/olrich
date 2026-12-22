@@ -43,6 +43,22 @@ export function Header({ page }: { page: Page }) {
       <Icon name="search" />
     </Link>
   )
+  const mobileTabs = [
+    { name: 'Home', icon: 'home', url: '/', active: page.kind === 'home' },
+    {
+      name: 'Study',
+      icon: 'study',
+      url: '/programmes/',
+      active: ['school', 'course', 'programmes'].includes(page.kind),
+    },
+    {
+      name: 'Admissions',
+      icon: 'admissions',
+      url: '/admissions/',
+      active: page.kind === 'admissions',
+    },
+    { name: 'Contact', icon: 'contact', url: '/contact/', active: page.kind === 'contact' },
+  ] as const
   const action = (
     <Link
       className="cta"
@@ -59,30 +75,6 @@ export function Header({ page }: { page: Page }) {
   )
   return (
     <>
-      <div
-        className="utility bg-crimson text-white"
-        role="navigation"
-        aria-label="Contact shortcuts"
-      >
-        <div className="bar">
-          <a href={enquiry()}>
-            <Icon name="chat" />
-            {contact.whatsapp}
-          </a>
-          <a className="email" href={'mailto:' + contact.email}>
-            <Icon name="mail" />
-            {contact.email}
-          </a>
-          <Link className="visit" to="/contact/#visit">
-            <Icon name="pin" />
-            Visit us
-          </Link>
-          <Link to="/contact/?topic=prospectus#enquire">
-            <Icon name="book" />
-            Request prospectus
-          </Link>
-        </div>
-      </div>
       <header
         className="sticky top-0 z-4 bg-white"
         onKeyDown={(e) => {
@@ -164,7 +156,21 @@ export function Header({ page }: { page: Page }) {
             {link('/admissions/', 'Admissions')}
             {link('/faq/', 'FAQs')}
             {link('/contact/', 'Contact')}
-            <div className="mobile-tools">{action}</div>
+            <div className="mobile-tools menu-actions">
+              {action}
+              <Link to="/contact/?topic=prospectus#enquire">
+                <Icon name="book" /> Request prospectus
+              </Link>
+              <Link to="/contact/#visit">
+                <Icon name="pin" /> Visit us
+              </Link>
+              <a href={enquiry()}>
+                <Icon name="chat" /> {contact.whatsapp}
+              </a>
+              <a href={'mailto:' + contact.email}>
+                <Icon name="mail" /> {contact.email}
+              </a>
+            </div>
           </nav>
           <div className="tools">
             {search}
@@ -172,6 +178,19 @@ export function Header({ page }: { page: Page }) {
           </div>
         </div>
       </header>
+      <nav aria-label="Quick navigation" className="tab-bar">
+        {mobileTabs.map(({ name, icon, url, active }) => (
+          <Link
+            key={url}
+            to={url}
+            aria-current={active ? (page.path === url ? 'page' : 'location') : undefined}
+            onClick={close}
+          >
+            <Icon name={icon} />
+            {name}
+          </Link>
+        ))}
+      </nav>
     </>
   )
 }

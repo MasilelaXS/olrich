@@ -11,10 +11,7 @@ export function Home() {
       <QuickSearch />
       <Schools />
       <Highlights />
-      <section
-        className="intro bg-mist tablet:grid tablet:grid-cols-2 tablet:items-center"
-        aria-labelledby="intro-title"
-      >
+      <section className="intro wrap pad" aria-labelledby="intro-title">
         <img
           loading="lazy"
           width="1200"
@@ -24,7 +21,7 @@ export function Home() {
           sizes="(max-width:760px) 100vw, 50vw"
           alt="A facilitator working with a learner at a computer"
         />
-        <div>
+        <div className="intro-copy">
           <h2 id="intro-title" className="display">
             Building skills.
             <br />

@@ -1,5 +1,6 @@
 import { contact } from './content/contact'
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
+import { usePageMotion } from './components/usePageMotion'
 import { Link, ScrollRestoration, useLocation, useNavigationType } from 'react-router'
 import { About } from './About'
 import { Home } from './Home'
@@ -65,6 +66,8 @@ function PageMetadata({ page }: { page: Page }) {
 export default function App({ page }: { page: Page }) {
   const location = useLocation()
   const action = useNavigationType()
+  const main = useRef<HTMLElement>(null)
+  usePageMotion(main, page.path)
   useLayoutEffect(() => {
     if (location.hash) {
       document.getElementById(location.hash.slice(1))?.focus({ preventScroll: true })
@@ -79,7 +82,7 @@ export default function App({ page }: { page: Page }) {
         Skip to content
       </a>
       <Header page={page} />
-      <main id="main" tabIndex={-1}>
+      <main ref={main} id="main" tabIndex={-1}>
         <Content key={page.kind === 'contact' ? location.search : page.path} page={page} />
       </main>
       <Footer

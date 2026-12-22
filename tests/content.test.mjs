@@ -137,6 +137,22 @@ test('Every route renders content, metadata and accessible Lucide icons without 
       assert.equal(hero.match(/aria-current="true"/g)?.length, 1)
       assert.match(hero, /aria-label="Previous slide"/)
       assert.match(hero, /aria-label="Next slide"/)
+      assert.match(hero, /aria-label="Pause slideshow"/)
+    } else {
+      assert.equal(html.match(/class="mast-photo"/g)?.length, 1, path)
+    }
+    if (path === '/about/') {
+      const dots = html.match(
+        /<div role="group" aria-label="Choose a value on the emblem">(.*?)<\/div>/s,
+      )?.[1]
+      assert.ok(dots)
+      assert.equal(dots.match(/<button/g)?.length, 10)
+      assert.equal(dots.match(/aria-pressed="true"/g)?.length, 1)
+      assert.deepEqual(
+        [...dots.matchAll(/aria-label="([^"]+)"/g)].map((match) => match[1]),
+        values.map(({ name }, i) => i + 1 + '. ' + name),
+      )
+      assert.equal(html.match(/<article class="value"/g)?.length, 10)
     }
     if (path === '/404.html') assert.ok(html.includes('content="noindex"'))
     else

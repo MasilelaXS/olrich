@@ -1,0 +1,110 @@
+.values-heading {
+  text-align: center;
+  margin: 0 auto clamp(32px, 4vw, 64px);
+  max-width: 70ch;
+}
+.values-heading h2 {
+  margin-bottom: 16px;
+}
+.value-emblem {
+  width: min(66vw, 278px);
+  margin: auto;
+  position: relative;
+}
+.value-emblem img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.value-emblem button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 12.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.value-emblem button::before {
+  content: '';
+  position: absolute;
+  inset: -2%;
+  border-radius: 50%;
+  border: 2px solid var(--color-crimson);
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    scale 0.3s ease-out,
+    opacity 0.25s;
+}
+.value-emblem button:is([aria-pressed='true'], :hover)::before {
+  opacity: 1;
+  scale: 1;
+}
+.value-emblem button[aria-pressed='true']::before {
+  box-shadow: 0 0 0 5px #70031c14;
+}
+.value-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.value-controls span {
+  margin-right: auto;
+}
+.value-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: var(--separator);
+  border-radius: 50%;
+}
+.value-controls button:hover {
+  background: var(--color-mist);
+}
+.value-pages article h3 {
+  color: var(--color-crimson);
+  font: 400 clamp(38px, 3.5vw, 64px)/1 var(--font-display);
+}
+.pledge {
+  margin-top: 24px;
+  border-left: 3px solid var(--color-crimson);
+  padding-left: 20px;
+}
+.pledge strong {
+  color: var(--color-crimson);
+}
+.pledge p {
+  margin-top: 6px;
+}
+@media (min-width: 761px) {
+  .value-emblem {
+    width: min(90%, 400px);
+  }
+  .value-reader {
+    align-self: start;
+  }
+}
+@media (scripting: enabled) {
+  .value-pages {
+    display: grid;
+  }
+  .value-pages article {
+    grid-area: 1 / 1;
+  }
+  .value-pages article[data-active='false'] {
+    visibility: hidden;
+  }
+  .value-pages article[data-active='true'] {
+    animation: enter 0.35s ease-out;
+  }
+}
+@media (scripting: none) {
+  .value-controls,
+  .value-emblem [role='group'] {
+    display: none;
+  }
+  .value-pages article + article {
+    margin-top: 32px;
+  }
+}

@@ -19,21 +19,25 @@ export function Masthead({
   back?: string
 }) {
   return (
-    <div className={'mast' + (image ? ' illustrated' : '')}>
+    <section className="mast" aria-labelledby="page-heading">
+      <img
+        className="mast-photo"
+        src={photo(image ?? 'classroom-1200')}
+        alt=""
+        fetchPriority="high"
+      />
       <div className="wrap">
-        <div>
-          <Link className="home-link" to={back || '/'}>
-            <Icon name="arrow" />
-            {back ? 'All programmes' : 'Home'}
-          </Link>
-          <h1>
-            {title} <span>{accent}</span>
-          </h1>
-          {children}
-        </div>
-        {image && <img alt="" fetchPriority="high" src={photo(image)} />}
+        <Link className="home-link" to={back || '/'}>
+          <Icon name="arrow" />
+          {back ? 'All programmes' : 'Home'}
+        </Link>
+        <h1 id="page-heading">
+          {title}
+          {accent && <> {accent}</>}
+        </h1>
+        {children}
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -55,7 +59,7 @@ export function QuickSearch() {
           />
         </div>
         <select name="type" aria-label="Programme type">
-          <option value="">All programme types</option>
+          <option value="">All types</option>
           {Object.entries(routes).map(([k, label]) => (
             <option key={k} value={k}>
               {label}
@@ -109,8 +113,8 @@ export function Schools() {
 export function ProgrammeCard({ p, children }: { p: Programme; children?: ReactNode }) {
   return (
     <article className="card flex flex-col bg-white">
-      <Link className="flex flex-1 flex-col" to={pathFor(p)}>
-        <div className="thumb aspect-[1.76] overflow-hidden">
+      <Link className="flex-1 wide-phone:flex wide-phone:flex-col" to={pathFor(p)}>
+        <div className="thumb wide-phone:aspect-[1.76] overflow-hidden">
           <img
             className="block size-full object-cover object-[50%_35%]"
             loading="lazy"
@@ -143,6 +147,12 @@ export function ProgrammeCard({ p, children }: { p: Programme; children?: ReactN
   )
 }
 
+const shortNames = {
+  qualifications: 'Qualifications',
+  skills: 'Skills',
+  certifications: 'Certifications',
+}
+
 export function Highlights() {
   const [type, setType] = useState<Programme['type']>('qualifications')
   const selection = programmes.filter(
@@ -167,8 +177,14 @@ export function Highlights() {
         </h2>
         <div className="options">
           {(Object.keys(routes) as Programme['type'][]).map((t) => (
-            <button key={t} aria-pressed={t === type} onClick={() => setType(t)}>
-              {routes[t]}
+            <button
+              key={t}
+              aria-label={routes[t]}
+              aria-pressed={t === type}
+              onClick={() => setType(t)}
+            >
+              <span className="hidden tablet:inline">{routes[t]}</span>
+              <span className="tablet:hidden">{shortNames[t]}</span>
             </button>
           ))}
         </div>

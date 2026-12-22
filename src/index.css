@@ -17,7 +17,7 @@
   font-display: swap;
 }
 :root {
-  --nav-height: clamp(84px, 6.5vw, 108px);
+  --nav-height: clamp(78px, 5.95vw, 96px);
   --action-shape: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%);
   font: 400 16px/1.6 var(--font-sans);
   color: var(--color-graphite);
@@ -52,8 +52,7 @@ button {
 }
 button:focus-visible,
 a:focus-visible,
-select:focus-visible,
-input:focus-visible {
+input[type='checkbox']:focus-visible {
   outline: 3px solid var(--color-crimson);
   outline-offset: 4px;
 }
@@ -89,7 +88,7 @@ nav a,
   font-size: clamp(14px, 1.02vw, 17px);
 }
 .brand {
-  width: clamp(190px, 15.5vw, 264px);
+  width: clamp(182px, 14.6vw, 240px);
   margin-left: -0.34vw;
 }
 nav {
@@ -212,11 +211,11 @@ h1:after,
   }
 }
 @media (max-width: 760px) {
-  .bar {
-    min-height: 82px;
+  :root {
+    --nav-height: 66px;
   }
   .brand {
-    width: 200px;
+    width: 162px;
     margin-left: -4px;
   }
 
@@ -244,7 +243,7 @@ h1:after,
 }
 @media (max-width: 360px) {
   .brand {
-    width: 174px;
+    width: 146px;
   }
   .bar {
     gap: 4px;
@@ -255,5 +254,6 @@ h1:after,
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

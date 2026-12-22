@@ -43,7 +43,7 @@ export function FaqPreview() {
 export function Faq() {
   return (
     <>
-      <Masthead title="Frequently asked" accent="questions">
+      <Masthead title="Frequently asked" accent="questions" image="basic">
         <p>
           Find help choosing a programme, understanding NQF levels and planning your application.
         </p>
@@ -165,7 +165,7 @@ export function Contact() {
   const slug = course?.slug ?? ''
   return (
     <>
-      <Masthead title="Contact" accent="Olrich Academy">
+      <Masthead title="Contact" accent="Olrich Academy" image="projects">
         <p>Ask about a programme, request a prospectus or get help choosing what to study.</p>
       </Masthead>
       <div className="wrap pad contact-grid">
@@ -198,7 +198,7 @@ export function Contact() {
               ))}
             </select>
           </label>
-          <div className="message mt-[26px] bg-mist p-6" aria-live="polite">
+          <div className="message mt-[26px] bg-mist p-[18px] tablet:p-6" aria-live="polite">
             <strong>Your message</strong>
             <p>{message(course?.name, question)}</p>
           </div>

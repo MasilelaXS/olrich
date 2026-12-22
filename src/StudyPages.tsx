@@ -19,7 +19,7 @@ export function Catalogue({ school }: { school?: School }) {
           <p>{schoolInfo[school].intro}</p>
         </Masthead>
       ) : (
-        <Masthead title="Explore" accent="programmes">
+        <Masthead title="Explore" accent="programmes" image="advanced">
           <p>
             Find a programme by name, skill or ID. Select two or three to compare entry
             requirements, study time and career options.

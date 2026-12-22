@@ -1,4 +1,11 @@
 import {
+  House,
+  BookMarked,
+  ClipboardList,
+  Phone,
+  Pause,
+  Play,
+  SlidersHorizontal,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
@@ -18,6 +25,13 @@ import {
 } from 'lucide-react'
 
 const icons = {
+  home: House,
+  study: BookMarked,
+  admissions: ClipboardList,
+  contact: Phone,
+  pause: Pause,
+  play: Play,
+  filters: SlidersHorizontal,
   arrow: ArrowRight,
   up: ArrowUpRight,
   search: Search,
