@@ -55,8 +55,7 @@ nav svg {
   line-height: 1.78;
   text-wrap: pretty;
 }
-.wrap a:hover:not(.cta),
-.intro a:hover {
+.wrap a:hover:not(.cta, .secondary) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
