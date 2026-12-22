@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useAutoRotation } from './useAutoRotation'
-import { values } from '../content/academy'
+import { values, valuesIntroduction } from '../content/academy'
 import { Icon } from './Icon'
 
 // Centres of the ten original dots on the 668 × 718 emblem, top to bottom.
@@ -37,10 +37,7 @@ export function ValueExplorer() {
     <section className="wrap pad culture" aria-labelledby="values">
       <div className="values-heading">
         <h2 className="display" id="values">Our organisational <span>values</span></h2>
-        <p>
-          Each of the ten dots on our emblem represents a value that guides how we teach and work
-          together.
-        </p>
+        {valuesIntroduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
       <div
         className="value-explorer"
