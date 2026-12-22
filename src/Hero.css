@@ -17,6 +17,50 @@
   display: flex;
   align-items: center;
 }
+/* Preserve Embla’s measured flex offsets for gestures and snapping. The slides
+   overlap via individual translate offsets, independent of Embla’s inline transforms. */
+.hero-track,
+.hero-slide {
+  transform: none !important;
+}
+.hero-slide[inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide[data-exiting] {
+    z-index: 1;
+    transition: visibility 0s 680ms;
+  }
+  /* Fade the mobile picture and copy in sync. Only the copy fades on desktop. */
+  :where(.hero-slide[inert]) :is(.copy, .visual) {
+    opacity: 0;
+  }
+  :where(.hero-slide[data-exiting]) :is(.copy, .visual) {
+    transition: opacity 220ms ease-in;
+  }
+  :where(.hero-slide:not([inert])) :is(.copy, .visual) {
+    transition: opacity 340ms ease-out 220ms;
+  }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  /* Reveal the next portrait under the old one inside the fixed aperture. */
+  .hero-slide .visual {
+    opacity: 1;
+    transition: none;
+  }
+  .hero-slide[data-exiting] .window .portrait {
+    transform: translateX(-100%);
+    transition: transform 680ms cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  .hero-slide[inert] .detail {
+    opacity: 0;
+    transition: opacity 90ms ease-out;
+  }
+  .hero-slide:not([inert]) .detail {
+    transition: opacity 140ms ease-in 540ms;
+  }
+}
 .visual {
   position: absolute;
   inset: 0;

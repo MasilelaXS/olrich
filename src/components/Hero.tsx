@@ -54,10 +54,12 @@ const slides = [
 function HeroSlide({
   slide,
   active,
+  exiting,
   position,
 }: {
   slide: (typeof slides)[number]
   active: boolean
+  exiting: boolean
   position: number
 }) {
   const Heading = active ? 'h1' : 'h2'
@@ -68,6 +70,8 @@ function HeroSlide({
       aria-roledescription="slide"
       aria-label={`${position} of ${slides.length}`}
       inert={!active}
+      data-exiting={exiting || undefined}
+      style={{ translate: `${(1 - position) * 100}% 0` }}
     >
       <div className="visual">
         <div className="frame">
@@ -118,16 +122,20 @@ function HeroSlide({
 export function Hero() {
   const [viewport, carousel] = useEmblaCarousel({
     loop: true,
-    duration: 30,
-    breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
+    duration: 0,
   })
-  const [index, setIndex] = useState(0)
+  const [{ index, previous }, setSlide] = useState({ index: 0, previous: -1 })
   const { root, running, paused, reduced, setPaused, setReading, setHovering } =
     useCarouselRotation(carousel, index)
 
   useEffect(() => {
     if (!carousel) return
-    const sync = () => setIndex(carousel.selectedScrollSnap())
+    const sync = () => {
+      const next = carousel.selectedScrollSnap()
+      setSlide((current) =>
+        current.index === next ? current : { index: next, previous: current.index },
+      )
+    }
     sync()
     carousel.on('select', sync).on('reInit', sync)
     return () => {
@@ -168,7 +176,13 @@ export function Hero() {
       <div ref={viewport} className="overflow-hidden">
         <div className="hero-track">
           {slides.map((slide, i) => (
-            <HeroSlide slide={slide} key={slide.link} active={index === i} position={i + 1} />
+            <HeroSlide
+              slide={slide}
+              key={slide.link}
+              active={index === i}
+              exiting={previous === i}
+              position={i + 1}
+            />
           ))}
         </div>
       </div>
