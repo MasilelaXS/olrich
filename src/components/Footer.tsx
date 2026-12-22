@@ -1,4 +1,3 @@
-import { ParticleField } from './ParticleField'
 import { Link } from 'react-router'
 import { contact, directions, enquiry } from '../content/contact'
 import { Brand } from './Header'
@@ -15,7 +14,6 @@ export function Footer({ showEnquiry, course }: { showEnquiry: boolean; course?:
           id="admissions"
           aria-labelledby="speak"
         >
-          <ParticleField />
           <div className="wrap row">
             <div>
               <h2 id="speak">Speak to admissions</h2>

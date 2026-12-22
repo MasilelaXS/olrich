@@ -5,7 +5,6 @@
 @import './App.css' layer(components);
 @import './Hero.css' layer(components);
 @import './Values.css' layer(components);
-@import './Particles.css' layer(components);
 @import './Mobile.css' layer(components);
 @import 'tailwindcss/utilities.css' layer(utilities) source('./');
 

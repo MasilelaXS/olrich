@@ -1,4 +1,3 @@
-import { ParticleField } from './ParticleField'
 import useEmblaCarousel from 'embla-carousel-react'
 import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
@@ -173,7 +172,6 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <ParticleField paused={paused} />
       <div
         className="slider"
         role="group"

@@ -1,4 +1,3 @@
-import { ParticleField } from './ParticleField'
 import { Reveal } from './Reveal'
 import { Link, Form } from 'react-router'
 import { useState, type ReactNode } from 'react'
@@ -27,7 +26,6 @@ export function Masthead({
         alt=""
         fetchPriority="high"
       />
-      <ParticleField />
       <div className="wrap">
         <Link className="home-link" to={back || '/'}>
           <Icon name="arrow" />

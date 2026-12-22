@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react'
 
-// Suspend decorative motion and timers outside the viewport or in a hidden tab.
+// Suspend rotation timers outside the viewport or in a hidden tab.
 export function useVisible(ref: RefObject<HTMLElement | null>, threshold = 0) {
   const [visible, setVisible] = useState(false)
   useEffect(() => {
