@@ -1,48 +1,43 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { UseEmblaCarouselType } from 'embla-carousel-react'
+import { useVisible } from './useVisible'
 
-export const slideDelay = 6500
+export const slideDelay = 9000
 
-export function useCarouselRotation(carousel: UseEmblaCarouselType[1]) {
+export function useCarouselRotation(carousel: UseEmblaCarouselType[1], index: number) {
+  const root = useRef<HTMLElement>(null)
+  const visible = useVisible(root, 0.35)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
-  const [visible, setVisible] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const [reading, setReading] = useState(false)
   const [hovering, setHovering] = useState(false)
 
   useEffect(() => {
-    if (!carousel) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const preference = () => setReduced(motion.matches)
     preference()
     motion.addEventListener('change', preference)
+    return () => motion.removeEventListener('change', preference)
+  }, [])
 
-    let onScreen = false
-    const refresh = () => setVisible(onScreen && !document.hidden)
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        onScreen = entry.intersectionRatio >= 0.35
-        refresh()
-      },
-      { threshold: 0.35 },
-    )
-    observer.observe(carousel.rootNode())
-    document.addEventListener('visibilitychange', refresh)
-    const stop = () => setPaused(true)
-    carousel.on('pointerDown', stop)
+  useEffect(() => {
+    if (!carousel) return
+    const hold = () => setDragging(true)
+    const release = () => setDragging(false)
+    carousel.on('pointerDown', hold).on('pointerUp', release).on('reInit', release)
     return () => {
-      carousel.off('pointerDown', stop)
-      observer.disconnect()
-      document.removeEventListener('visibilitychange', refresh)
-      motion.removeEventListener('change', preference)
+      carousel.off('pointerDown', hold).off('pointerUp', release).off('reInit', release)
     }
   }, [carousel])
 
-  const running = visible && !paused && !reduced && !hovering
+  const running = visible && !paused && !reduced && !hovering && !dragging && !reading
   useEffect(() => {
     if (!carousel || !running) return
-    const timer = window.setInterval(() => carousel.scrollNext(), slideDelay)
-    return () => window.clearInterval(timer)
-  }, [carousel, running])
+    // Each selection, including a swipe or arrow click, gets a fresh reading interval.
+    const timer = window.setTimeout(() => carousel.scrollNext(), slideDelay)
+    return () => window.clearTimeout(timer)
+  }, [carousel, running, index])
 
-  return { running, paused, reduced, setPaused, setHovering }
+  return { root, running, paused, reduced, setPaused, setReading, setHovering }
 }

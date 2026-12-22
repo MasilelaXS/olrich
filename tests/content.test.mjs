@@ -122,6 +122,13 @@ test('Every route renders content, metadata and accessible Lucide icons without 
       html,
       /<svg[^>]+aria-hidden="true"[^>]+class="lucide|<svg[^>]+class="lucide[^>]+aria-hidden="true"/,
     )
+    const fields = [
+      ...html.matchAll(
+        /<div class="particle-field" aria-hidden="true" data-active="false">(.*?)<\/div>/gs,
+      ),
+    ]
+    assert.equal(fields.length, path === '/contact/' ? 1 : 2, path)
+    for (const field of fields) assert.equal(field[1].match(/<span /g)?.length, 10, path)
     if (path === '/') {
       const hero = html.match(/<section[^>]*aria-roledescription="carousel".*?<\/section>/s)?.[0]
       assert.ok(hero)

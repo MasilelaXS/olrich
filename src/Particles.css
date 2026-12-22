@@ -1,0 +1,69 @@
+.admissions {
+  position: relative;
+  isolation: isolate;
+}
+.particle-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  color: white;
+  --strength: 0.28;
+  --scale: 1;
+}
+.particle-field span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--size) * var(--scale));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  animation: drift ease-in-out infinite paused;
+}
+.particle-field[data-active='true'] span {
+  animation-play-state: running;
+}
+@keyframes drift {
+  0%,
+  100% {
+    opacity: calc(var(--strength) * 0.55);
+    transform: translate(0, 0) scale(0.86);
+  }
+  40% {
+    opacity: var(--strength);
+    transform: translate(calc(var(--dx) * var(--scale)), calc(var(--dy) * var(--scale))) scale(1.1);
+  }
+  72% {
+    opacity: calc(var(--strength) * 0.72);
+    transform: translate(
+      calc(var(--dx) * var(--scale) * 0.62),
+      calc(var(--dy) * var(--scale) * -0.42)
+    );
+  }
+}
+.hero .particle-field {
+  z-index: 0;
+}
+@media (min-width: 761px) {
+  .hero .particle-field {
+    color: var(--color-crimson);
+    --strength: 0.15;
+  }
+  .hero .particle-field span {
+    left: var(--hx);
+    top: var(--hy);
+  }
+}
+@media (max-width: 760px) {
+  .particle-field {
+    --strength: 0.23;
+    --scale: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .particle-field {
+    display: none;
+  }
+}

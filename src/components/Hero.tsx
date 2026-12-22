@@ -1,3 +1,4 @@
+import { ParticleField } from './ParticleField'
 import useEmblaCarousel from 'embla-carousel-react'
 import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
@@ -117,11 +118,12 @@ function HeroSlide({
 export function Hero() {
   const [viewport, carousel] = useEmblaCarousel({
     loop: true,
-    duration: 23,
+    duration: 30,
     breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
   })
   const [index, setIndex] = useState(0)
-  const { running, paused, reduced, setPaused, setHovering } = useCarouselRotation(carousel)
+  const { root, running, paused, reduced, setPaused, setReading, setHovering } =
+    useCarouselRotation(carousel, index)
 
   useEffect(() => {
     if (!carousel) return
@@ -135,15 +137,19 @@ export function Hero() {
 
   return (
     <section
+      ref={root}
       className="hero"
       aria-label="Featured study options"
       aria-roledescription="carousel"
-      onFocusCapture={(event) => {
-        if (!event.target.closest('.rotation-toggle')) setPaused(true)
-      }}
+      onFocusCapture={(event) =>
+        setReading(
+          !!event.target.closest('a') ||
+            event.target.matches('.slider button:focus-visible:not(.rotation-toggle)'),
+        )
+      }
+      onBlurCapture={() => setReading(false)}
       onPointerOver={(event) => {
-        if (event.pointerType === 'mouse')
-          setHovering(!!(event.target as Element).closest('a, button:not(.rotation-toggle)'))
+        if (event.pointerType === 'mouse') setHovering(!!(event.target as Element).closest('a'))
       }}
       onPointerLeave={() => setHovering(false)}
     >
@@ -166,19 +172,16 @@ export function Hero() {
           ))}
         </div>
       </div>
+      <ParticleField paused={paused} />
       <div
         className="slider"
         role="group"
         aria-label="Slide controls"
-        onClick={(event) => {
-          if (!(event.target as Element).closest('.rotation-toggle')) setPaused(true)
-        }}
         onKeyDown={(event) => {
           if (event.altKey || event.ctrlKey || event.metaKey) return
           if (event.key === 'ArrowLeft') carousel?.scrollPrev()
           else if (event.key === 'ArrowRight') carousel?.scrollNext()
           else return
-          setPaused(true)
           event.preventDefault()
         }}
       >
