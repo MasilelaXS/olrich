@@ -97,3 +97,26 @@ export const values = [
       'We embrace change, encourage new ideas and continuously seek better ways to educate, empower and serve.',
   },
 ]
+
+export const about = [
+  "Olrich Academy is an education and skills development institution committed to expanding access to quality education and providing relevant industry-aligned training. The institution focuses on promoting digital literacy, developing practical competencies and equipping individuals with the knowledge and skills needed to improve their employability, pursue entrepreneurship and contribute to economic and community development.",
+  "The organisation was established in 2005 to with the aim to bridge the digital divide by bringing technology, knowledge and practical solutions closer to people. In 2014, the organisation expanded through the establishment of its Training Solutions Division, which led to the inception Olrich Academy. This expansion marked a shift towards structured education, accredited training and broader skills development, building on the organisation's experience in technology and community development.",
+  "The institution adopts a learner-centred approach, recognising that individuals come from different educational, social and economic backgrounds and have unique learning needs and aspirations. It is committed to creating accessible and supportive learning opportunities while delivering quality training that is responsive to occupational, industry and market requirements.",
+  "Beyond education and qualifications, Olrich Academy aims to develop confident, capable and empowered individuals who can apply their knowledge in the workplace, establish and grow businesses, participate in the economy and make meaningful contributions to their communities.",
+  "At Olrich Academy, we invest in people, develop capabilities and create pathways towards a more empowered and skilled society."
+]
+
+export const philosophy = "Olrich Academy believes that sustainable institutional growth is built on trust, professionalism, mutual respect and a genuine commitment to service excellence. Our philosophy is centred on creating meaningful relationships with learners, employees, clients, suppliers, partners and the communities we serve."
+
+export const vision = "Internationally comparable leader in market-related education and training, distinguished by quality, innovation, accessibility and contribution to individual and community development."
+
+export const valuesIntroduction = [
+  "At Olrich Academy, our values are more than statements of intent. They represent the standards, attitudes and principles that guide our conduct, influence our decisions and shape our relationships with learners, employees, clients, partners and the communities we serve.",
+  "Our ten organisational values define the culture we seek to maintain and the standards to which we hold ourselves accountable."
+]
+
+export const closingStatements = [
+  "At Olrich Academy, we believe that education is one of the most powerful instruments for transforming individuals, strengthening communities and building a sustainable future.",
+  "Our journey, which began in 2005, reflects our continued commitment to making knowledge, technology and skills development accessible to the people who need them most.",
+  "Every individual has potential. Every skill creates an opportunity. Every opportunity has the power to change a future."
+]
