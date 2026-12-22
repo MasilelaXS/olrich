@@ -3,7 +3,8 @@ import useEmblaCarousel from 'embla-carousel-react'
 import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
 import { photo, schoolPath } from '../content/site'
-import { useCarouselRotation, slideDelay, stepSlide } from './useCarouselRotation'
+import { slideDelay } from './useAutoRotation'
+import { useCarouselRotation, stepSlide } from './useCarouselRotation'
 import { Icon } from './Icon'
 
 function Portrait({ overlay = false }: { overlay?: boolean }) {

@@ -16,7 +16,7 @@
 - Use one decorative ParticleField with ten independent dots on the homepage carousel, each inner masthead and each admissions banner. Keep it separate from the ten interactive values. Suspend offscreen animation and respect reduced motion.
 - Use the shared full-width photographic Masthead with a crimson overlay and white copy on every inner page. Reserve the diagonal learner frame for Home. Keep a single-column reading order on phones. Use the shared responsive grids for paired content.
 - On mobile keep Home, Study, Admissions and Contact in the bottom bar, clear of the comparison controls and device safe area. Keep the other destinations in the menu. Collapse catalogue filters on phones. Use a single visible focus border for text fields and selects.
-- On About pair each of the ten original dots, top to bottom, with the corresponding value and commitment. Keep the transparent controls aligned to the supplied artwork, provide previous and next buttons and render all ten values without scripting.
+- On About pair each of the ten original dots, top to bottom, with the corresponding value and commitment. Keep the transparent controls aligned to the supplied artwork, provide previous and next buttons and render all ten values without scripting. While the reader is visible, rotate every nine seconds from value 1 through 10 and back to 1. Keep the highlighted dot, counter and commitment in sync. Share autoplay timing, pause, keyboard focus and reduced-motion rules with the homepage.
 
 ## Verification
 

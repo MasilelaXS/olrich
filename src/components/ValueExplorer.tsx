@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useAutoRotation } from './useAutoRotation'
 import { values } from '../content/academy'
 import { Icon } from './Icon'
 
@@ -21,6 +22,12 @@ export function ValueExplorer() {
   const [selected, setSelected] = useState(0)
   const move = (step: number) =>
     setSelected((current) => (current + step + values.length) % values.length)
+  const reader = useRef<HTMLDivElement>(null)
+  const { running, paused, reduced, setPaused, setReading } = useAutoRotation(
+    reader,
+    selected,
+    () => move(1),
+  )
   return (
     <section className="wrap pad culture" aria-labelledby="values">
       <div className="values-heading">
@@ -32,7 +39,13 @@ export function ValueExplorer() {
           together.
         </p>
       </div>
-      <div className="value-explorer">
+      <div
+        className="value-explorer"
+        onFocusCapture={(event) =>
+          setReading(event.target.matches('button:focus-visible:not(.value-toggle)'))
+        }
+        onBlurCapture={() => setReading(false)}
+      >
         <div className="value-emblem">
           <img
             src="/assets/brand/olrich-values.png"
@@ -57,11 +70,20 @@ export function ValueExplorer() {
             })}
           </div>
         </div>
-        <div className="value-reader">
+        <div ref={reader} className="value-reader">
           <div className="value-controls">
             <span className="eyebrow">
               Value {String(selected + 1).padStart(2, '0')} of {values.length}
             </span>
+            {!reduced && (
+              <button
+                className="value-toggle"
+                aria-label={paused ? 'Play values' : 'Pause values'}
+                onClick={() => setPaused(!paused)}
+              >
+                <Icon name={paused ? 'play' : 'pause'} />
+              </button>
+            )}
             <button aria-label="Previous value" onClick={() => move(-1)}>
               <Icon name="prev" />
             </button>
@@ -69,7 +91,7 @@ export function ValueExplorer() {
               <Icon name="next" />
             </button>
           </div>
-          <div className="value-pages" aria-live="polite" aria-atomic="true">
+          <div className="value-pages" aria-live={running ? 'off' : 'polite'} aria-atomic="true">
             {values.map(({ name, description, commitment }, i) => (
               <article key={name} className="value" data-active={i === selected}>
                 <h3>{name}</h3>

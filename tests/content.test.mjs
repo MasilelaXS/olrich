@@ -153,6 +153,7 @@ test('Every route renders content, metadata and accessible Lucide icons without 
         /<div role="group" aria-label="Choose a value on the emblem">(.*?)<\/div>/s,
       )?.[1]
       assert.ok(dots)
+      assert.match(html, /aria-label="Pause values"/)
       assert.equal(dots.match(/<button/g)?.length, 10)
       assert.equal(dots.match(/aria-pressed="true"/g)?.length, 1)
       assert.deepEqual(
