@@ -21,8 +21,7 @@ export function Catalogue({ school }: { school?: School }) {
       ) : (
         <Masthead title="Explore" accent="programmes" image="advanced">
           <p>
-            Find a programme by name, skill or ID. Select two or three to compare entry
-            requirements, study time and career options.
+            Select two or three programmes to compare entry requirements, study time and career options.
           </p>
         </Masthead>
       )}
@@ -52,9 +51,7 @@ export function Course({ course: p }: { course: Programme }) {
       </Masthead>
       <section className="wrap pad overview">
         <div>
-          <h2 className="display">
-            What you’ll <span>learn</span>
-          </h2>
+          <h2 className="display">What you’ll learn</h2>
           <p>{p.description}</p>
           {p.careers && (
             <>
@@ -107,9 +104,7 @@ export function Course({ course: p }: { course: Programme }) {
       <section className="bg-mist">
         <div className="wrap pad">
           <div className="section-head">
-            <h2 className="display">
-              More from <span>this school</span>
-            </h2>
+            <h2 className="display">Related programmes</h2>
             <Link to="/programmes/" className="secondary">
               All programmes <Icon name="arrow" />
             </Link>

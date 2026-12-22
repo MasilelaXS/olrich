@@ -84,7 +84,8 @@ test('The selected programme and question survive both draft hand-offs', () => {
     const url = new URL(contactPath(p), 'https://example.org')
     assert.equal(url.searchParams.get('programme'), p.slug)
     assert.equal(url.hash, '#enquire')
-    for (const topic of topics) {
+    for (const { question: topic, label } of topics) {
+      assert.ok(label && topic)
       const mail = new URL(email(p.name, topic))
       assert.equal(mail.protocol, 'mailto:')
       assert.equal(mail.pathname, 'info@olrichacademy.co.za')
@@ -142,7 +143,20 @@ test('Every route renders content, metadata and accessible Lucide icons without 
     } else {
       assert.equal(html.match(/class="mast-photo"/g)?.length, 1, path)
     }
+    if (path === '/programmes/') {
+      assert.equal(html.match(/class="course-link"/g)?.length, programmes.length)
+      assert.equal(html.match(/aria-label="Compare /g)?.length, programmes.length)
+    }
+    if (path === '/contact/') {
+      for (const { label, question } of topics) {
+        assert.ok(html.replaceAll(' selected=""', '').includes('value="' + question + '">' + label + '</option>'))
+      }
+    }
     if (path === '/about/') {
+      for (const i of values.keys()) {
+        assert.ok(html.includes('aria-controls="value-description-' + i + '"'))
+        assert.ok(html.includes('id="value-description-' + i + '"'))
+      }
       const dots = html.match(
         /<div role="group" aria-label="Choose a value on the emblem">(.*?)<\/div>/s,
       )?.[1]

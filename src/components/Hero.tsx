@@ -6,28 +6,13 @@ import { slideDelay } from './useAutoRotation'
 import { useCarouselRotation, stepSlide } from './useCarouselRotation'
 import { Icon } from './Icon'
 
-function Portrait({ overlay = false }: { overlay?: boolean }) {
-  return (
-    <img
-      className={overlay ? 'portrait detail' : 'portrait'}
-      alt={overlay ? '' : 'A smiling learner in a sunlit study area'}
-      draggable={false}
-      width="1254"
-      height="1254"
-      fetchPriority="high"
-      src="/assets/images/learner-1254.webp"
-      srcSet="/assets/images/learner-640.webp 640w, /assets/images/learner-960.webp 960w, /assets/images/learner-1254.webp 1254w"
-      sizes="(max-width: 760px) 100vw, (max-width: 1000px) max(56vw, 502px), 54vw"
-    />
-  )
-}
 const slides = [
   {
     first: 'Your future',
     last: 'starts here',
     description:
-      'Explore occupational qualifications, skills programmes and professional certifications in technology and business.',
-    shortDescription: 'Explore technology and business programmes at Olrich Academy.',
+      'Study technology or business at Olrich Academy. Choose a short skills programme, an occupational qualification or a professional certification.',
+    shortDescription: 'Study technology or business with us in Groblersdal, Limpopo.',
     link: '/programmes/',
     label: 'Explore programmes',
   },
@@ -43,7 +28,8 @@ const slides = [
   {
     first: 'Start your',
     last: 'business',
-    description: 'Learn how to test your business idea, find customers and manage your finances.',
+    description:
+      'Test a business idea, find your first customers and put together a budget for your new venture.',
     shortDescription: 'Test a business idea, find customers and manage your finances.',
     image: 'venture',
     link: schoolPath('business'),
@@ -70,28 +56,22 @@ function HeroSlide({
       inert={!active}
     >
       <div className="visual">
-        <div className="frame">
-          <div className="window">
-            {slide.image ? (
-              <img
-                className="portrait alternative"
-                src={photo(slide.image)}
-                alt=""
-                draggable={false}
-                fetchPriority="low"
-              />
-            ) : (
-              <Portrait />
-            )}
-          </div>
-          {!slide.image && <Portrait overlay />}
-        </div>
+        <img
+          className="portrait"
+          src={photo(slide.image ?? 'learner-1254')}
+          srcSet={
+            slide.image
+              ? undefined
+              : '/assets/images/learner-640.webp 640w, /assets/images/learner-960.webp 960w, /assets/images/learner-1254.webp 1254w'
+          }
+          sizes="(max-width: 760px) 100vw, 52vw"
+          alt={slide.image ? '' : 'A learner in a sunlit study area'}
+          draggable={false}
+          fetchPriority={position === 1 ? 'high' : 'low'}
+        />
       </div>
       <div className="copy">
-        <div className="eyebrow">
-          <Icon name="pin" />
-          Groblersdal, Limpopo
-        </div>
+        <div className="eyebrow">Groblersdal, Limpopo</div>
         <Heading className="hero-title">
           {slide.first}
           <br />
@@ -107,7 +87,7 @@ function HeroSlide({
             <Icon name="arrow" />
           </Link>
           <Link to="/admissions/" className="secondary">
-            How to apply <Icon name="up" />
+            How to apply
           </Link>
         </div>
       </div>
@@ -153,18 +133,6 @@ export function Hero() {
       }}
       onPointerLeave={() => setHovering(false)}
     >
-      {/* The foreground mask belongs to this portrait and shares its precise crop. */}
-      <svg className="sprite" aria-hidden="true">
-        <defs>
-          <clipPath clipPathUnits="objectBoundingBox" id="braids">
-            <path
-              transform="scale(0.00079744816587)"
-              d="M538 247 Q533 223 550 199 Q536 190 541 177 Q546 168 559 163 L555 146 L555 112 L556 99 L568 86 L582 74 L593 69 Q605 45 629 39 Q637 30 658 43 Q664 37 675 42 Q696 31 717 38 L733 48 L749 68 L720 189 L633 300 L527 328 L516 307 L530 271 Z"
-            />
-          </clipPath>
-        </defs>
-      </svg>
-
       <div ref={viewport} className="overflow-hidden">
         <div className="hero-track">
           {slides.map((slide, i) => (

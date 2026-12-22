@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { Hero } from './components/Hero'
 import { QuickSearch, Schools, Highlights } from './components/Study'
-import { Steps, FaqPreview } from './Admissions'
+import { FaqPreview } from './Admissions'
 import { Icon } from './components/Icon'
 
 export function Home() {
@@ -23,23 +23,18 @@ export function Home() {
         />
         <div className="intro-copy">
           <h2 id="intro-title" className="display">
-            Building skills.
-            <br />
-            <span>Creating opportunities.</span>
-            <br />
-            Empowering futures.
+            Learning in Groblersdal
           </h2>
           <p>
-            At Olrich Academy in Groblersdal, you can learn to use a computer, develop software or
-            plan a business. Our training starts with what you already know and helps you apply new
-            skills at work or in your own venture.
+            Our organisation began in 2005 to help more people access technology. We opened
+            Olrich Academy in 2014. Today, you can take your first computer class here or
+            train to manage a cloud network.
           </p>
           <Link className="secondary" to="/about/">
             About Olrich Academy <Icon name="arrow" />
           </Link>
         </div>
       </section>
-      <Steps />
       <div className="bg-mist">
         <FaqPreview />
       </div>

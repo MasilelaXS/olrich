@@ -4,6 +4,7 @@
 @import './index.css' layer(components);
 @import './App.css' layer(components);
 @import './Hero.css' layer(components);
+@import './Programmes.css' layer(components);
 @import './Values.css' layer(components);
 @import './Mobile.css' layer(components);
 @import 'tailwindcss/utilities.css' layer(utilities) source('./');
@@ -11,9 +12,10 @@
 @theme static {
   --color-crimson: #70031c;
   --color-graphite: #646469;
-  --color-mist: #f4f4f5;
-  --font-sans: Montserrat, sans-serif;
-  --font-display: 'Bebas Neue', sans-serif;
+  --color-ink: #252326;
+  --color-mist: #f7f5f1;
+  --font-sans: Lato, Arial, sans-serif;
+  --font-display: Lora, Georgia, serif;
   --breakpoint-*: initial;
   --breakpoint-wide-phone: 611px;
   --breakpoint-tablet: 761px;

@@ -64,9 +64,7 @@ function Comparison({ selected, clear }: { selected: Programme[]; clear: () => v
       </button>
       <dialog ref={ref} aria-labelledby="comparison-heading">
         <div className="row">
-          <h2 className="display" id="comparison-heading">
-            Compare <span>programmes</span>
-          </h2>
+          <h2 className="display" id="comparison-heading">Compare programmes</h2>
           <button
             aria-label="Close comparison"
             className="icon size-[46px] justify-center"
@@ -234,10 +232,10 @@ export function ProgrammeFinder({ school }: { school?: School }) {
         </div>
       </div>
       <div className="filter-summary">
-        <h2 aria-live="polite">
-          {matches.length} programme{matches.length === 1 ? '' : 's'}
-        </h2>
-        <button onClick={() => change(defaults)}>Reset filters</button>
+        <h2 aria-live="polite">{matches.length} programme{matches.length === 1 ? '' : 's'}</h2>
+        {(filters.q || filterCount > 0) && (
+          <button onClick={() => change(defaults)}>Reset filters</button>
+        )}
       </div>
       {matches.length === 0 ? (
         <div className="empty py-6">
@@ -251,7 +249,7 @@ export function ProgrammeFinder({ school }: { school?: School }) {
           </Link>
         </div>
       ) : (
-        <div className="cards">
+        <div className="directory">
           {matches.map((p) => (
             <ProgrammeCard p={p} key={p.slug}>
               <label className="compare-choice font-bold">

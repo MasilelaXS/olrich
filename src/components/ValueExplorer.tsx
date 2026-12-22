@@ -20,20 +20,23 @@ const centres = [
 
 export function ValueExplorer() {
   const [selected, setSelected] = useState(0)
-  const move = (step: number) =>
-    setSelected((current) => (current + step + values.length) % values.length)
+  const [expanded, setExpanded] = useState(false)
+  function choose(index: number) {
+    setExpanded(false)
+    setSelected(index)
+  }
+  const move = (step: number) => choose((selected + step + values.length) % values.length)
   const reader = useRef<HTMLDivElement>(null)
   const { running, paused, reduced, setPaused, setReading } = useAutoRotation(
     reader,
     selected,
     () => move(1),
+    !expanded,
   )
   return (
     <section className="wrap pad culture" aria-labelledby="values">
       <div className="values-heading">
-        <h2 className="display" id="values">
-          Our organisational <span>values</span>
-        </h2>
+        <h2 className="display" id="values">Our organisational values</h2>
         <p>
           Each of the ten dots on our emblem represents a value that guides how we teach and work
           together.
@@ -64,7 +67,7 @@ export function ValueExplorer() {
                   title={name}
                   aria-pressed={i === selected}
                   style={{ left: (x / 668) * 100 + '%', top: (y / 718) * 100 + '%' }}
-                  onClick={() => setSelected(i)}
+                  onClick={() => choose(i)}
                 />
               )
             })}
@@ -78,10 +81,13 @@ export function ValueExplorer() {
             {!reduced && (
               <button
                 className="value-toggle"
-                aria-label={paused ? 'Play values' : 'Pause values'}
-                onClick={() => setPaused(!paused)}
+                aria-label={paused || expanded ? 'Play values' : 'Pause values'}
+                onClick={() => {
+                  setExpanded(false)
+                  setPaused(!paused && !expanded)
+                }}
               >
-                <Icon name={paused ? 'play' : 'pause'} />
+                <Icon name={paused || expanded ? 'play' : 'pause'} />
               </button>
             )}
             <button aria-label="Previous value" onClick={() => move(-1)}>
@@ -95,11 +101,20 @@ export function ValueExplorer() {
             {values.map(({ name, description, commitment }, i) => (
               <article key={name} className="value" data-active={i === selected}>
                 <h3>{name}</h3>
-                <p>{description}</p>
                 <div className="pledge">
                   <strong>Our commitment</strong>
                   <p>{commitment}</p>
                 </div>
+                <button
+                  className="value-more"
+                  aria-expanded={expanded && i === selected}
+                  aria-controls={`value-description-${i}`}
+                  onClick={() => setExpanded(!expanded)}
+                >
+                  {expanded && i === selected ? 'Show less' : 'Read more about ' + name.toLowerCase()}
+                  <Icon name="down" />
+                </button>
+                <p id={`value-description-${i}`} className="value-description">{description}</p>
               </article>
             ))}
           </div>

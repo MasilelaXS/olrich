@@ -21,11 +21,11 @@ The build renders every route from `src/content/site.ts` as HTML before React ad
 ## Frontend
 
 - React Router uses the same routes for static rendering and browser navigation. Links between pages, search and filters update the URL without a document reload. Direct visits and refreshes work on static hosting with directory indexes.
-- Tailwind CSS runs through the Vite plugin. The colour, font and breakpoint tokens live in `src/styles.css`. Existing CSS retains the geometric artwork, portrait mask and tailored responsive details.
-- Lucide React supplies the interface icons through `src/components/Icon.tsx`. The logo, brand frame and artwork remain separate.
+- Tailwind CSS runs through the Vite plugin. The colour, font and breakpoint tokens live in `src/styles.css`. The site uses locally hosted Lora and Lato with the licences in public/assets/fonts. The homepage pairs a portrait and headline on desktop and overlays the headline on mobile.
+- Lucide React supplies the interface icons through `src/components/Icon.tsx`. Keep the supplied brand artwork separate from interface icons.
 - Embla Carousel moves the whole homepage slide on a 9-second timer, swipe, drag or control activation. Swipes and pointer selections restart the timer. Pause keeps the slideshow still until Play. The left and right arrow keys work while a slide control has focus. Motion animates study options and sections entering view. Reduced motion disables rotation and animations.
 - Inner pages share a full-width photographic header. On small screens the bottom bar links to the four main destinations and the menu holds the complete navigation. Programme filters expand on demand.
-- Each of the ten dots in the About page emblem is a button for one value and its commitment. The positions in `src/components/ValueExplorer.tsx` match the supplied 668 × 718 image. Keep the values in their original order.
+- Each of the ten dots in the About page emblem is a button for one value and its commitment. The positions in `src/components/ValueExplorer.tsx` match the supplied 668 × 718 image. Keep the values in their original order. Read more holds rotation while the full description is open.
 
 ## Editing content
 

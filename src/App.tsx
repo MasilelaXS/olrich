@@ -85,10 +85,7 @@ export default function App({ page }: { page: Page }) {
       <main ref={main} id="main" tabIndex={-1}>
         <Content key={page.kind === 'contact' ? location.search : page.path} page={page} />
       </main>
-      <Footer
-        showEnquiry={page.kind !== 'contact'}
-        course={page.kind === 'course' ? page.course : undefined}
-      />
+      <Footer showEnquiry={page.kind !== 'contact' && page.kind !== 'course'} />
       <ScrollRestoration />
     </>
   )

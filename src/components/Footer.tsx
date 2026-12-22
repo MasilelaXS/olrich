@@ -2,10 +2,8 @@ import { Link } from 'react-router'
 import { contact, directions, enquiry } from '../content/contact'
 import { Brand } from './Header'
 import { Icon } from './Icon'
-import { contactPath } from '../content/site'
-import type { Programme } from '../content/programmes'
 
-export function Footer({ showEnquiry, course }: { showEnquiry: boolean; course?: Programme }) {
+export function Footer({ showEnquiry }: { showEnquiry: boolean }) {
   return (
     <>
       {showEnquiry && (
@@ -18,11 +16,10 @@ export function Footer({ showEnquiry, course }: { showEnquiry: boolean; course?:
             <div>
               <h2 id="speak">Speak to admissions</h2>
               <p>
-                Have a question about entry requirements, fees or the next intake? Ask us on
-                WhatsApp or by email.
+                Ask about fees, entry requirements or the next intake by WhatsApp or email.
               </p>
             </div>
-            <Link className="cta" to={course ? contactPath(course) : '/contact/#enquire'}>
+            <Link className="cta" to="/contact/#enquire">
               Start an enquiry <Icon name="arrow" />
             </Link>
           </div>

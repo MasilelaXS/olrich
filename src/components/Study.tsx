@@ -43,11 +43,9 @@ export function Masthead({
 
 export function QuickSearch() {
   return (
-    <section id="programmes" className="finder bg-mist">
+    <section id="programmes" className="finder bg-crimson text-white">
       <Form role="search" action="/programmes/" className="wrap">
-        <h2>
-          Find a <span className="text-crimson">programme</span>
-        </h2>
+        <h2>Find a programme</h2>
         <div className="search-field relative text-graphite">
           <Icon name="search" />
           <input
@@ -78,12 +76,7 @@ export function Schools() {
   return (
     <section className="wrap pad">
       <div className="section-head">
-        <div>
-          <div className="eyebrow mb-3">Study at Olrich</div>
-          <h2 className="display">
-            Our <span>schools</span>
-          </h2>
-        </div>
+        <h2 className="display">Our schools</h2>
         <Link className="secondary" to="/programmes/">
           View all programmes <Icon name="arrow" />
         </Link>
@@ -110,11 +103,17 @@ export function Schools() {
   )
 }
 
+const programmeLabels = {
+  qualifications: 'Occupational qualification',
+  skills: 'Skills programme',
+  certifications: 'Professional certification',
+}
+
 export function ProgrammeCard({ p, children }: { p: Programme; children?: ReactNode }) {
   return (
-    <article className="card flex flex-col bg-white">
-      <Link className="flex-1 wide-phone:flex wide-phone:flex-col" to={pathFor(p)}>
-        <div className="thumb wide-phone:aspect-[1.76] overflow-hidden">
+    <article className="card">
+      <Link className="course-link" to={pathFor(p)}>
+        <div className="thumb overflow-hidden">
           <img
             className="block size-full object-cover object-[50%_35%]"
             loading="lazy"
@@ -122,25 +121,25 @@ export function ProgrammeCard({ p, children }: { p: Programme; children?: ReactN
             alt=""
           />
         </div>
-        <div className="card-body flex flex-1 flex-col items-start text-graphite">
-          <small>{routes[p.type]}</small>
+        <div className="card-body">
+          <small>{programmeLabels[p.type]}</small>
           <h3>{p.name}</h3>
-          {p.type !== 'certifications' && (
-            <div className="meta">
-              <span>
-                <Icon name="cap" />
-                NQF {p.level}
-              </span>
-              <span>
-                <Icon name="time" />
-                Min. {duration(p)}
-              </span>
-            </div>
-          )}
-          <span className="more">
-            View programme <Icon name="arrow" />
-          </span>
         </div>
+        {p.type !== 'certifications' && (
+          <div className="meta">
+            <span>
+              <Icon name="cap" />
+              NQF {p.level}
+            </span>
+            <span>
+              <Icon name="time" />
+              Min. {duration(p)}
+            </span>
+          </div>
+        )}
+        <span className="more">
+          <Icon name="arrow" />
+        </span>
       </Link>
       {children}
     </article>
@@ -172,9 +171,7 @@ export function Highlights() {
   return (
     <section className="bg-mist">
       <div className="wrap pad">
-        <h2 className="display">
-          Explore <span>study options</span>
-        </h2>
+        <h2 className="display">Featured programmes</h2>
         <div className="options">
           {(Object.keys(routes) as Programme['type'][]).map((t) => (
             <button

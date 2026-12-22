@@ -28,10 +28,7 @@ export function FaqPreview() {
   return (
     <section className="wrap pad split faq-preview">
       <div>
-        <div className="eyebrow mb-3">Quick answers</div>
-        <h2 className="display">
-          Frequently asked <span>questions</span>
-        </h2>
+        <h2 className="display">Frequently asked questions</h2>
         <Link to="/faq/" className="secondary">
           View all FAQs <Icon name="arrow" />
         </Link>
@@ -72,8 +69,8 @@ const steps = [
     '/programmes/',
   ],
   [
-    'Check your entry requirements',
-    'Compare your highest qualification and subjects with the entry requirements on the programme page.',
+    'Check the entry requirements',
+    'Open the programme page to check the NQF level and subjects you need.',
     'Understand NQF levels',
     '/faq/#entry',
   ],
@@ -87,10 +84,7 @@ const steps = [
 export function Steps() {
   return (
     <section className="wrap pad">
-      <div className="eyebrow mb-3">Admissions</div>
-      <h2 className="display">
-        How to <span>apply</span>
-      </h2>
+      <h2 className="display">How to apply</h2>
       <ol className="steps grid grid-cols-1 gap-panel desktop:grid-cols-3 list-none p-0 mt-[30px] mx-0 mb-0">
         {steps.map(([heading, text, link, url], i) => (
           <li className="flex flex-col items-start" key={heading}>
@@ -111,8 +105,7 @@ export function Admissions() {
     <>
       <Masthead title="Admissions" image="classroom-1200">
         <p>
-          Tell us what you want to study and what you’ve studied before. We can help you find a
-          starting point.
+          Check which qualifications you need, then ask our team about intake dates, fees and documents.
         </p>
         <div className="actions">
           <Link className="cta" to="/contact/#enquire">
@@ -123,9 +116,7 @@ export function Admissions() {
       <Steps />
       <section className="bg-mist">
         <div className="wrap pad split checklist">
-          <h2 className="display">
-            Before you <span>enquire</span>
-          </h2>
+          <h2 className="display">Before you enquire</h2>
           <div>
             <p>
               Have your highest qualification and subject results handy. You can ask for guidance
@@ -145,8 +136,8 @@ export function Admissions() {
               ))}
             </ul>
             <p>
-              An enquiry starts a conversation. Admissions will explain the steps for submitting
-              your application.
+              Admissions will explain how to submit your application. Sending an enquiry does not
+              reserve a place.
             </p>
           </div>
         </div>
@@ -160,19 +151,17 @@ export function Contact() {
   const [picked, setSlug] = useState<string>()
   const [topic, setQuestion] = useState<string>()
   const question =
-    topic ?? (params.get('topic') === 'prospectus' ? topics[topics.length - 1] : topics[0])
+    topic ?? (params.get('topic') === 'prospectus' ? topics[topics.length - 1] : topics[0]).question
   const course = programmes.find((p) => p.slug === (picked ?? params.get('programme')))
   const slug = course?.slug ?? ''
   return (
     <>
       <Masthead title="Contact" accent="Olrich Academy" image="projects">
-        <p>Ask about a programme, request a prospectus or get help choosing what to study.</p>
+        <p>Request a prospectus, check fees or ask which programmes match your qualifications.</p>
       </Masthead>
       <div className="wrap pad contact-grid">
         <section id="enquire" className="enquiry">
-          <h2 className="display">
-            Start an <span>enquiry</span>
-          </h2>
+          <h2 className="display">Start an enquiry</h2>
           <label>
             Programme
             <select value={slug} onChange={(e) => setSlug(e.target.value)}>
@@ -193,8 +182,8 @@ export function Contact() {
           <label>
             What would you like to ask?
             <select value={question} onChange={(e) => setQuestion(e.target.value)}>
-              {topics.map((q) => (
-                <option key={q}>{q}</option>
+              {topics.map(({ label, question }) => (
+                <option key={label} value={question}>{label}</option>
               ))}
             </select>
           </label>
@@ -218,9 +207,7 @@ export function Contact() {
           </small>
         </section>
         <section id="visit" className="visit-card bg-mist">
-          <h2 className="display">
-            Get in <span>touch</span>
-          </h2>
+          <h2 className="display">Contact details</h2>
           <h3>
             <Icon name="chat" />
             WhatsApp

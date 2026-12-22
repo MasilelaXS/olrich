@@ -24,11 +24,11 @@ export const duration = (p: Programme) =>
     : p.months + (p.months === 1 ? ' month' : ' months')
 export const routeText = {
   qualifications:
-    'Prepare for an occupation with a structured qualification in a technical or management field.',
+    'These qualifications take at least 18 or 24 months, depending on the occupation.',
   skills:
-    'Focus on a practical skill, from working with spreadsheets to writing your first Python programme.',
+    'The minimum study time is one or three months. Options include spreadsheets and Python programming.',
   certifications:
-    'Explore ICDL modules and CompTIA certification pathways for digital literacy and IT careers.',
+    'Choose ICDL for everyday digital skills or CompTIA for technical IT certifications.',
 }
 type Route =
   | { kind: 'home' | 'about' | 'programmes' | 'admissions' | 'contact' | 'faq' | 'missing' }

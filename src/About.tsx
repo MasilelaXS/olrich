@@ -23,29 +23,24 @@ export function About() {
     <>
       <Masthead title="About Olrich Academy" image="classroom-1200">
         <p>
-          We help people gain the digital and practical skills to find work, start a business and
-          contribute to their communities.
+          Olrich Academy offers training in technology and business in Groblersdal, Limpopo.
         </p>
       </Masthead>
       <section className="story" aria-labelledby="history">
         <div className="wrap pad">
-          <h2 id="history" className="display">
-            Our <span>story</span>
-          </h2>
+          <h2 id="history" className="display">Our story</h2>
           <div className="dates">
             <div>
               <h3>2005</h3>
               <p>
-                Our organisation began in response to the digital divide. We wanted to bring
-                technology, knowledge and practical support closer to the people who needed them.
+                Our organisation began by helping people get access to computers and learn how to use them.
               </p>
             </div>
             <div>
               <h3>2014</h3>
               <p>
-                Olrich Academy began when we established our Training Solutions Division. Our work
-                in technology and community development grew to include structured education,
-                accredited training and skills development.
+                We established our Training Solutions Division and launched Olrich Academy to
+                offer formal qualifications and practical training.
               </p>
             </div>
           </div>
@@ -54,30 +49,22 @@ export function About() {
       <section className="principles bg-mist" aria-label="Our approach">
         <div className="wrap pad">
           <div>
-            <h2 className="display">
-              Our <span>vision</span>
-            </h2>
+            <h2 className="display">Our vision</h2>
             <p>
-              We aim to lead in education and training that meets the needs of the job market and
-              measures up to international standards. We want our work to stand out for its quality,
-              innovation, accessibility and contribution to individual and community development.
+              We want people in our community to have access to training that meets international
+              standards and teaches the skills employers need.
             </p>
           </div>
           <div>
-            <h2 className="display">
-              Our <span>mission</span>
-            </h2>
+            <h2 className="display">Our mission</h2>
             <p>{mission}</p>
             <Commitments title="How we put our mission into practice" items={missionGoals} />
           </div>
           <div>
-            <h2 className="display">
-              Our philosophy <span>and creed</span>
-            </h2>
+            <h2 className="display">Our philosophy and creed</h2>
             <p>
-              We build trust through professional conduct, mutual respect and the quality of our
-              service. Learners arrive with different experiences, needs and ambitions. We take
-              these differences into account when we teach and support them.
+              We adapt our teaching to what learners already know and what they want to do next.
+              Our commitments set out what learners and partners can expect from us.
             </p>
             <Commitments title="Our commitments to learners and partners" items={creed} />
           </div>
@@ -85,9 +72,7 @@ export function About() {
       </section>
       <ValueExplorer />
       <section className="wrap pad split recognition" aria-labelledby="recognition">
-        <h2 className="display" id="recognition">
-          Accreditation and <span>Institutional Recognition</span>
-        </h2>
+        <h2 className="display" id="recognition">Accreditation and Institutional Recognition</h2>
         <ul>
           {recognition.map((name) => (
             <li key={name}>{name}</li>
