@@ -2,8 +2,8 @@ import { Link } from 'react-router'
 import { useQuery } from '../useQuery'
 import { useEffect, useRef, useState } from 'react'
 import { contact, enquiry } from '../content/contact'
-import { levels, schools, schoolKeys, routes } from '../content/programmes'
-import { contactPath, schoolPath, type Page } from '../content/site'
+import { levels, programmes, schools, schoolKeys, routes } from '../content/programmes'
+import { contactPath, photo, schoolInfo, schoolPath, type Page } from '../content/site'
 import { Icon } from './Icon'
 
 export function Brand() {
@@ -24,13 +24,17 @@ export function Header({ page }: { page: Page }) {
   const [open, setOpen] = useState(false)
   const [study, setStudy] = useState(false)
   const [hovered, setHovered] = useState(false)
+  const hoverExit = useRef<number | undefined>(undefined)
   useEffect(() => {
     if (!hovered) return
     const dismiss = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setHovered(false)
     }
     window.addEventListener('keydown', dismiss)
-    return () => window.removeEventListener('keydown', dismiss)
+    return () => {
+      window.clearTimeout(hoverExit.current)
+      window.removeEventListener('keydown', dismiss)
+    }
   }, [hovered])
   const toggle = useRef<HTMLButtonElement>(null)
   const dropdown = useRef<HTMLButtonElement>(null)
@@ -130,10 +134,14 @@ export function Header({ page }: { page: Page }) {
             <div
               className="study"
               onPointerEnter={(e) => {
+                window.clearTimeout(hoverExit.current)
                 if (e.pointerType === 'mouse' && window.matchMedia('(min-width: 1001px)').matches)
                   setHovered(true)
               }}
-              onPointerLeave={() => setHovered(false)}
+              onPointerLeave={() => {
+                // Allow diagonal movement from the trigger to either end of the panel.
+                if (hovered) hoverExit.current = window.setTimeout(() => setHovered(false), 180)
+              }}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget)) {
                   setStudy(false)
@@ -156,30 +164,59 @@ export function Header({ page }: { page: Page }) {
               <div id="study-menu" onFocus={() => setStudy(true)} hidden={!study && !hovered}>
                 <div>
                   <strong>By NQF level</strong>
-                  {levels.map((level) => (
-                    <Link key={level} to={'/programmes/?level=' + level}>
-                      <Icon name="cap" />
-                      NQF Level {level}
-                    </Link>
-                  ))}
-                  <Link to="/programmes/">
-                    <Icon name="layers" />
-                    All programmes
+                  <div className="level-grid">
+                    {levels.map((level) => (
+                      <Link
+                        key={level}
+                        to={'/programmes/?level=' + level}
+                        aria-current={
+                          page.kind === 'programmes' && query.get('level') === String(level)
+                            ? 'true'
+                            : undefined
+                        }
+                      >
+                        NQF {level}
+                      </Link>
+                    ))}
+                  </div>
+                  <Link className="all-programmes" to="/programmes/">
+                    All programmes <Icon name="arrow" />
                   </Link>
                 </div>
-                <div>
-                  <strong>By school</strong>
+                <div className="study-schools">
+                  <strong>Our schools</strong>
                   {schoolKeys.map((s) => (
-                    <Link key={s} to={schoolPath(s)}>
-                      <Icon name={s} />
-                      {schools[s]}
+                    <Link
+                      key={s}
+                      to={schoolPath(s)}
+                      aria-current={page.path === schoolPath(s) ? 'page' : undefined}
+                    >
+                      <img
+                        src={photo(schoolInfo[s].image)}
+                        alt=""
+                        width="80"
+                        height="80"
+                        loading="lazy"
+                      />
+                      <span>
+                        {schools[s]}
+                        <small>{programmes.filter((p) => p.school === s).length} programmes</small>
+                      </span>
                     </Link>
                   ))}
                 </div>
                 <div>
                   <strong>Programme type</strong>
                   {Object.entries(routes).map(([type, label]) => (
-                    <Link key={type} to={'/programmes/?type=' + type}>
+                    <Link
+                      key={type}
+                      to={'/programmes/?type=' + type}
+                      aria-current={
+                        page.kind === 'programmes' && query.get('type') === type
+                          ? 'true'
+                          : undefined
+                      }
+                    >
                       <Icon
                         name={
                           type === 'certifications' ? 'award' : type === 'skills' ? 'book' : 'study'
@@ -210,7 +247,7 @@ export function Header({ page }: { page: Page }) {
                 </div>
               </div>
             </div>
-            <div className="mobile-tools">{link('/admissions/', 'Admissions')}</div>
+            {link('/admissions/', 'Admissions')}
             {link('/faq/', 'FAQs')}
             {link('/contact/', 'Contact')}
             <div className="mobile-tools menu-actions">
@@ -230,11 +267,8 @@ export function Header({ page }: { page: Page }) {
             </div>
           </nav>
           <div className="tools">
-            <Link aria-current={page.kind === 'admissions' ? 'page' : undefined} to="/admissions/">
-              How to apply
-            </Link>
-            {action}
             {search}
+            {action}
           </div>
         </div>
       </header>

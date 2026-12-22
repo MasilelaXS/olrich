@@ -340,8 +340,9 @@ html {
 .admissions a:focus-visible {
   outline-color: white;
 }
-nav a[aria-current],
+nav > a[aria-current],
 .study .active {
+  box-shadow: inset 0 -2px var(--color-crimson);
   color: var(--color-crimson);
 }
 .study > button {

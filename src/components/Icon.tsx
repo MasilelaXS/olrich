@@ -1,10 +1,7 @@
 import {
   Clock,
   GraduationCap,
-  Monitor,
-  BriefcaseBusiness,
   Award,
-  Layers,
   House,
   BookMarked,
   ClipboardList,
@@ -31,10 +28,7 @@ import {
 const icons = {
   time: Clock,
   cap: GraduationCap,
-  it: Monitor,
-  business: BriefcaseBusiness,
   award: Award,
-  layers: Layers,
   home: House,
   study: BookMarked,
   admissions: ClipboardList,
