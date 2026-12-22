@@ -51,16 +51,12 @@
   color: white;
 }
 #study-menu .all-programmes {
-  margin-top: 10px;
-  justify-content: space-between;
+  margin-top: 8px;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 8px;
   color: var(--color-crimson);
   font-weight: 700;
-  background: white;
-  border-color: transparent;
-  padding-inline: 0;
-}
-.all-programmes:hover svg {
-  transform: translateX(3px);
 }
 #study-menu .study-schools a {
   padding: 0 10px 0 0;
