@@ -1,143 +1,79 @@
-/* Programme links share one reading order in the directory and featured sections. */
-.course-link {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: start;
-  color: var(--color-graphite);
+.card {
+  border: 1px solid #64646924;
+  border-radius: var(--surface-radius);
+  transition:
+    box-shadow 0.24s,
+    border-color 0.24s;
 }
 .thumb {
-  aspect-ratio: 1.65;
-  grid-column: 1 / -1;
-  border-radius: var(--surface-radius);
+  border-radius: var(--surface-radius) var(--surface-radius) 0 0;
+}
+.compare-choice {
+  border-radius: 0 0 var(--surface-radius) var(--surface-radius);
+}
+.card:is(:hover, :focus-within) {
+  box-shadow: 0 6px 20px #64646914;
+  border-color: #64646944;
+}
+.card-body {
+  padding: clamp(18px, 2vw, 32px);
 }
 .card small {
-  display: block;
-  font-size: 11px;
   letter-spacing: 0.08em;
-  overflow-wrap: anywhere;
-  margin-bottom: 6px;
+  font-size: 11px;
+  margin-bottom: 12px;
 }
 .card h3 {
-  font: 700 clamp(18px, 1.48vw, 26px)/1.35 var(--font-sans);
-  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
   overflow-wrap: anywhere;
-}
-.card .more {
-  color: var(--color-crimson);
-  grid-column: 2;
-  grid-row: 2;
-  align-self: center;
-  height: 30px;
+  font-size: clamp(20px, 1.6vw, 29px);
+  margin-bottom: 18px;
 }
 .meta {
-  color: var(--color-graphite);
+  gap: 16px;
   flex-wrap: wrap;
-  gap: 6px 16px;
+  margin-top: auto;
   font-size: 14px;
-  font-weight: 400;
-  grid-column: 1 / -1;
 }
-.wrap .card .course-link:hover {
+.meta svg {
   color: var(--color-crimson);
-  text-decoration: none;
 }
-.directory .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: clamp(18px, 4vw, 72px);
-  padding-block: 20px;
-  border-top: var(--separator);
-}
-.directory .card:last-child {
-  border-bottom: var(--separator);
-}
-.directory .course-link {
-  grid-template-columns: clamp(100px, 9vw, 155px) minmax(0, 1fr) 16em auto;
-  align-items: center;
-  gap: clamp(16px, 2vw, 36px);
-}
-.directory .thumb {
-  grid-column: 1;
-  aspect-ratio: 1.48;
-}
-.directory .more {
-  grid-area: 1 / 4;
-  align-self: center;
-}
-.directory .meta {
-  grid-column: 3;
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
+.more {
+  margin-top: 28px;
+  width: 100%;
+  justify-content: space-between;
+  color: var(--color-crimson);
+  font-size: 14px;
 }
 .compare-choice {
   font-size: 14px;
+  padding: 12px clamp(18px, 2vw, 32px);
   cursor: pointer;
-  min-height: 44px;
+  border-top: var(--separator);
 }
 .compare-choice:has(:checked) {
-  color: var(--color-crimson);
+  background: var(--color-crimson);
+  color: white;
 }
-.compare-choice:has(:disabled) {
-  color: var(--color-graphite);
+.compare-choice:has(:checked) input {
+  outline-color: white;
+}
+.card:has(:checked) {
+  border-color: var(--color-crimson);
+}
+.card:has(:disabled) label {
   cursor: default;
 }
-@media (max-width: 1000px) {
-  .directory .course-link {
-    grid-template-columns: 98px minmax(0, 1fr) auto;
-    gap: 6px 18px;
-  }
-  .directory .thumb {
-    grid-row: 1 / 3;
-    aspect-ratio: 1;
-  }
-  .directory .meta {
-    grid-column: 2;
-    display: flex;
-  }
-  .directory .more {
-    grid-area: 1 / 3 / 3 / 4;
-  }
+
+.course-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-radius: var(--surface-radius);
 }
-@media (max-width: 610px) {
-  .cards .card,
-  .directory .card {
-    --thumb: clamp(68px, 21vw, 108px);
-    padding-block: 18px;
-    display: block;
-    border-top: var(--separator);
-  }
-  .cards .course-link,
-  .directory .course-link {
-    grid-template-columns: var(--thumb) minmax(0, 1fr);
-    gap: 6px 16px;
-  }
-  .card .thumb {
-    grid-area: 1 / 1 / 3 / 2;
-    aspect-ratio: 0.92;
-    align-self: start;
-  }
-  .card .meta {
-    grid-column: 2;
-    font-size: 12px;
-    gap: 4px 12px;
-  }
-  .card h3 {
-    font-size: 16px;
-  }
-  .card small {
-    font-size: 9px;
-  }
-  .card .more {
-    display: none;
-  }
-  .compare-choice {
-    width: fit-content;
-    margin: 0 0 -12px calc(var(--thumb) + 16px);
-    font-size: 14px;
-  }
-  .cards {
-    gap: 0;
-  }
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }

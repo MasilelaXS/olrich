@@ -1,3 +1,4 @@
+import { policies } from '../content/policies'
 import { Link } from 'react-router'
 import { contact, directions, enquiry } from '../content/contact'
 import { Brand } from './Header'
@@ -50,7 +51,10 @@ export function Footer({ showEnquiry }: { showEnquiry: boolean }) {
           </a>
         </div>
         <div className="baseline w-full mt-4 pt-6 justify-between">
-          © Olrich Academy
+          <span>© Olrich Academy</span>
+          <div className="policy-links">
+            {policies.map(({ path, title }) => <Link key={path} to={path}>{title}</Link>)}
+          </div>
           <a className="back" href="#top">
             Back to top <Icon name="top" />
           </a>

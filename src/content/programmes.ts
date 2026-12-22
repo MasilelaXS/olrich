@@ -251,3 +251,16 @@ export function findProgrammes(query: string, school: string) {
     return words.every((word) => content.includes(word))
   })
 }
+
+export function availableLevels(school: string, type: string) {
+  return [
+    ...new Set(
+      programmes.flatMap((p) =>
+        p.type === 'certifications' || (school && p.school !== school) || (type && p.type !== type)
+          ? []
+          : [p.level],
+      ),
+    ),
+  ].sort((a, b) => a - b)
+}
+export const levels = availableLevels('', '')

@@ -1,3 +1,4 @@
+import { PolicyPage } from './PolicyPage'
 import { contact } from './content/contact'
 import { useLayoutEffect, useRef } from 'react'
 import { usePageMotion } from './components/usePageMotion'
@@ -29,6 +30,8 @@ function Content({ page }: { page: Page }) {
       return <Contact />
     case 'faq':
       return <Faq />
+    case 'policy':
+      return <PolicyPage policy={page.policy} />
     case 'missing':
       return (
         <Masthead title="Page not found">

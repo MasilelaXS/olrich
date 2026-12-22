@@ -1,4 +1,10 @@
 import {
+  Clock,
+  GraduationCap,
+  Monitor,
+  BriefcaseBusiness,
+  Award,
+  Layers,
   House,
   BookMarked,
   ClipboardList,
@@ -23,6 +29,12 @@ import {
 } from 'lucide-react'
 
 const icons = {
+  time: Clock,
+  cap: GraduationCap,
+  it: Monitor,
+  business: BriefcaseBusiness,
+  award: Award,
+  layers: Layers,
   home: House,
   study: BookMarked,
   admissions: ClipboardList,
@@ -48,5 +60,13 @@ const icons = {
 
 export function Icon({ name }: { name: keyof typeof icons }) {
   const Glyph = icons[name]
-  return <Glyph data-icon={name} aria-hidden="true" size="1.28em" strokeWidth={1.8} className="shrink-0" />
+  return (
+    <Glyph
+      data-icon={name}
+      aria-hidden="true"
+      size="1.28em"
+      strokeWidth={1.8}
+      className="shrink-0"
+    />
+  )
 }

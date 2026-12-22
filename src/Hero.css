@@ -520,8 +520,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  details[open] > :not(summary),
-  #study-menu:not([hidden]) {
+  details[open] > :not(summary) {
     animation: enter 0.18s ease-out;
   }
   @keyframes enter {

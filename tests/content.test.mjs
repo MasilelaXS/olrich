@@ -63,7 +63,7 @@ const pageFor = (path) => matchRoutes(siteRoutes, path || '/').at(-1).route.elem
 
 test('Every published route resolves directly and has a distinct path and title', async () => {
   const { access } = await import('node:fs/promises')
-  assert.equal(new Set(pages.map((p) => p.path)).size, 22)
+  assert.equal(new Set(pages.map((p) => p.path)).size, 26)
   assert.equal(new Set(pages.map((p) => p.title)).size, pages.length)
   for (const page of pages) {
     assert.equal(pageFor(page.path).path, page.path)
@@ -124,6 +124,10 @@ test('Every route renders content, metadata and accessible Lucide icons without 
       /<svg[^>]+aria-hidden="true"[^>]+class="lucide|<svg[^>]+class="lucide[^>]+aria-hidden="true"/,
     )
     assert.doesNotMatch(html, /class="particle-field"/, path)
+    for (const url of ['/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/accessibility/']) {
+      assert.ok(html.includes(`href="${url}"`), path)
+    }
+    for (const level of [2,3,4,5]) assert.ok(html.includes(`href="/programmes/?level=${level}"`))
     if (path === '/') {
       const hero = html.match(/<section[^>]*aria-roledescription="carousel".*?<\/section>/s)?.[0]
       assert.ok(hero)

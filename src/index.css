@@ -212,7 +212,7 @@ h1:after,
 }
 @media (max-width: 760px) {
   :root {
-    --nav-height: 66px;
+    --nav-height: 72px;
   }
   .brand {
     width: 162px;

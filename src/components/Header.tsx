@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { useQuery } from '../useQuery'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { contact, enquiry } from '../content/contact'
-import { schools, schoolKeys, routes } from '../content/programmes'
+import { levels, schools, schoolKeys, routes } from '../content/programmes'
 import { contactPath, schoolPath, type Page } from '../content/site'
 import { Icon } from './Icon'
 
@@ -23,10 +23,20 @@ export function Header({ page }: { page: Page }) {
   const [query] = useQuery()
   const [open, setOpen] = useState(false)
   const [study, setStudy] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  useEffect(() => {
+    if (!hovered) return
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setHovered(false)
+    }
+    window.addEventListener('keydown', dismiss)
+    return () => window.removeEventListener('keydown', dismiss)
+  }, [hovered])
   const toggle = useRef<HTMLButtonElement>(null)
   const dropdown = useRef<HTMLButtonElement>(null)
   const close = () => {
     setStudy(false)
+    setHovered(false)
     setOpen(false)
   }
   const link = (url: string, label: string) => (
@@ -79,7 +89,8 @@ export function Header({ page }: { page: Page }) {
         className="sticky top-0 z-4 bg-white"
         onKeyDown={(e) => {
           if (e.key !== 'Escape') return
-          if (study) {
+          if (study || hovered) {
+            setHovered(false)
             setStudy(false)
             dropdown.current?.focus()
           } else if (open) {
@@ -118,42 +129,88 @@ export function Header({ page }: { page: Page }) {
             {link('/about/', 'About us')}
             <div
               className="study"
+              onPointerEnter={(e) => {
+                if (e.pointerType === 'mouse' && window.matchMedia('(min-width: 1001px)').matches)
+                  setHovered(true)
+              }}
+              onPointerLeave={() => setHovered(false)}
               onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget)) setStudy(false)
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setStudy(false)
+                  setHovered(false)
+                }
               }}
             >
               <button
-                aria-expanded={study}
+                aria-expanded={study || hovered}
                 ref={dropdown}
                 aria-controls="study-menu"
-                onClick={() => setStudy(!study)}
+                onClick={() => {
+                  setHovered(false)
+                  setStudy(!study)
+                }}
                 className={['school', 'course', 'programmes'].includes(page.kind) ? 'active' : ''}
               >
                 Study with us <Icon name="down" />
               </button>
-              <div id="study-menu" hidden={!study}>
+              <div id="study-menu" onFocus={() => setStudy(true)} hidden={!study && !hovered}>
                 <div>
-                  <strong>Our schools</strong>
+                  <strong>By NQF level</strong>
+                  {levels.map((level) => (
+                    <Link key={level} to={'/programmes/?level=' + level}>
+                      <Icon name="cap" />
+                      NQF Level {level}
+                    </Link>
+                  ))}
+                  <Link to="/programmes/">
+                    <Icon name="layers" />
+                    All programmes
+                  </Link>
+                </div>
+                <div>
+                  <strong>By school</strong>
                   {schoolKeys.map((s) => (
-                    <Link to={schoolPath(s)} key={s}>
+                    <Link key={s} to={schoolPath(s)}>
+                      <Icon name={s} />
                       {schools[s]}
                     </Link>
                   ))}
                 </div>
                 <div>
-                  <strong>Study options</strong>
+                  <strong>Programme type</strong>
                   {Object.entries(routes).map(([type, label]) => (
                     <Link key={type} to={'/programmes/?type=' + type}>
+                      <Icon
+                        name={
+                          type === 'certifications' ? 'award' : type === 'skills' ? 'book' : 'study'
+                        }
+                      />
                       {label}
                     </Link>
                   ))}
                 </div>
-                <Link to="/programmes/">
-                  Explore all programmes <Icon name="arrow" />
-                </Link>
+                <div>
+                  <strong>Admissions</strong>
+                  <Link to="/admissions/">
+                    <Icon name="admissions" />
+                    How to apply
+                  </Link>
+                  <Link to="/faq/#entry">
+                    <Icon name="cap" />
+                    Entry requirements
+                  </Link>
+                  <Link to="/contact/?topic=prospectus#enquire">
+                    <Icon name="book" />
+                    Request prospectus
+                  </Link>
+                  <Link to="/contact/?topic=guidance#enquire">
+                    <Icon name="chat" />
+                    Help choosing a programme
+                  </Link>
+                </div>
               </div>
             </div>
-            {link('/admissions/', 'Admissions')}
+            <div className="mobile-tools">{link('/admissions/', 'Admissions')}</div>
             {link('/faq/', 'FAQs')}
             {link('/contact/', 'Contact')}
             <div className="mobile-tools menu-actions">
@@ -173,8 +230,11 @@ export function Header({ page }: { page: Page }) {
             </div>
           </nav>
           <div className="tools">
-            {search}
+            <Link aria-current={page.kind === 'admissions' ? 'page' : undefined} to="/admissions/">
+              How to apply
+            </Link>
             {action}
+            {search}
           </div>
         </div>
       </header>

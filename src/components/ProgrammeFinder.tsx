@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import { useQuery } from '../useQuery'
 import { useRef, useState } from 'react'
 import {
+  availableLevels,
+  levels,
   programmes,
   schools,
   schoolKeys,
@@ -14,18 +16,6 @@ import { duration, pathFor } from '../content/site'
 import { ProgrammeCard } from './Study'
 import { Icon } from './Icon'
 
-function availableLevels(school: string, type: string) {
-  return [
-    ...new Set(
-      programmes.flatMap((p) =>
-        p.type === 'certifications' || (school && p.school !== school) || (type && p.type !== type)
-          ? []
-          : [p.level],
-      ),
-    ),
-  ].sort()
-}
-const levels = availableLevels('', '')
 const defaults = { q: '', school: '', type: '', level: '' }
 function readFilters(params: URLSearchParams) {
   const valid = (key: string, options: string[]) => {
@@ -64,7 +54,9 @@ function Comparison({ selected, clear }: { selected: Programme[]; clear: () => v
       </button>
       <dialog ref={ref} aria-labelledby="comparison-heading">
         <div className="row">
-          <h2 className="display" id="comparison-heading">Compare programmes</h2>
+          <h2 className="display" id="comparison-heading">
+            Compare programmes
+          </h2>
           <button
             aria-label="Close comparison"
             className="icon size-[46px] justify-center"
@@ -232,7 +224,9 @@ export function ProgrammeFinder({ school }: { school?: School }) {
         </div>
       </div>
       <div className="filter-summary">
-        <h2 aria-live="polite">{matches.length} programme{matches.length === 1 ? '' : 's'}</h2>
+        <h2 aria-live="polite">
+          {matches.length} programme{matches.length === 1 ? '' : 's'}
+        </h2>
         {(filters.q || filterCount > 0) && (
           <button onClick={() => change(defaults)}>Reset filters</button>
         )}
@@ -249,7 +243,7 @@ export function ProgrammeFinder({ school }: { school?: School }) {
           </Link>
         </div>
       ) : (
-        <div className="directory">
+        <div className="cards directory">
           {matches.map((p) => (
             <ProgrammeCard p={p} key={p.slug}>
               <label className="compare-choice font-bold">

@@ -113,9 +113,9 @@ export function ProgrammeCard({
   showType?: boolean
 }) {
   return (
-    <article className="card">
+    <article className="card flex flex-col bg-white">
       <Link className="course-link" to={pathFor(p)}>
-        <div className="thumb overflow-hidden">
+        <div className="thumb aspect-[1.76] overflow-hidden">
           <img
             className="block size-full object-cover object-[50%_35%]"
             loading="lazy"
@@ -123,19 +123,25 @@ export function ProgrammeCard({
             alt=""
           />
         </div>
-        <div className="card-body">
+        <div className="card-body flex flex-1 flex-col items-start text-graphite">
           {showType && <small>{programmeLabels[p.type]}</small>}
           <h3>{p.name}</h3>
+          {p.type !== 'certifications' && (
+            <div className="meta">
+              <span>
+                <Icon name="cap" />
+                NQF {p.level}
+              </span>
+              <span>
+                <Icon name="time" />
+                Min. {duration(p)}
+              </span>
+            </div>
+          )}
+          <span className="more">
+            View programme <Icon name="arrow" />
+          </span>
         </div>
-        {p.type !== 'certifications' && (
-          <div className="meta">
-            <span>NQF {p.level}</span>
-            <span>Min. {duration(p)}</span>
-          </div>
-        )}
-        <span className="more">
-          <Icon name="arrow" />
-        </span>
       </Link>
       {children}
     </article>

@@ -1,3 +1,4 @@
+import { policies, type Policy } from './policies'
 import { programmes, schools, schoolKeys, type School, type Programme } from './programmes'
 
 export const schoolInfo = {
@@ -23,6 +24,7 @@ export const duration = (p: Programme) =>
     ? 'Ask admissions'
     : p.months + (p.months === 1 ? ' month' : ' months')
 type Route =
+  | { kind: 'policy'; policy: Policy }
   | { kind: 'home' | 'about' | 'programmes' | 'admissions' | 'contact' | 'faq' | 'missing' }
   | { kind: 'school'; school: School }
   | { kind: 'course'; course: Programme }
@@ -70,6 +72,9 @@ export const pages: Page[] = [
     description:
       'Answers to common questions about programme types, study duration, entry requirements, fees and admissions.',
   },
+  ...policies.map(policy => ({
+    kind: 'policy' as const, policy, path: policy.path, title: policy.title, description: policy.description,
+  })),
   ...schoolKeys.map((s) => ({
     kind: 'school' as const,
     school: s,

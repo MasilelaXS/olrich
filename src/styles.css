@@ -7,6 +7,7 @@
 @import './Programmes.css' layer(components);
 @import './Values.css' layer(components);
 @import './Mobile.css' layer(components);
+@import './Navigation.css' layer(components);
 @import 'tailwindcss/utilities.css' layer(utilities) source('./');
 
 @theme static {
