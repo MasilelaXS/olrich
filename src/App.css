@@ -55,10 +55,6 @@ nav svg {
   line-height: 1.78;
   text-wrap: pretty;
 }
-.wrap a:hover:not(.cta, .secondary) {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 :where(section[id], input[type='search']) {
   scroll-margin-top: 24px;
 }
@@ -83,7 +79,6 @@ nav svg {
 .filter-summary button {
   min-height: 44px;
   color: var(--color-crimson);
-  text-decoration: underline;
 }
 summary {
   list-style: none;
@@ -335,9 +330,7 @@ html {
 .eyebrow,
 .more,
 .meta,
-.meta span,
 .visit-card h3,
-.checklist li,
 .comparison,
 .baseline,
 .compare-choice,
@@ -367,7 +360,8 @@ nav > a[aria-current],
   width: min(740px, 96vw);
   background: white;
   border-top: 3px solid var(--color-crimson);
-  box-shadow: 0 18px 32px #0002;
+  border-inline: var(--separator);
+  border-bottom: var(--separator);
 }
 #study-menu:not([hidden]) {
   display: grid;
@@ -406,6 +400,7 @@ nav > a[aria-current],
 }
 footer {
   padding-bottom: 28px;
+  border-top: var(--separator);
 }
 footer div svg {
   vertical-align: middle;
@@ -519,7 +514,7 @@ h3 {
 }
 .school:hover img,
 .card a:hover img {
-  transform: scale(1.045);
+  transform: scale(1.02);
 }
 .options {
   display: flex;
@@ -561,19 +556,18 @@ h3 {
 .faq-group + .faq-group {
   margin-top: var(--space);
 }
-.checklist ul {
-  list-style: none;
-  padding: 0;
-  margin: 24px 0;
+.enquiry-topics p {
+  margin-top: 16px;
+  max-width: 36ch;
 }
-.checklist li {
-  padding: 12px 0;
+.enquiry-topics .secondary {
+  width: 100%;
+  padding-block: 16px;
   border-top: var(--separator);
-  font-weight: bold;
-  gap: 16px;
+  justify-content: space-between;
 }
-.checklist li svg {
-  color: var(--color-crimson);
+.enquiry-topics .secondary:last-child {
+  border-bottom: var(--separator);
 }
 /* Inner pages */
 .catalogue {
@@ -616,14 +610,13 @@ h3 {
   padding: 12px 24px;
   gap: 24px;
   font-size: 14px;
-  box-shadow: 0 4px 22px #0002;
+  border: 1px solid white;
 }
 .comparison button:focus-visible {
   outline-color: white;
 }
 .comparison button:not(.cta):hover {
   color: inherit;
-  text-decoration: underline;
 }
 .comparison button:disabled {
   opacity: 0.7;
@@ -684,7 +677,6 @@ thead th {
 }
 thead a:hover {
   color: white;
-  text-decoration: underline;
 }
 thead a:focus-visible {
   outline-color: white;

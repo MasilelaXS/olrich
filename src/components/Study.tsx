@@ -2,7 +2,7 @@ import { Reveal } from './Reveal'
 import { Link, Form } from 'react-router'
 import { useState, type ReactNode } from 'react'
 import { programmes, routes, schools, schoolKeys, type Programme } from '../content/programmes'
-import { duration, pathFor, photo, schoolPath, schoolInfo, routeText } from '../content/site'
+import { programmeLabels, duration, pathFor, photo, schoolPath, schoolInfo } from '../content/site'
 import { Icon } from './Icon'
 
 export function Masthead({
@@ -103,13 +103,15 @@ export function Schools() {
   )
 }
 
-const programmeLabels = {
-  qualifications: 'Occupational qualification',
-  skills: 'Skills programme',
-  certifications: 'Professional certification',
-}
-
-export function ProgrammeCard({ p, children }: { p: Programme; children?: ReactNode }) {
+export function ProgrammeCard({
+  p,
+  children,
+  showType = true,
+}: {
+  p: Programme
+  children?: ReactNode
+  showType?: boolean
+}) {
   return (
     <article className="card">
       <Link className="course-link" to={pathFor(p)}>
@@ -122,19 +124,13 @@ export function ProgrammeCard({ p, children }: { p: Programme; children?: ReactN
           />
         </div>
         <div className="card-body">
-          <small>{programmeLabels[p.type]}</small>
+          {showType && <small>{programmeLabels[p.type]}</small>}
           <h3>{p.name}</h3>
         </div>
         {p.type !== 'certifications' && (
           <div className="meta">
-            <span>
-              <Icon name="cap" />
-              NQF {p.level}
-            </span>
-            <span>
-              <Icon name="time" />
-              Min. {duration(p)}
-            </span>
+            <span>NQF {p.level}</span>
+            <span>Min. {duration(p)}</span>
           </div>
         )}
         <span className="more">
@@ -186,16 +182,17 @@ export function Highlights() {
           ))}
         </div>
         <Reveal value={type}>
-          <p>{routeText[type]}</p>
           <div className="cards">
             {selection.map((p) => (
-              <ProgrammeCard key={p.slug} p={p} />
+              <ProgrammeCard key={p.slug} p={p} showType={false} />
             ))}
           </div>
         </Reveal>
-        <Link className="secondary" to={'/programmes/?type=' + type}>
-          View all {routes[type].toLowerCase()} <Icon name="arrow" />
-        </Link>
+        {selection.length < programmes.filter((p) => p.type === type).length && (
+          <Link className="secondary" to={'/programmes/?type=' + type}>
+            View all {routes[type].toLowerCase()} <Icon name="arrow" />
+          </Link>
+        )}
       </div>
     </section>
   )

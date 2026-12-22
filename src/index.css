@@ -141,8 +141,8 @@ nav a {
 .school span svg {
   transition: transform 0.2s ease-out;
 }
-.cta:not(:disabled):hover svg:last-child,
-.secondary:hover svg:last-child,
+.cta:not(:disabled):hover :is([data-icon='arrow'], [data-icon='up']),
+.secondary:hover :is([data-icon='arrow'], [data-icon='up']),
 .card a:hover .more svg,
 .school:hover span svg {
   transform: translateX(3px);

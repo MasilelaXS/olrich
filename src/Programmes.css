@@ -27,22 +27,16 @@
   color: var(--color-crimson);
   grid-column: 2;
   grid-row: 2;
-  align-self: end;
+  align-self: center;
   height: 30px;
 }
 .meta {
   color: var(--color-graphite);
   flex-wrap: wrap;
-  gap: 6px 20px;
+  gap: 6px 16px;
   font-size: 14px;
   font-weight: 400;
   grid-column: 1 / -1;
-}
-.meta span {
-  gap: 6px;
-}
-.meta svg {
-  width: 17px;
 }
 .wrap .card .course-link:hover {
   color: var(--color-crimson);

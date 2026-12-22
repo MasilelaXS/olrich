@@ -23,14 +23,10 @@ export function usePageMotion(root: RefObject<HTMLElement | null>, path: string)
           const item = animate(
             target,
             {
-              opacity: [0.22, 1],
-              transform: ['translateY(20px)', 'translateY(0)'],
+              opacity: [0.8, 1],
             },
             {
-              duration: 0.52,
-              delay: target.matches('.card, .school, .steps li')
-                ? Math.min(2, Array.from(target.parentElement.children).indexOf(target)) * 0.06
-                : 0,
+              duration: 0.3,
               ease: [0.16, 1, 0.3, 1],
             },
           )
@@ -41,9 +37,7 @@ export function usePageMotion(root: RefObject<HTMLElement | null>, path: string)
       { rootMargin: '0px 0px -4% 0px' },
     )
     root.current
-      .querySelectorAll(
-        '.section-head, .school, .card, .intro img, .intro-copy, .steps li, .split > *, .principles .wrap > div, .dates > div, .overview > *, .contact-grid > *, .value-explorer, .pad > .display',
-      )
+      .querySelectorAll('.school img, .intro img')
       .forEach((node) => observer.observe(node))
     const finish = () => {
       for (const animation of pending) animation.complete()

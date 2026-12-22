@@ -5,13 +5,13 @@ export const schoolInfo = {
     slug: 'information-technology-and-data-science',
     image: 'software',
     intro:
-      'Start with everyday computer skills or specialise in programming, cloud infrastructure, hardware and data analysis.',
+      'Study computer basics, programming, hardware, cloud administration or data science.',
   },
   business: {
     slug: 'economics-and-management-science',
     image: 'venture',
     intro:
-      'Learn to turn a business idea into a plan, or develop the skills to lead a project from its first budget to delivery.',
+      'Compare New Venture Creation and Project Manager by entry level, duration and career options.',
   },
 }
 export const pathFor = (p: Programme) => '/programmes/' + p.slug + '/'
@@ -22,14 +22,6 @@ export const duration = (p: Programme) =>
   p.type === 'certifications'
     ? 'Ask admissions'
     : p.months + (p.months === 1 ? ' month' : ' months')
-export const routeText = {
-  qualifications:
-    'These qualifications take at least 18 or 24 months, depending on the occupation.',
-  skills:
-    'The minimum study time is one or three months. Options include spreadsheets and Python programming.',
-  certifications:
-    'Choose ICDL for everyday digital skills or CompTIA for technical IT certifications.',
-}
 type Route =
   | { kind: 'home' | 'about' | 'programmes' | 'admissions' | 'contact' | 'faq' | 'missing' }
   | { kind: 'school'; school: School }
@@ -100,4 +92,9 @@ export const missing: Page = {
   path: '/404.html',
   title: 'Page not found',
   description: 'Find programmes or return to the Olrich Academy homepage.',
+}
+export const programmeLabels = {
+  qualifications: 'Occupational qualification',
+  skills: 'Skills programme',
+  certifications: 'Professional certification',
 }

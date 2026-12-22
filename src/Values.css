@@ -40,7 +40,7 @@
   scale: 1;
 }
 .value-emblem button[aria-pressed='true']::before {
-  box-shadow: 0 0 0 5px #70031c14;
+  border-width: 3px;
 }
 .value-controls {
   display: flex;

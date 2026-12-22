@@ -25,7 +25,6 @@
     background: white;
     border-top: var(--separator);
     gap: 0;
-    box-shadow: 0 -6px 24px #6464690b;
   }
   .tab-bar a {
     justify-content: center;

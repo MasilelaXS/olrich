@@ -40,11 +40,7 @@ export function FaqPreview() {
 export function Faq() {
   return (
     <>
-      <Masthead title="Frequently asked" accent="questions" image="basic">
-        <p>
-          Find help choosing a programme, understanding NQF levels and planning your application.
-        </p>
-      </Masthead>
+      <Masthead title="Frequently asked" accent="questions" image="basic" />
       <div className="wrap pad">
         {faq.map((group) => (
           <section
@@ -76,8 +72,8 @@ const steps = [
   ],
   [
     'Contact admissions',
-    'Select a programme and ask about fees, intake dates, supporting documents and how to apply.',
-    'Start an enquiry',
+    'Ask for the next intake date, the documents you need and how to submit your application.',
+    'Enquire about applying',
     '/contact/#enquire',
   ],
 ]
@@ -104,41 +100,21 @@ export function Admissions() {
   return (
     <>
       <Masthead title="Admissions" image="classroom-1200">
-        <p>
-          Check which qualifications you need, then ask our team about intake dates, fees and documents.
-        </p>
-        <div className="actions">
-          <Link className="cta" to="/contact/#enquire">
-            Ask admissions <Icon name="arrow" />
-          </Link>
-        </div>
+        <p>Have your latest results handy so you can check which programmes you qualify for.</p>
       </Masthead>
       <Steps />
       <section className="bg-mist">
-        <div className="wrap pad split checklist">
-          <h2 className="display">Before you enquire</h2>
+        <div className="wrap pad split enquiry-topics">
           <div>
-            <p>
-              Have your highest qualification and subject results handy. You can ask for guidance
-              even if you haven’t decided on a programme.
-            </p>
-            <ul>
-              {[
-                'What documents do I need to apply?',
-                'When does the next intake start?',
-                'Where are classes held and what is the timetable?',
-                'Do the fees include learning materials and exams?',
-              ].map((q) => (
-                <li key={q}>
-                  <Icon name="check" />
-                  {q}
-                </li>
-              ))}
-            </ul>
-            <p>
-              Admissions will explain how to submit your application. Sending an enquiry does not
-              reserve a place.
-            </p>
+            <h2 className="display">Ask admissions</h2>
+            <p>Choose a topic to prepare a WhatsApp message or email.</p>
+          </div>
+          <div>
+            {topics.map(({ id, label }) => (
+              <Link key={id} className="secondary" to={`/contact/?topic=${id}#enquire`}>
+                {label} <Icon name="arrow" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -151,14 +127,12 @@ export function Contact() {
   const [picked, setSlug] = useState<string>()
   const [topic, setQuestion] = useState<string>()
   const question =
-    topic ?? (params.get('topic') === 'prospectus' ? topics[topics.length - 1] : topics[0]).question
+    topic ?? topics.find(({ id }) => id === params.get('topic'))?.question ?? topics[0].question
   const course = programmes.find((p) => p.slug === (picked ?? params.get('programme')))
   const slug = course?.slug ?? ''
   return (
     <>
-      <Masthead title="Contact" accent="Olrich Academy" image="projects">
-        <p>Request a prospectus, check fees or ask which programmes match your qualifications.</p>
-      </Masthead>
+      <Masthead title="Contact" accent="Olrich Academy" image="projects" />
       <div className="wrap pad contact-grid">
         <section id="enquire" className="enquiry">
           <h2 className="display">Start an enquiry</h2>
@@ -194,16 +168,15 @@ export function Contact() {
           <div className="actions">
             <a className="cta" href={enquiry(course?.name, question)}>
               <Icon name="chat" />
-              WhatsApp <Icon name="up" />
+              WhatsApp
             </a>
             <a className="secondary" href={email(course?.name, question)}>
               <Icon name="mail" />
-              Email admissions <Icon name="up" />
+              Email admissions
             </a>
           </div>
           <small>
-            Review and send the draft in your chosen app. This enquiry won’t register you for a
-            programme.
+            You can edit your message before sending it. An enquiry does not register you for a programme.
           </small>
         </section>
         <section id="visit" className="visit-card bg-mist">

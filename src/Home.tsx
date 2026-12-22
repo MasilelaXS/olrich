@@ -23,12 +23,12 @@ export function Home() {
         />
         <div className="intro-copy">
           <h2 id="intro-title" className="display">
-            Learning in Groblersdal
+            Olrich Academy, Groblersdal
           </h2>
           <p>
-            Our organisation began in 2005 to help more people access technology. We opened
-            Olrich Academy in 2014. Today, you can take your first computer class here or
-            train to manage a cloud network.
+            In 2005, we began helping people in our community get access to computers.
+            We opened Olrich Academy in 2014. Our two schools now offer training in
+            computing, data science and business.
           </p>
           <Link className="secondary" to="/about/">
             About Olrich Academy <Icon name="arrow" />

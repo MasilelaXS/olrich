@@ -56,10 +56,10 @@ export const faq = [
   },
 ]
 export const topics = [
-  { label: 'Intake dates and applications', question: 'What are the next intake dates and how do I apply?' },
-  { label: 'Entry requirements', question: 'Could you confirm the entry requirements and documents I need?' },
-  { label: 'Fees and costs', question: 'Could you send me the current fees and tell me what is included?' },
-  { label: 'Class times and locations', question: 'Where and when are classes held?' },
-  { label: 'Help choosing a programme', question: 'Could you help me choose a suitable programme?' },
-  { label: 'Request a prospectus', question: 'Could you send me the current prospectus?' },
+  { id: 'intake', label: 'Intake dates and applications', question: 'What are the next intake dates and how do I apply?' },
+  { id: 'entry', label: 'Entry requirements', question: 'Could you confirm the entry requirements and documents I need?' },
+  { id: 'fees', label: 'Programme fees', question: 'Could you send me the current fees and tell me what is included?' },
+  { id: 'classes', label: 'Class times and locations', question: 'Where and when are classes held?' },
+  { id: 'guidance', label: 'Help choosing a programme', question: 'Could you help me choose a suitable programme?' },
+  { id: 'prospectus', label: 'Request a prospectus', question: 'Could you send me the current prospectus?' },
 ]

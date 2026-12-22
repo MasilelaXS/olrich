@@ -9,13 +9,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Check,
+  ArrowUp,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Columns2,
-  GraduationCap,
   Mail,
   MapPin,
   Menu,
@@ -43,14 +41,12 @@ const icons = {
   pin: MapPin,
   mail: Mail,
   chat: MessageCircle,
-  cap: GraduationCap,
-  time: Clock,
   compare: Columns2,
-  check: Check,
+  top: ArrowUp,
   book: BookOpen,
 }
 
 export function Icon({ name }: { name: keyof typeof icons }) {
   const Glyph = icons[name]
-  return <Glyph aria-hidden="true" size="1.28em" strokeWidth={1.8} className="shrink-0" />
+  return <Glyph data-icon={name} aria-hidden="true" size="1.28em" strokeWidth={1.8} className="shrink-0" />
 }

@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
-import { programmes, schools, routes, type Programme, type School } from './content/programmes'
-import { duration, schoolInfo, schoolPath, contactPath } from './content/site'
+import { programmes, schools, type Programme, type School } from './content/programmes'
+import { programmeLabels, duration, schoolInfo, schoolPath, contactPath } from './content/site'
 import { enquiry, email } from './content/contact'
 import { Masthead, ProgrammeCard } from './components/Study'
 import { ProgrammeFinder } from './components/ProgrammeFinder'
@@ -39,7 +39,7 @@ export function Course({ course: p }: { course: Programme }) {
   return (
     <>
       <Masthead title={p.name} image={p.image} back="/programmes/">
-        <div className="eyebrow mb-3">{routes[p.type]}</div>
+        <div className="eyebrow">{programmeLabels[p.type]}</div>
         <Link to={schoolPath(p.school)} className="secondary">
           School of {schools[p.school]} <Icon name="arrow" />
         </Link>
@@ -55,7 +55,7 @@ export function Course({ course: p }: { course: Programme }) {
           <p>{p.description}</p>
           {p.careers && (
             <>
-              <h3>Possible career paths</h3>
+              <h3>Career options</h3>
               <p>{p.careers}</p>
             </>
           )}
@@ -73,8 +73,7 @@ export function Course({ course: p }: { course: Programme }) {
           <h2>{p.type === 'certifications' ? 'Certification enquiries' : 'Programme details'}</h2>
           {p.type === 'certifications' ? (
             <p>
-              Contact admissions to discuss your goals, available options, costs and exam
-              arrangements.
+              Ask which modules or exams are available, when you can start and what the fees cover.
             </p>
           ) : (
             <dl>
@@ -93,7 +92,7 @@ export function Course({ course: p }: { course: Programme }) {
           )}
           <a className="secondary" href={enquiry(p.name)}>
             <Icon name="chat" />
-            Enquire via WhatsApp
+            WhatsApp admissions
           </a>
           <a className="secondary" href={email(p.name)}>
             <Icon name="mail" />

@@ -147,6 +147,10 @@ test('Every route renders content, metadata and accessible Lucide icons without 
       assert.equal(html.match(/class="course-link"/g)?.length, programmes.length)
       assert.equal(html.match(/aria-label="Compare /g)?.length, programmes.length)
     }
+    if (path === '/admissions/') {
+      assert.equal(new Set(topics.map(({ id }) => id)).size, topics.length)
+      for (const { id } of topics) assert.ok(html.includes(`href="/contact/?topic=${id}#enquire"`))
+    }
     if (path === '/contact/') {
       for (const { label, question } of topics) {
         assert.ok(html.replaceAll(' selected=""', '').includes('value="' + question + '">' + label + '</option>'))

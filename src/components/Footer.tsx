@@ -16,7 +16,7 @@ export function Footer({ showEnquiry }: { showEnquiry: boolean }) {
             <div>
               <h2 id="speak">Speak to admissions</h2>
               <p>
-                Ask about fees, entry requirements or the next intake by WhatsApp or email.
+                Ask about fees, entry requirements or the next intake.
               </p>
             </div>
             <Link className="cta" to="/contact/#enquire">
@@ -52,7 +52,7 @@ export function Footer({ showEnquiry }: { showEnquiry: boolean }) {
         <div className="baseline w-full mt-4 pt-6 justify-between">
           © Olrich Academy
           <a className="back" href="#top">
-            Back to top ↑
+            Back to top <Icon name="top" />
           </a>
         </div>
       </footer>
