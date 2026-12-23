@@ -28,7 +28,7 @@ export function PolicyPage({ policy }: { policy: Policy }) {
             <a href={enquiry()}>WhatsApp {contact.whatsapp}</a>
           </section>
         </article>
-        <aside aria-label="Other website information">
+        <aside className="policy-nav bg-mist" aria-label="Other website information">
           <h2>Website information</h2>
           {policies
             .filter((item) => item.path !== policy.path)

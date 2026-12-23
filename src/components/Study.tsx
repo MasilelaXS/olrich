@@ -171,7 +171,7 @@ export function Highlights() {
       ].includes(p.slug),
   )
   return (
-    <section className="bg-mist">
+    <section className="section-inverse feature-band bg-crimson">
       <div className="wrap pad">
         <h2 className="display">Featured <span>programmes</span></h2>
         <div className="options">

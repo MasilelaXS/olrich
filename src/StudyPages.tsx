@@ -25,7 +25,9 @@ export function Catalogue({ school }: { school?: School }) {
           </p>
         </Masthead>
       )}
-      <ProgrammeFinder school={school} />
+      <div className="catalogue-band bg-mist">
+        <ProgrammeFinder school={school} />
+      </div>
     </>
   )
 }
@@ -69,7 +71,7 @@ export function Course({ course: p }: { course: Programme }) {
             How to apply <Icon name="arrow" />
           </Link>
         </div>
-        <aside className="facts bg-mist">
+        <aside className="facts section-inverse bg-graphite">
           <h2>{p.type === 'certifications' ? 'Certification enquiries' : 'Programme details'}</h2>
           {p.type === 'certifications' ? (
             <p>

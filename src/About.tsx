@@ -71,18 +71,22 @@ export function About() {
         </div>
       </section>
       <ValueExplorer />
-      <section className="wrap pad split recognition" aria-labelledby="recognition">
-        <h2 className="display" id="recognition">Accreditation and Institutional Recognition</h2>
-        <ul>
-          {recognition.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
+      <section className="bg-mist" aria-labelledby="recognition">
+        <div className="wrap pad split recognition">
+          <h2 className="display" id="recognition">Accreditation and Institutional Recognition</h2>
+          <ul>
+            {recognition.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
       </section>
-      <section className="wrap pad split" aria-labelledby="closing-statement">
-        <h2 className="display" id="closing-statement">Building skills. Creating opportunities. Empowering futures.</h2>
-        <div className="grid gap-4">
-          {closingStatements.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <section className="section-inverse closing-band" aria-labelledby="closing-statement">
+        <div className="wrap pad split">
+          <h2 className="display" id="closing-statement">Building skills. Creating opportunities. Empowering futures.</h2>
+          <div className="grid gap-4">
+            {closingStatements.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
         </div>
       </section>
     </>
