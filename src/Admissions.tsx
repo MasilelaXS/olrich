@@ -42,18 +42,18 @@ export function Faq() {
   return (
     <>
       <Masthead title="Frequently asked" accent="questions" image={banners.faq} />
-      <div className="wrap pad">
-        {faq.map((group) => (
-          <section
-            id={group === faq[1] ? 'entry' : undefined}
-            className="split faq-group"
-            key={group.category}
-          >
+      {faq.map((group, index) => (
+        <section
+          id={group === faq[1] ? 'entry' : undefined}
+          className={index % 2 === 1 ? 'faq-band bg-mist' : 'faq-band'}
+          key={group.category}
+        >
+          <div className="wrap pad split">
             <h2 className="display">{group.category}</h2>
             <Questions entries={group.entries} />
-          </section>
-        ))}
-      </div>
+          </div>
+        </section>
+      ))}
     </>
   )
 }
@@ -104,7 +104,7 @@ export function Admissions() {
         <p>Have your latest results handy so you can check which programmes you qualify for.</p>
       </Masthead>
       <Steps />
-      <section className="bg-mist">
+      <section className="section-inverse bg-graphite">
         <div className="wrap pad split enquiry-topics">
           <div>
             <h2 className="display">Ask admissions</h2>
@@ -134,79 +134,81 @@ export function Contact() {
   return (
     <>
       <Masthead title="Contact" accent="Olrich Academy" image={banners.contact} />
-      <div className="wrap pad contact-grid">
-        <section id="enquire" className="enquiry">
-          <h2 className="display">Start an enquiry</h2>
-          <label>
-            Programme
-            <select value={slug} onChange={(e) => setSlug(e.target.value)}>
-              <option value="">I’m still deciding</option>
-              {Object.entries(routes).map(([type, label]) => (
-                <optgroup key={type} label={label}>
-                  {programmes
-                    .filter((p) => p.type === type)
-                    .map((p) => (
-                      <option key={p.slug} value={p.slug}>
-                        {p.name}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-          <label>
-            What would you like to ask?
-            <select value={question} onChange={(e) => setQuestion(e.target.value)}>
-              {topics.map(({ label, question }) => (
-                <option key={label} value={question}>{label}</option>
-              ))}
-            </select>
-          </label>
-          <div className="message mt-[26px] bg-mist p-[18px] tablet:p-6" aria-live="polite">
-            <strong>Your message</strong>
-            <p>{message(course?.name, question)}</p>
-          </div>
-          <div className="actions">
-            <a className="cta" href={enquiry(course?.name, question)}>
+      <div className="bg-mist">
+        <div className="wrap pad contact-grid">
+          <section id="enquire" className="enquiry">
+            <h2 className="display">Start an enquiry</h2>
+            <label>
+              Programme
+              <select value={slug} onChange={(e) => setSlug(e.target.value)}>
+                <option value="">I’m still deciding</option>
+                {Object.entries(routes).map(([type, label]) => (
+                  <optgroup key={type} label={label}>
+                    {programmes
+                      .filter((p) => p.type === type)
+                      .map((p) => (
+                        <option key={p.slug} value={p.slug}>
+                          {p.name}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+            <label>
+              What would you like to ask?
+              <select value={question} onChange={(e) => setQuestion(e.target.value)}>
+                {topics.map(({ label, question }) => (
+                  <option key={label} value={question}>{label}</option>
+                ))}
+              </select>
+            </label>
+            <div className="message mt-[26px] bg-white p-[18px] tablet:p-6" aria-live="polite">
+              <strong>Your message</strong>
+              <p>{message(course?.name, question)}</p>
+            </div>
+            <div className="actions">
+              <a className="cta" href={enquiry(course?.name, question)}>
+                <Icon name="chat" />
+                WhatsApp
+              </a>
+              <a className="secondary" href={email(course?.name, question)}>
+                <Icon name="mail" />
+                Email admissions
+              </a>
+            </div>
+            <small>
+              You can edit your message before sending it. An enquiry does not register you for a programme.
+            </small>
+          </section>
+          <section id="visit" className="visit-card bg-white">
+            <h2 className="display">Contact details</h2>
+            <h3>
               <Icon name="chat" />
               WhatsApp
-            </a>
-            <a className="secondary" href={email(course?.name, question)}>
+            </h3>
+            <a href={enquiry()}>{contact.whatsapp}</a>
+            <h3>
               <Icon name="mail" />
-              Email admissions
+              Email
+            </h3>
+            <a href={'mailto:' + contact.email}>{contact.email}</a>
+            <h3>
+              <Icon name="pin" />
+              Visit us
+            </h3>
+            <address>
+              {contact.street}
+              <br />
+              {contact.town}
+              <br />
+              Limpopo, South Africa
+            </address>
+            <a href={directions} className="secondary">
+              Open in Google Maps <Icon name="up" />
             </a>
-          </div>
-          <small>
-            You can edit your message before sending it. An enquiry does not register you for a programme.
-          </small>
-        </section>
-        <section id="visit" className="visit-card bg-mist">
-          <h2 className="display">Contact details</h2>
-          <h3>
-            <Icon name="chat" />
-            WhatsApp
-          </h3>
-          <a href={enquiry()}>{contact.whatsapp}</a>
-          <h3>
-            <Icon name="mail" />
-            Email
-          </h3>
-          <a href={'mailto:' + contact.email}>{contact.email}</a>
-          <h3>
-            <Icon name="pin" />
-            Visit us
-          </h3>
-          <address>
-            {contact.street}
-            <br />
-            {contact.town}
-            <br />
-            Limpopo, South Africa
-          </address>
-          <a href={directions} className="secondary">
-            Open in Google Maps <Icon name="up" />
-          </a>
-        </section>
+          </section>
+        </div>
       </div>
     </>
   )

@@ -107,9 +107,6 @@
   .faq-preview .secondary {
     margin-top: 6px;
   }
-  .faq-group + .faq-group {
-    margin-top: 46px;
-  }
   .options {
     display: grid;
     grid-template-columns: auto auto auto;
