@@ -1,6 +1,6 @@
 import { Masthead } from './components/Study'
 import { ValueExplorer } from './components/ValueExplorer'
-import { about, closingStatements, creed, mission, missionGoals, philosophy, recognition, vision } from './content/academy'
+import { about, closingStatements, creed, history, mission, missionGoals, philosophy, recognition, vision } from './content/academy'
 import { banners } from './content/site'
 import { Icon } from './components/Icon'
 
@@ -23,18 +23,25 @@ export function About() {
   return (
     <>
       <Masthead title="About Olrich Academy" image={banners.about}>
-        <p>{about[0]}</p>
+        <p>Olrich Academy offers training in technology and business in Groblersdal, Limpopo.</p>
       </Masthead>
-      <section className="story wrap pad" aria-labelledby="history">
+      <section className="story wrap pad grid-cols-1 desktop:grid-cols-2" aria-labelledby="history">
         <div>
           <h2 id="history" className="display">Our story</h2>
           <div className="dates">
-            <div><h3>2005 – 2014</h3><p>{about[1]}</p></div>
+            {history.map(({ year, description }) => (
+              <div key={year}>
+                <h3>{year}</h3>
+                <p>{description}</p>
+              </div>
+            ))}
           </div>
-          {about.slice(2).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        <img src="/assets/images/tutoring.webp" loading="lazy" width="764" height="508"
+        <img className="self-start" src="/assets/images/tutoring.webp" loading="lazy" width="764" height="508"
           alt="A tutor guiding a learner through a task on a laptop" />
+        <div className="grid gap-panel desktop:col-span-2 desktop:grid-cols-2 desktop:gap-x-[var(--column-gap)]">
+          {about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
       </section>
       <section className="vision" aria-labelledby="vision">
         <div className="wrap pad">
@@ -65,9 +72,11 @@ export function About() {
           ))}
         </ul>
       </section>
-      <section className="wrap pad" aria-labelledby="closing-statement">
+      <section className="wrap pad split" aria-labelledby="closing-statement">
         <h2 className="display" id="closing-statement">Building skills. Creating opportunities. Empowering futures.</h2>
-        {closingStatements.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <div className="grid gap-4">
+          {closingStatements.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
       </section>
     </>
   )

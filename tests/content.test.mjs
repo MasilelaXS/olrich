@@ -12,7 +12,7 @@ import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 const content = async (file) => (await runnerImport(resolve('src/content/' + file + '.ts'))).module
 const { programmes, findProgrammes } = await content('programmes')
-const { values, recognition, creed, missionGoals } = await content('academy')
+const { values, recognition, creed, missionGoals, history, about, vision, philosophy, valuesIntroduction, closingStatements } = await content('academy')
 const { enquiry } = await content('contact')
 
 test('The final prospectus lists 14 distinct offerings across two schools', () => {
@@ -165,6 +165,13 @@ test('Every route renders content, metadata and accessible Lucide icons without 
       }
     }
     if (path === '/about/') {
+      const timeline = html.match(/<div class="dates">(.*?)<\/div><\/div>\s*<\/div>/s)?.[1]
+      assert.ok(timeline, 'About retains its original two-row timeline')
+      assert.deepEqual([...timeline.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['2005', '2014'])
+      for (const { description } of history) assert.ok(timeline.includes(description.replaceAll("'", '&#x27;')))
+      for (const paragraph of [...about, vision, philosophy, ...valuesIntroduction, ...closingStatements]) {
+        assert.ok(html.includes(paragraph.replaceAll("'", '&#x27;')), paragraph)
+      }
       for (const i of values.keys()) {
         assert.ok(html.includes('aria-controls="value-description-' + i + '"'))
         assert.ok(html.includes('id="value-description-' + i + '"'))
