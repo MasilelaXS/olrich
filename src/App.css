@@ -205,18 +205,13 @@ footer div a {
   clip-path: polygon(0 0, 100% 0, 100% 86%, 90% 100%, 0 100%);
 }
 .dates > div {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(16px, 2vw, 36px);
-  padding-block: 24px;
   border-top: var(--separator);
+  padding-top: clamp(18px, 2vw, 28px);
 }
-.dates > div:last-child {padding-bottom: 0;}
 .dates h3 {
-  font: 400 clamp(38px, 4vw, 78px)/1 var(--font-display);
+  font: 400 clamp(38px, 4vw, 64px)/1 var(--font-display);
   color: var(--color-crimson);
-  margin: 0;
+  margin: 0 0 10px;
 }
 .vision {
   background: #33252b url('/assets/images/valley-small.webp') 68% center / cover no-repeat;

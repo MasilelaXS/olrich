@@ -165,8 +165,8 @@ test('Every route renders content, metadata and accessible Lucide icons without 
       }
     }
     if (path === '/about/') {
-      const timeline = html.match(/<div class="dates">(.*?)<\/div><\/div>\s*<\/div>/s)?.[1]
-      assert.ok(timeline, 'About retains its original two-row timeline')
+      const timeline = html.match(/<div class="dates [^"]*">(.*?)<\/div><\/div>/s)?.[1]
+      assert.ok(timeline, 'About retains both distinct historical milestones')
       assert.deepEqual([...timeline.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['2005', '2014'])
       for (const { description } of history) assert.ok(timeline.includes(description.replaceAll("'", '&#x27;')))
       for (const paragraph of [...about, vision, philosophy, ...valuesIntroduction, ...closingStatements]) {

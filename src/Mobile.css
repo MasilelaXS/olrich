@@ -110,11 +110,6 @@
   .faq-group + .faq-group {
     margin-top: 46px;
   }
-  .dates > div {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding-top: 16px;
-  }
   .options {
     display: grid;
     grid-template-columns: auto auto auto;
