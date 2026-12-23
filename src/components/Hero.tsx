@@ -36,7 +36,7 @@ const slides = [
     last: 'IT skills',
     description: 'Learn to develop software, work with data or keep computer networks running.',
     shortDescription: 'Learn software development, data analysis and networking.',
-    image: 'cloud',
+    image: 'cloud-hero',
     link: schoolPath('it'),
     label: 'Explore IT courses',
   },
@@ -45,7 +45,7 @@ const slides = [
     last: 'business',
     description: 'Learn how to test your business idea, find customers and manage your finances.',
     shortDescription: 'Test a business idea, find customers and manage your finances.',
-    image: 'venture',
+    image: 'venture-hero',
     link: schoolPath('business'),
     label: 'Explore business',
   },
@@ -164,10 +164,10 @@ export function Hero() {
       {/* The foreground mask belongs to this portrait and shares its precise crop. */}
       <svg className="sprite" aria-hidden="true">
         <defs>
-          <clipPath clipPathUnits="objectBoundingBox" id="braids">
+          <clipPath clipPathUnits="objectBoundingBox" id="learner-foreground">
             <path
               transform="scale(0.00079744816587)"
-              d="M538 247 Q533 223 550 199 Q536 190 541 177 Q546 168 559 163 L555 146 L555 112 L556 99 L568 86 L582 74 L593 69 Q605 45 629 39 Q637 30 658 43 Q664 37 675 42 Q696 31 717 38 L733 48 L749 68 L720 189 L633 300 L527 328 L516 307 L530 271 Z"
+              d="M517 340 Q510 321 514 297 L518 278 Q505 261 507 245 L503 223 Q496 209 502 193 L499 180 Q501 158 508 143 L519 125 Q525 109 540 101 L553 83 Q570 68 588 59 L605 45 Q618 40 633 37 L647 32 Q666 27 682 35 L700 37 Q714 36 731 48 L751 52 Q769 63 783 75 L799 92 Q812 104 818 122 L834 143 Q842 163 839 183 L841 207 Q841 228 833 246 L820 274 L807 294 L796 314 L778 343 L752 352 L691 355 L600 350 Z"
             />
           </clipPath>
         </defs>

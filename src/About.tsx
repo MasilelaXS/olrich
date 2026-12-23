@@ -36,7 +36,7 @@ export function About() {
           </div>
         </div>
         <img src="/assets/images/tutoring.webp" loading="lazy" width="764" height="508"
-          alt="A tutor guiding a learner through a task on a laptop" />
+          alt="Two learners working together on a laptop" />
         <div className="dates grid gap-panel desktop:col-span-2 desktop:grid-cols-2 desktop:gap-x-[var(--column-gap)]">
           {history.map(({ year, description }) => (
             <div key={year}>
