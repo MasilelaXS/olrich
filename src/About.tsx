@@ -20,27 +20,34 @@ function Commitments({ title, items }: { title: string; items: string[] }) {
 }
 
 export function About() {
+  const [introduction, approach, outcomes, pledge] = about
+
   return (
     <>
       <Masthead title="About Olrich Academy" image={banners.about}>
         <p>Olrich Academy offers training in technology and business in Groblersdal, Limpopo.</p>
       </Masthead>
-      <section className="story wrap pad grid-cols-1 desktop:grid-cols-2" aria-labelledby="history">
-        <div>
+      <section className="story wrap pad grid-cols-1 desktop:grid-cols-2 gap-y-10 desktop:gap-y-14" aria-labelledby="history">
+        <div className="self-center">
           <h2 id="history" className="display">Our story</h2>
-          <div className="dates">
-            {history.map(({ year, description }) => (
-              <div key={year}>
-                <h3>{year}</h3>
-                <p>{description}</p>
-              </div>
-            ))}
+          <div className="grid gap-4">
+            <p>{introduction}</p>
+            <p>{pledge}</p>
           </div>
         </div>
-        <img className="self-start" src="/assets/images/tutoring.webp" loading="lazy" width="764" height="508"
+        <img src="/assets/images/tutoring.webp" loading="lazy" width="764" height="508"
           alt="A tutor guiding a learner through a task on a laptop" />
+        <div className="dates grid gap-panel desktop:col-span-2 desktop:grid-cols-2 desktop:gap-x-[var(--column-gap)]">
+          {history.map(({ year, description }) => (
+            <div key={year}>
+              <h3>{year}</h3>
+              <p>{description}</p>
+            </div>
+          ))}
+        </div>
         <div className="grid gap-panel desktop:col-span-2 desktop:grid-cols-2 desktop:gap-x-[var(--column-gap)]">
-          {about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <p>{approach}</p>
+          <p>{outcomes}</p>
         </div>
       </section>
       <section className="vision" aria-labelledby="vision">
