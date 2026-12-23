@@ -90,7 +90,7 @@
 }
 .detail {
   z-index: 1;
-  clip-path: url(#braids);
+  clip-path: url(#learner-foreground);
   pointer-events: none;
 }
 
