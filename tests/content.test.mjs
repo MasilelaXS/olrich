@@ -65,6 +65,7 @@ const publicAsset = (url) => 'public' + (basePath === '/' ? url : url.slice(base
 
 test('Every published route resolves directly and has a distinct path and title', async () => {
   const { access } = await import('node:fs/promises')
+  assert.equal(basePath, '/olrich_web')
   assert.equal(new Set(pages.map((p) => p.path)).size, 26)
   assert.equal(new Set(pages.map((p) => p.title)).size, pages.length)
   for (const page of pages) {

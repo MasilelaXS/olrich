@@ -1,5 +1,8 @@
 import { policies, type Policy } from './policies'
 import { programmes, schools, schoolKeys, type School, type Programme } from './programmes'
+import { basePath } from '../base'
+
+export { basePath }
 
 export const banners = {
   about: 'seminar',
@@ -28,8 +31,7 @@ export const schoolInfo = {
 export const pathFor = (p: Programme) => '/programmes/' + p.slug + '/'
 export const schoolPath = (s: School) => '/schools/' + schoolInfo[s].slug + '/'
 export const contactPath = (p: Programme) => '/contact/?programme=' + p.slug + '#enquire'
-export const basePath = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
-export const asset = (path: string) => import.meta.env.BASE_URL + path
+export const asset = (path: string) => basePath + '/' + path
 export const photo = (key: string) => asset('assets/images/' + key + '.webp')
 export const duration = (p: Programme) =>
   p.type === 'certifications'
