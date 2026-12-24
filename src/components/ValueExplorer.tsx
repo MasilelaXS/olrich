@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useAutoRotation } from './useAutoRotation'
 import { values, valuesIntroduction } from '../content/academy'
+import { asset } from '../content/site'
 import { Icon } from './Icon'
 
 // Centres of the ten original dots on the 668 × 718 emblem, top to bottom.
@@ -48,7 +49,7 @@ export function ValueExplorer() {
       >
         <div className="value-emblem">
           <img
-            src="/assets/brand/olrich-values.png"
+            src={asset('assets/brand/olrich-values.png')}
             width="668"
             height="718"
             alt="Olrich Academy emblem with ten crimson dots"

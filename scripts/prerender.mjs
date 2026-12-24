@@ -7,15 +7,16 @@ import { runnerImport } from 'vite'
 
 const load = async (file) => (await runnerImport(resolve('src/' + file))).module
 const { siteRoutes } = await load('routes.tsx')
-const { query, dataRoutes } = createStaticHandler(siteRoutes)
-const { pages, missing } = await load('content/site.ts')
+const { pages, missing, basePath } = await load('content/site.ts')
+const { query, dataRoutes } = createStaticHandler(siteRoutes, { basename: basePath })
 const { contact } = await load('content/contact.ts')
 const template = await readFile('dist/index.html', 'utf8')
 const target = '<div id="root"></div>'
 if (!template.includes(target)) throw new Error('Missing root')
 for (const page of [...pages, missing]) {
   const file = 'dist' + page.path + (page === missing ? '' : 'index.html')
-  const context = await query(new Request(contact.website + page.path))
+  const path = basePath === '/' ? page.path : basePath + page.path
+  const context = await query(new Request(contact.website + path))
   if (context instanceof Response) throw new Error('Unexpected response for ' + page.path)
   const router = createStaticRouter(dataRoutes, context)
   const markup = renderToString(

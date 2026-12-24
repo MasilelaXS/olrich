@@ -3,6 +3,7 @@ import { Hero } from './components/Hero'
 import { QuickSearch, Schools, Highlights } from './components/Study'
 import { FaqPreview } from './Admissions'
 import { Icon } from './components/Icon'
+import { photo } from './content/site'
 
 export function Home() {
   return (
@@ -16,8 +17,8 @@ export function Home() {
           loading="lazy"
           width="1200"
           height="800"
-          src="/assets/images/classroom-1200.webp"
-          srcSet="/assets/images/classroom-720.webp 720w, /assets/images/classroom-1200.webp 1200w"
+          src={photo('classroom-1200')}
+          srcSet={`${photo('classroom-720')} 720w, ${photo('classroom-1200')} 1200w`}
           sizes="(max-width:760px) 100vw, 50vw"
           alt="A facilitator working with a learner at a computer"
         />

@@ -10,7 +10,7 @@ import { Catalogue, Course } from './StudyPages'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Masthead } from './components/Study'
-import { photo, type Page } from './content/site'
+import { type Page } from './content/site'
 
 function Content({ page }: { page: Page }) {
   switch (page.kind) {
@@ -59,7 +59,9 @@ function PageMetadata({ page }: { page: Page }) {
           <meta property="og:description" content={page.description} />
           <meta
             property="og:image"
-            content={contact.website + photo(page.image || 'classroom-1200')}
+            content={
+              contact.website + '/assets/images/' + (page.image || 'classroom-1200') + '.webp'
+            }
           />
         </>
       )}

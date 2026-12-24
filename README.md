@@ -16,7 +16,7 @@ npm run dev
 
 Open the local address Vite prints. The homepage should say “Your future starts here”. If you see “Get started”, check your branch and the folder running Vite. Check changes with `npm run lint`, `npm test` and `npm run build`. Preview the production output using `npm run preview`.
 
-The build renders every route from `src/content/site.ts` as HTML before React adds interactivity. Serve the contents of `dist` at the domain root with directory indexes enabled. Configure missing routes to return `404.html` with HTTP status 404. The sitemap, canonical links, social metadata and robots file use the website address from the contact configuration.
+The build renders every route from `src/content/site.ts` as HTML before React adds interactivity. GitHub Pages serves this project under `/olrich_web/`; the Vite asset base, router and prerendered links use that prefix. Publish the contents of `dist` at the repository root and open `https://masilelaxs.github.io/olrich_web/`. Keep directory indexes enabled and configure missing routes to return `404.html` with HTTP status 404. The sitemap, canonical links, social metadata and robots file use the website address from the contact configuration.
 
 ## Frontend
 

@@ -1,7 +1,7 @@
 import { Masthead } from './components/Study'
 import { ValueExplorer } from './components/ValueExplorer'
 import { about, closingStatements, creed, history, mission, missionGoals, philosophy, recognition, vision } from './content/academy'
-import { banners } from './content/site'
+import { banners, photo } from './content/site'
 import { Icon } from './components/Icon'
 
 function Commitments({ title, items }: { title: string; items: string[] }) {
@@ -35,7 +35,7 @@ export function About() {
             <p>{pledge}</p>
           </div>
         </div>
-        <img src="/assets/images/tutoring.webp" loading="lazy" width="764" height="508"
+        <img src={photo('tutoring')} loading="lazy" width="764" height="508"
           alt="Two learners working together on a laptop" />
         <div className="dates grid gap-panel desktop:col-span-2 desktop:grid-cols-2 desktop:gap-x-[var(--column-gap)]">
           {history.map(({ year, description }) => (

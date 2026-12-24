@@ -3,7 +3,7 @@ import { useQuery } from '../useQuery'
 import { useEffect, useRef, useState } from 'react'
 import { contact, enquiry } from '../content/contact'
 import { levels, programmes, schools, schoolKeys, routes } from '../content/programmes'
-import { contactPath, photo, schoolInfo, schoolPath, type Page } from '../content/site'
+import { asset, contactPath, photo, schoolInfo, schoolPath, type Page } from '../content/site'
 import { Icon } from './Icon'
 
 export function Brand() {
@@ -11,7 +11,7 @@ export function Brand() {
     <Link className="brand block shrink-0" to="/" aria-label="Olrich Academy home">
       <img
         className="block h-auto w-full"
-        src="/assets/brand/olrich-logo.png"
+        src={asset('assets/brand/olrich-logo.png')}
         width="960"
         height="293"
         alt="Olrich Academy — Touch of Technology in Education"

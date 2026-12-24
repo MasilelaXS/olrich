@@ -15,8 +15,8 @@ function Portrait({ overlay = false }: { overlay?: boolean }) {
       width="1254"
       height="1254"
       fetchPriority="high"
-      src="/assets/images/learner-1254.webp"
-      srcSet="/assets/images/learner-640.webp 640w, /assets/images/learner-960.webp 960w, /assets/images/learner-1254.webp 1254w"
+      src={photo('learner-1254')}
+      srcSet={`${photo('learner-640')} 640w, ${photo('learner-960')} 960w, ${photo('learner-1254')} 1254w`}
       sizes="(max-width: 760px) 100vw, (max-width: 1000px) max(56vw, 502px), 54vw"
     />
   )

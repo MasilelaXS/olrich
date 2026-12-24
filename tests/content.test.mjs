@@ -55,11 +55,13 @@ test('Institutional content preserves ten values and five recognition names', ()
   ])
 })
 
-const { pages, pathFor, contactPath, schoolPath, photo } = await content('site')
+const { pages, pathFor, contactPath, schoolPath, photo, basePath } = await content('site')
 const { email, message } = await content('contact')
 const { topics } = await content('faq')
 const { siteRoutes } = (await runnerImport(resolve('src/routes.tsx'))).module
 const pageFor = (path) => matchRoutes(siteRoutes, path || '/').at(-1).route.element.props.page
+const withBase = (path) => (basePath === '/' ? path : basePath + path)
+const publicAsset = (url) => 'public' + (basePath === '/' ? url : url.slice(basePath.length))
 
 test('Every published route resolves directly and has a distinct path and title', async () => {
   const { access } = await import('node:fs/promises')
@@ -73,9 +75,9 @@ test('Every published route resolves directly and has a distinct path and title'
     if (page.kind === 'school') {
       assert.ok(!programmes.some(p => p.image === page.image))
     }
-    if (page.image) await access('public' + photo(page.image))
+    if (page.image) await access(publicAsset(photo(page.image)))
   }
-  for (const name of ['valley', 'valley-small', 'tutoring']) await access('public' + photo(name))
+  for (const name of ['valley', 'valley-small', 'tutoring']) await access(publicAsset(photo(name)))
   for (const p of programmes) {
     assert.equal(pageFor(pathFor(p)).course.slug, p.slug)
     assert.equal(pageFor(schoolPath(p.school)).school, p.school)
@@ -112,9 +114,9 @@ test('The catalogue is ordered by level within each study type', () => {
 })
 
 test('Every route renders content, metadata and accessible Lucide icons without JavaScript', async () => {
-  const { query, dataRoutes } = createStaticHandler(siteRoutes)
+  const { query, dataRoutes } = createStaticHandler(siteRoutes, { basename: basePath })
   for (const { path, title } of [...pages, { path: '/404.html', title: 'Page not found' }]) {
-    const context = await query(new Request('https://www.olrichacademy.co.za' + path))
+    const context = await query(new Request('https://www.olrichacademy.co.za' + withBase(path)))
     assert.ok(!(context instanceof Response))
     assert.equal(context.errors, null)
     const router = createStaticRouter(dataRoutes, context)
@@ -129,9 +131,11 @@ test('Every route renders content, metadata and accessible Lucide icons without 
     )
     assert.doesNotMatch(html, /class="particle-field"/, path)
     for (const url of ['/privacy-policy/', '/terms-and-conditions/', '/cookie-policy/', '/accessibility/']) {
-      assert.ok(html.includes(`href="${url}"`), path)
+      assert.ok(html.includes(`href="${withBase(url)}"`), path)
     }
-    for (const level of [2,3,4,5]) assert.ok(html.includes(`href="/programmes/?level=${level}"`))
+    for (const level of [2,3,4,5]) {
+      assert.ok(html.includes(`href="${withBase(`/programmes/?level=${level}`)}"`))
+    }
     if (path === '/') {
       const hero = html.match(/<section[^>]*aria-roledescription="carousel".*?<\/section>/s)?.[0]
       assert.ok(hero)
@@ -139,11 +143,12 @@ test('Every route renders content, metadata and accessible Lucide icons without 
       assert.equal(panels.length, 3)
       assert.doesNotMatch(panels[0], /^[^>]*\binert\b/)
       assert.match(panels[0], /<h1[^>]*>Your future/)
-      assert.ok(panels[0].includes('href="/programmes/"'))
+      assert.ok(panels[0].includes(`href="${withBase('/programmes/')}"`))
       for (const [index, school] of ['it', 'business'].entries()) {
         assert.match(panels[index + 1], /^[^>]*\binert\b/)
-        assert.ok(panels[index + 1].includes(`href="${schoolPath(school)}"`))
+        assert.ok(panels[index + 1].includes(`href="${withBase(schoolPath(school))}"`))
       }
+      assert.ok(html.includes(`src="${withBase('/assets/images/classroom-1200.webp')}"`))
       assert.equal(hero.match(/aria-current="true"/g)?.length, 1)
       assert.match(hero, /aria-label="Previous slide"/)
       assert.match(hero, /aria-label="Next slide"/)
@@ -157,7 +162,9 @@ test('Every route renders content, metadata and accessible Lucide icons without 
     }
     if (path === '/admissions/') {
       assert.equal(new Set(topics.map(({ id }) => id)).size, topics.length)
-      for (const { id } of topics) assert.ok(html.includes(`href="/contact/?topic=${id}#enquire"`))
+      for (const { id } of topics) {
+        assert.ok(html.includes(`href="${withBase(`/contact/?topic=${id}#enquire`)}"`))
+      }
     }
     if (path === '/contact/') {
       for (const { label, question } of topics) {
